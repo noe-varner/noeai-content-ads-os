@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 (2026-12-17)
+
+Fixes from the first test inside the Claude desktop app, where all seven teammates started and Notion linked.
+
+- "link my Notion" now has its own steps in the Content Agent's file, and finds the database before the lists so it cannot pick up a different database with the same name.
+- Starting the team handles apps that only open five sessions at a time, and tells you what the idle teammates in your sidebar mean.
+- One name for things: a database with four lists.
+
 ## 0.1.1 (2026-12-17)
 
 Fixes from the first clean-folder test.

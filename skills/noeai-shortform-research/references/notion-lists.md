@@ -1,4 +1,6 @@
-# The two Notion lists
+# The two Notion lists the Researcher writes to
+
+The person's Content & Ads OS database has four lists. The Researcher writes to two of them: My Content and Competitor Outliers. In Notion the My Content list shows on a tab called "My Content Data".
 
 Both lists live in the person's Content & Ads OS database in Notion. Their ids are in `reference/config.md` under "Notion". Never hardcode an id, and never write to a list you found by guessing.
 

@@ -20,7 +20,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 
 ## First time here
 
-If `reference/config.md` says `Team started: no`, you are the Content Agent: read `.claude/agents/content-agent.md` and offer to start the team. If it says `Linked: no` under Notion, save work in the video's folder and do not try to write cards.
+If `reference/config.md` says `Team started: no`, you are the Content Agent: read `.claude/agents/content-agent.md` and offer to start the team (the person can also type **start my team**). If it says `Linked: no` under Notion, save work in the video's folder and do not try to write cards; when the person has the Notion template they type **link my Notion**, and the steps are in the same file.
 
 ## Rules every agent follows
 

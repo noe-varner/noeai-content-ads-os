@@ -30,9 +30,25 @@ Each one's file is in `.claude/agents/` in this workspace.
 
 When the person says "start my team", or `reference/config.md` says `Team started: no`:
 
-1. For each of the seven, in the order above: if your app can open a separate named session, open one named after the agent and tell it to read its file and wait. If it cannot, run it as a sub-agent with its file as the instructions.
-2. Count them. Tell the person which are running, by name. Write `Team started: yes` in `reference/config.md` only if all seven are.
-3. If your app can do neither, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of eight.
+1. For each of the seven, in the order above: if your app can open a separate named session, open one named after the agent. Tell it in the message: "You are the <name> teammate. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
+2. **Some apps only run a few sessions at once.** If the app refuses one, wait for the first group to reply, then start the rest. Tell the person: "Your app starts five at a time, so two more are coming."
+3. Count them. Tell the person which are running, by name. Write `Team started: yes` in `reference/config.md` only if all seven replied.
+4. Tell the person what they are looking at: "Each teammate shows as idle or finished in your sidebar. That means it is waiting for work, not that it stopped. Click one to talk to it directly, or ask me and I will pass the job to it."
+5. If your app can do neither sessions nor sub-agents, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of eight.
+
+To give a teammate a job later, send a message to its session. If you cannot message it, tell the person which teammate to open and what to type.
+
+## Linking Notion
+
+When the person says "link my Notion", or `reference/config.md` says `Linked: no` and they say they have the template:
+
+1. **Find the database first.** Search their Notion for **Content & Ads OS**. If the search finds nothing, look for a page with that name and open the database inside it. If there is more than one, ask which.
+2. **Take the four lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**. Never search for a list by its name alone: they may have another database with the same name somewhere else.
+3. Save the database's id and each list's id in `reference/config.md`. The id to save for a list is the one you need to read its rows (Notion calls it a data source id).
+4. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
+5. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
+
+If you cannot reach Notion at all, say so and leave `Linked: no`.
 
 A teammate does no work when it starts. It says its name and its job in one line.
 

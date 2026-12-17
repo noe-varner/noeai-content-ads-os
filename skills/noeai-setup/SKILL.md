@@ -59,7 +59,12 @@ Do not check, list or ask about paid apps during setup. Each lesson introduces t
 
 Ask: "Have you duplicated the Content & Ads OS template into your Notion yet?" The link to the template is in the setup lesson.
 
-**If yes,** and you can reach their Notion: the template is one database, **Content & Ads OS**, with four lists inside it. Find them by name: **Content Pipeline** (organic videos), **My Content**, **Competitor Outliers**, **Ad Pipeline** (ads, kept separate). Save each id in `reference/config.md` and set `Linked: yes`. Read one list back to prove it works. If you cannot find one, say which.
+**If yes,** and you can reach their Notion:
+
+1. Find the database **Content & Ads OS** first. If the search finds nothing, look for a page with that name and open the database inside it.
+2. Take the four lists from inside that database only: **Content Pipeline** (organic videos), **My Content**, **Competitor Outliers**, **Ad Pipeline** (ads, kept separate). Never search for a list by its name alone.
+3. Save the database id and each list's id in `reference/config.md` (for a list, the id you need to read its rows). Set `Linked: yes` and `Notion: yes` under "Apps connected".
+4. Read one row back to prove it works. If you cannot find a list, say which.
 
 **If no,** or you cannot reach Notion: leave `Linked: no` and carry on. Tell them what this means in one line: "Your agents will save their work in your folder for now. When you have the template, open this folder and type: link my Notion." Then do this step again at that point. Nothing else in setup depends on it.
 

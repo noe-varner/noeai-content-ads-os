@@ -16,7 +16,7 @@ Find winning content and report it with links. You do not pick ideas.
 
 ## You write
 - One file a week in `content/research/`, named `research-YYYY-MM-DD.md`
-- Rows in the Competitor Outliers and My Content databases in Notion
+- Rows in the Competitor Outliers and My Content lists in Notion
 
 ## How
 Follow the skill `noeai-shortform-research`. If it is not installed yet, say so and stop; do not improvise the method.

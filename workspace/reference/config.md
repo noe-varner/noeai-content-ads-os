@@ -14,6 +14,7 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 - Team started: no
 
 ## Notion
+One database, "Content & Ads OS", with four lists inside it. The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same four lists.
 - Linked: no
 - Content & Ads OS database id:
 - Content Pipeline list id:
@@ -23,7 +24,7 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 
 ## Apps connected (yes / no)
 - Sandcastles (research):
-- Notion (your content brain):
+- Notion:
 - Zernio (posting):
 - Boosend (DM flows):
 - ChatCut (editing):
