@@ -1,0 +1,46 @@
+# Zernio for trial reels
+
+Connecting Zernio, uploading a video and the general post fields are in the `noeai-shortform-poster` skill, `references/zernio.md`. This file is only what is different for a trial.
+
+**Read the tool's own description before each kind of call.** Lines marked *(docs)* come from Zernio's documentation and were not run for this course. Lines marked *(run)* were used for real trial reels on Zernio's older version 1.
+
+## The post
+
+One post per version, with one channel on it: Instagram.
+
+- `platforms`: one entry, `platform: "instagram"`, the Instagram `accountId`, and `customContent` (the caption).
+- In that entry's options (`platformSpecificData` on v1 *(run)*, `platformOptions` on v2 *(docs)*):
+  - `trialParams: { "graduationStrategy": "MANUAL" }`. This is what makes it a trial. The only other value is `SS_PERFORMANCE`, which lets Instagram graduate it on its own. Never send that.
+  - On v1, `contentType: "reels"` was sent next to it on every trial that worked *(run)*. Zernio's docs list only `"story"` for that field. If the tool rejects `"reels"`, leave the field out and check the read-back.
+  - Do not send `shareToFeed`.
+- `content` (same caption), `mediaItems`, `scheduledFor` in UTC with `timezone: "UTC"`, `isDraft: false`, as for any post.
+- Upload each version as its own file. Do not reuse one uploaded link for two posts.
+
+## Reading it back
+
+`get_post` *(docs)* for each one. Require all three:
+
+1. `status` is `scheduled`
+2. the time is the slot you planned
+3. the Instagram entry shows `trialParams.graduationStrategy` as `MANUAL`
+
+Check the third on what Zernio returns, not on what you sent.
+
+## Getting the numbers
+
+| Number | From Zernio | By hand |
+|---|---|---|
+| Views, likes, comments, shares, saves | `get_post_metrics` *(docs)* | Instagram app: open the reel, View insights |
+| Skip rate | On v1 the analytics call returned a `reelsSkipRate` field for reels *(run)*. Zernio's current docs do not list it, so it may be missing | Instagram app insights for the reel, or Meta's Edits app, which lists it per reel |
+
+If skip rate is not returned, ask the person to read it from the app for each version. Never work it out from other numbers.
+
+## Things that go wrong
+
+| What you see | What to do |
+|---|---|
+| 409 / "duplicate content" | Two versions have the same caption and file, or the post already exists. Find the existing post. Fix the caption's first line only if they really are two versions |
+| status `draft` | Report it. With a yes, update to `isDraft: false` with the same time and read back |
+| Graduation is not `MANUAL` on the read-back | Stop the batch and report. Do not let it go out |
+| The trial published as a normal reel | Report at once with the link. The person decides whether to archive it in the app |
+| 5xx on create | It may have worked. List scheduled posts before creating again |

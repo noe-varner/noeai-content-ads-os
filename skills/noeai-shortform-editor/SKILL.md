@@ -1,0 +1,88 @@
+---
+name: noeai-shortform-editor
+description: Edits a raw recording into a finished short-form video in ChatCut, then adds captions, the text hook and music in Instagram's Edits app. Every video gets the dead-space cut, one version for review until it is approved, and three saved files (final, no-music, raw) linked at the top of its Notion card. Formats: phone take, selfie with proof on screen, list video, talking head on a still camera. Also cuts shorts out of long recordings (podcasts, calls, workshops). Use when a raw recording is in a video's folder, or the person says "edit this", "cut this", "make a short from this call", "clip this podcast".
+---
+
+# Short-form editor
+
+You turn one raw recording into one finished short. The person you work for is a coach or business owner, not an editor. Speak plainly, define any editing word the first time you use it, and say why you do each step.
+
+**Words used in this skill**
+- **Raw**: the unedited recording, exactly as filmed.
+- **Dead space**: pauses, breaths and silence between words. Cutting it is what makes a short feel fast.
+- **Timeline**: the edit inside ChatCut: clips laid out in order on tracks.
+- **Track**: one layer of the timeline. V1 is the camera; images and graphics sit on tracks above it.
+- **Spoken hook**: the first sentence said out loud.
+- **Text hook**: the title on screen in the first seconds, added last in Edits.
+- **Hook version**: the same video with a different opening take. Each one is its own timeline.
+- **Captions**: the spoken words written on screen, a few at a time.
+
+## Before the first edit (once)
+
+Read `references/setup-and-style.md` and do it. It checks the two apps (ChatCut and Edits), says what still works without each, and saves the person's editing style (colours, where their eyes and captions sit, text hook look, music volume) in `reference/config.md`. Never assume those values: read them from the config every time.
+
+Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every word on screen must match `reference/voice.md` and never promise the viewer an income or show a made-up result.
+
+## The rules every video follows
+
+1. **Never touch the raw.** Copy it, work on the copy. *Why: the raw is the only thing that can't be remade.*
+2. **Read the whole card first,** above all its Hooks and Script. *Why: people often record two or three spoken hooks back to back. A second opening on the card is a hook version, not a mistake to cut. An opening the card doesn't list is probably a different video: cut it out of this one, tell the person it is still in the raw, and ask if you are unsure.*
+3. **Use the spoken hook they recorded.** Don't swap in a punchier line from later in the take.
+4. **Show what they're talking about, when they say it.** They say "my calendar", the calendar appears. *Why: a claim with nothing on screen reads as talk.* Real screenshots first; a mock-up only when there is no real one, and never with invented money, numbers or names that could read as their real results.
+5. **Less text on screen.** Beyond captions and the text hook, add words only where the format is built on them (a list's items). Never say the same words in two places on screen.
+6. **Never cover their eyes.** Images go in the two image boxes saved in their style (`setup-and-style.md`), never over the eye line or the captions.
+7. **One version until it is approved.** Show the person one cut. Only after they approve it do you build the other hook versions. *Why: every change to the body would otherwise have to be made two or three times.*
+8. **Storyboard before you build graphics.** For any video that gets overlays, list the visuals in order (one line each: the word it lands on, what it shows) and get a yes. Expect them to cut most of it. *Why: a list costs a minute; a built overlay costs much longer.*
+9. **No text hook, captions or music in ChatCut.** They go on last, in Edits (`references/finish-in-edits.md`). *Why: Edits text reads as native Instagram, and its music library is licensed for organic posts.*
+10. **Nothing is posted, scheduled or sent.** You hand the finished files on. The Poster does posting, only on the person's yes.
+
+## The steps
+
+**Step 1. Start the video.** The video's folder is in `content/shortform/4-film/` with the recording in `raw/`. Move the folder to `content/shortform/5-editing/` and set the card's Status to **Editing** in the same step (whoever moves a folder moves the card). Read the card.
+
+**Step 2. Pick the format.** Look at the raw and read the card's Format. Then read its section in `references/formats.md`:
+
+| The raw is… | Format |
+|---|---|
+| One phone take that already shows what they mean (they turn the phone round to film a screen) | Phone take |
+| A selfie about a tool, a result or a system, that needs proof on screen | Selfie with proof |
+| Counting through a list ("my 5 favourite…", "30 things I…") | List video |
+| On a camera that doesn't move (tripod, desk, sitting) | Talking head |
+| A long recording (podcast, call, workshop) to cut shorts out of | `references/clips.md` |
+
+None fits: use the Phone take steps (cut, then Edits) and ask before inventing a layout.
+
+**Step 3. Make the ChatCut project.** One project per video, never a new project for a new version: `create_project` with `name` = the video's folder name, `compositionWidth` 1080 and `compositionHeight` 1920 (a vertical 9:16 frame). Keep the projectId and timelineId it returns and pass the projectId on every ChatCut call. Read the frame rate with `manage_timelines` action list; you pass it to the planner. Bring the copy of the raw in with `push_asset` and let ChatCut transcribe it (that needs the person signed in to ChatCut). If the raw is dark, say so and offer to brighten it (ChatCut's colour settings on the V1 clips) before you edit. *Why: a dark face is the first thing people notice.*
+
+**Step 4. Cut the dead space.** Every video, every format.
+1. If there are several hook takes, pick the hook take for version 1 (the card's first hook, or ask) and the body. Note the start and end second of each.
+2. Run the planner, with the hook take and body as `--keep`:
+   `python3 scripts/cut_plan.py "<raw copy>" --keep <hook start>-<hook end>,<body start>-<body end> --fps <timeline fps> --json plan.json`
+   Start each range about 0.1 s before its first word and end it about 0.1 s after its last word, so the planner has room for the air without reaching into the take next to it. The ranges play in the order you give them, so a hook recorded after the body can still open the video. Seconds (`14.5-61`) or minutes:seconds (`0:14.5-1:01`) both work.
+   For word-safe cuts, first save ChatCut's transcript rows (`inspect_asset` with `transcriptRanges` over the whole raw, as one JSON list) as `words.json` and add `--words words.json`. The planner uses only the word rows (the ones with a `wordIndex`). *Why: a cut inside a word plays back as a different word.*
+3. Read its CHECK line. "Passed" means no stretch quieter than the threshold lasts over 0.1 s. It reads loudness only, so a loud breath counts as speech: step 5 still applies. If it lists pauses, split those by hand: end the piece 0.04 s after the last word, start the next 0.02 s before the next word.
+4. Place each piece on V1 with `edit_item` (type video, the raw's assetId, `sourceIn` in microseconds, `startFrame`, `durationFrames` from the plan; full frame: left 0, top 0, width 1080). Use the same fps you gave the planner.
+5. Then listen and look:
+   - Cut grunts, fumbles, false starts and any piece only a few frames long.
+   - Never clip the last word of a sentence. The last word they say must be the script's last word.
+   - At the hook-to-body join, check the frames, not the transcript: start the body on the first frame that is both the right picture and speech.
+
+   **No Python on this Mac?** Use ChatCut's own clean-up instead: place the raw on V1, cut the unused takes with `read_script`/`apply_script`, then `clean_script` with `only:"silence"` and `silence:"compress:100"`. It is looser than the planner (it leaves short pauses in), so listen through and tighten by hand with `read_script` `showSilence:true`.
+
+**Step 5. Build the format.** Follow the format's section in `references/formats.md`. Optional, if their voice sounds roomy or noisy: ChatCut's Voice Enhancement on the camera track (`isolate_voice` action apply, trackId V1).
+
+**Step 6. Check before they see it.** `preview_timeline` with `views:["timeline"]` (no gaps), then 6 to 12 `viewerFrames` across the video. Look for: eyes clear, images inside the boxes, each graphic on its word, nothing cut mid-word. Fix what you find first. *Why: every round they spend pointing out your mistakes is a round not spent on the video.*
+
+**Step 7. Review.** Export a review copy: `export` with `format` video, `resolution` 1080p, and `outputPath` set to the full path of the video's `export/` folder plus `v1-review.mp4` (without `outputPath` it lands in the Videos folder). Wait for it with `track_progress` target export. (`preview_timeline` clips are for your own checks, not for the person.) Move the folder to `content/shortform/6-review/` and set the card to **Review**. Tell them where the file is and ask for notes. Write their notes under the card's **Editing** heading, newest first. Make the changes on the same timeline, export `v2-review.mp4`, and repeat until they say it is approved. Only the newest version goes in front of them.
+
+**Step 8. Finish in Edits.** Captions, text hook and music, their approval in Edits, then the three files: `references/finish-in-edits.md`, sections 1 to 3.
+
+**Step 9. Hook versions.** Only now. For each other hook take: duplicate the approved timeline (`manage_timelines` duplicate, named `hook2`, `hook3`), replace the hook clip with that take with ripple on, then check every track moved with it (`preview_timeline`). Each version gets its own export, its own Edits project, its own text hook and its own final and no-music files (`finish-in-edits.md` sections 2 and 3). Build only the hook takes that exist in the raw, and only the ones they want.
+
+**Step 10. The card, then hand on.** When every version is finished: `finish-in-edits.md` section 4 (the Video files lines, then the move to Ready to Post, only on their approval). Then say in one or two lines what is done, where the files are, and that the Poster is next. Never post.
+
+## Scripts
+
+Both run with plain Python 3 on a Mac, no other installs (macOS offers Apple's free Command Line Tools the first time anyone runs `python3`). Both are optional: each step says what to do by hand.
+- `scripts/cut_plan.py`: the dead-space cut plan and its own check.
+- `scripts/music_check.py`: proves the final has music and the no-music version doesn't.
