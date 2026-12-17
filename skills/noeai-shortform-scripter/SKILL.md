@@ -34,12 +34,12 @@ Both are options for the person to take, change or ignore. Everything else in th
 
 ## Two ways to run
 
-**Quick start (no setup).** The person has only this skill and a video link or a pasted transcript. Work in the chat. Give the result as one block they can copy. Skip every step below that mentions a card or a folder.
+**Quick start.** The person has a video link or a pasted transcript and no card for this video yet. That includes a person who has run setup but has not linked Notion. Work in the chat. If a workspace exists, create the video's folder yourself at `content/shortform/3-scripting/YYYY-MM-DD-short-title/` and save the result in its `notes.md`; if there is no workspace, give the result as one block they can copy. Skip every step below that mentions a card.
 
 **Full workspace.** The person has run the setup. Then:
 
 - `reference/customer.md`, `reference/offer.md` and `reference/voice.md` say who they help, what they sell and how they talk. Read all three first.
-- `reference/config.md` holds the ids of their three Notion lists: **Content Pipeline** (one card per video), **My Content** (their own posted videos) and **Competitor Outliers** (other creators' videos that did well).
+- `reference/config.md` holds the ids of their Notion lists: **Content Pipeline** (one card per video), **My Content** (their own posted videos) and **Competitor Outliers** (other creators' videos that did well).
 - Each video has a folder under `content/shortform/`.
 
 If `reference/` is missing or blank, ask two questions and carry on: who do you help, and what is this video about. Never fill a blank with a guess.
@@ -58,7 +58,7 @@ This skill needs no paid app. If Notion is not connected, say so once and work i
 
 Ask for one video that did well and is the same shape as the one they want to make. Any niche counts. Same topic is not enough: a list needs a list, a tutorial needs a tutorial.
 
-- **They paste a transcript:** use it.
+- **They paste a transcript:** use it. A transcript does not show the words on screen or what the first second looks like. Ask once: "What words were on screen at the start, and what did the first second look like? Skip it if you do not know." Leave those lines empty if they skip.
 - **They give a link:** read it if you have a tool that can. If you cannot, say so plainly and ask them to paste the transcript, or to type the first line said, the words on screen at the start, and the main points in order. Do not guess what a video says from its link.
 - **The card already has one** under `### Reference video`: use that.
 - **They have none:** if Competitor Outliers has rows, show up to five in the same Format as links (creator, views, outlier score, one line on what it is) and let them pick by watching. If the list is empty, go on without one and say the hooks will be weaker.
@@ -77,7 +77,7 @@ In quick start, show this in chat. On a card, if `### Reference video` is empty,
 
 ### 2. Name the format
 
-Read the card's `Format`, or name it from the reference video. The twelve formats and their frameworks are in [`playbooks.md`](playbooks.md). Use one. Never blend two.
+Read the card's `Format`, or name it from the reference video. The twelve formats and their frameworks are in [`playbooks.md`](playbooks.md). Use one. Never blend two. If the reference opens like one format and continues like another, go by the body: the hook can borrow any angle, the body decides the format.
 
 If the Format is blank or looks wrong for this video, say which one you would use and why, and wait for a yes.
 
@@ -140,7 +140,7 @@ Ask them to talk it through, with numbered questions they can answer out loud, o
 - Put each sentence under its beat. **Do not reword.**
 - You may fix obvious dictation errors, and drop filler at the start of a line ("Yeah,", "Also,"). Tell them each fix.
 - If one sentence covers two beats, split it where their own words turn ("and even…", "but…").
-- The hook they opened with, or the one they say they want, becomes Hook 1. Keep the others below it to test.
+- The hook they opened with, or the one they say they want, becomes Hook 1. It replaces the weakest of your three, so there are still three in total. Say which one you dropped.
 - Keep `### Hooks` and `### Script` saying the same thing. When a hook changes in one, change it in the other in the same edit.
 - If they say something that might be a note to you and not a line, ask.
 - If new words cover a beat they already filled, the new words replace the old ones. Tell them.

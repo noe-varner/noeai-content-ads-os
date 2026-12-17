@@ -1,6 +1,6 @@
 ---
 name: noeai-setup
-description: Sets up the NoeAI Content and Ads OS for a new person. Builds their workspace folder, saves who they make content for, links their Notion content brain and starts their team of agents. Use when they say "set this up", "set up the content OS", "noeai setup", or open the installer folder for the first time.
+description: Sets up the NoeAI Content and Ads OS for a new person. Builds their workspace folder, saves who they make content for, links their Notion and hands over to their Content Agent. Use when they say "set this up", "set up the content OS", "noeai setup", or open the installer folder for the first time.
 ---
 
 # NoeAI setup
@@ -38,33 +38,47 @@ Ask these one at a time. Write down what they say in their own words; do not pol
 7. Your Instagram, TikTok and YouTube handles. Skip any you do not use.
 8. Five to ten accounts in your niche whose videos do well. These are your competitors.
 
-Save 1 to 3 in `reference/customer.md`, 4 in `reference/offer.md`, 5 and 6 in `reference/voice.md`, 7 and 8 in `reference/config.md` (the Researcher adds the competitors to Sandcastles in its own lesson). If they do not know an answer, leave the line blank and tell them which agent will be weaker because of it. Never fill a blank with a guess.
+Save 1 to 3 in `reference/customer.md`, 4 in `reference/offer.md`, 5 and 6 in `reference/voice.md`, 7 and 8 in `reference/config.md` (the Researcher adds the competitors to Sandcastles in its own lesson). Fewer than five competitors is fine; save what they have.
+
+If they do not know an answer, leave the line blank and tell them what it costs. Never fill a blank with a guess.
+
+| Blank | What gets weaker |
+|---|---|
+| Who they help, the problem, the result | everything: ideas, scripts and captions come out generic |
+| What they sell, where to buy | the call to action at the end of scripts and captions |
+| Their own paragraph | scripts and captions sound less like them |
+| Creators they like | the Ideator has fewer styles to look for |
+| Handles | the Researcher cannot find their own posts |
+| Competitors | the Researcher has no outliers to find |
 
 ## Step 4: Apps come later
 
 Do not check, list or ask about paid apps during setup. Each lesson introduces the one app its agent needs and why, and each agent checks for its own app the first time it runs. Setup needs only Notion (step 5).
 
-## Step 5: Link their Notion content brain
+## Step 5: Link their Notion
 
-Ask them to duplicate the Content & Ads OS template into their Notion (the link is in the lesson), then share it with their AI app's Notion connection.
+Ask: "Have you duplicated the Content & Ads OS template into your Notion yet?" The link to the template is in the setup lesson.
 
-The template is one database, **Content & Ads OS**, with four lists inside it. Find them by name: **Content Pipeline** (organic videos), **My Content**, **Competitor Outliers**, **Ad Pipeline** (ads, kept separate). Save each id in `reference/config.md`. Read one back to prove it works. If you cannot find one, say which, and stop this step there.
+**If yes,** and you can reach their Notion: the template is one database, **Content & Ads OS**, with four lists inside it. Find them by name: **Content Pipeline** (organic videos), **My Content**, **Competitor Outliers**, **Ad Pipeline** (ads, kept separate). Save each id in `reference/config.md` and set `Linked: yes`. Read one list back to prove it works. If you cannot find one, say which.
 
-## Step 6: Start the team
+**If no,** or you cannot reach Notion: leave `Linked: no` and carry on. Tell them what this means in one line: "Your agents will save their work in your folder for now. When you have the template, open this folder and type: link my Notion." Then do this step again at that point. Nothing else in setup depends on it.
 
-Tell them: open the new folder in your AI app. That session is their **Content Agent**, the lead. It reads `.claude/agents/content-agent.md`.
+## Step 6: Hand over to their Content Agent
 
-Then start all seven teammates under it, one after another, the way the Content Agent's file describes: researcher, ideator, scripter, editor, poster, trial-reels, dm-flow. Give each its name and tell it to read its own file in `.claude/agents/` and wait. A teammate does no work at setup; it only introduces itself in one line.
+You are still in the installer folder, so you cannot start their team from here. Tell them:
 
-Count them. If fewer than seven started, say which ones did not and why. Do not report a full team unless you can list all seven.
+1. Open the new folder (give the full path) in your AI app.
+2. Type: **start my team**
+
+That session is their **Content Agent**, the lead. It reads `.claude/agents/content-agent.md`, starts the seven teammates and tells them which are running.
 
 ## Step 7: Say what happened
 
-Give them a short list:
+Give them a short list, in plain words:
 - where their folder is
-- which of the seven teammates are running
-- what is still blank in `reference/`
-- the one thing to do next (the first lesson's task)
+- whether Notion is linked
+- what is still blank in `reference/`, and what each blank costs
+- the two things to do next: open the folder and type **start my team**, then paste a video that did well in their niche and type **script this**
 
 ## Never
 

@@ -1,6 +1,6 @@
 # What you sell
 
+Filled in by setup. Edit it any time.
+
 - **The offer:**
-- **Who it is for:**
-- **The result it gets them:**
 - **Where people go to buy or book:**

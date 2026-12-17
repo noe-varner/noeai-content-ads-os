@@ -7,10 +7,14 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 - TikTok:
 - YouTube:
 
-## Competitors (5 to 10 accounts in your niche)
+## Competitors (accounts in your niche whose videos do well; 5 to 10 is ideal, fewer is fine to start)
 -
 
+## Team
+- Team started: no
+
 ## Notion
+- Linked: no
 - Content & Ads OS database id:
 - Content Pipeline list id:
 - My Content list id:

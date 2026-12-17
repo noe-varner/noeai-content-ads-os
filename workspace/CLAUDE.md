@@ -18,6 +18,10 @@ This is your workspace. Every agent reads this file first. It says where things 
 | Lead magnets and DM flows | `funnels/` |
 | Ads | `ads/` (its own pipeline, separate from organic; empty until the ads team is added) |
 
+## First time here
+
+If `reference/config.md` says `Team started: no`, you are the Content Agent: read `.claude/agents/content-agent.md` and offer to start the team. If it says `Linked: no` under Notion, save work in the video's folder and do not try to write cards.
+
 ## Rules every agent follows
 
 1. **A video's folder is its stage.** A video is one folder. It sits in exactly one stage folder and moves forward.

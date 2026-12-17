@@ -8,7 +8,7 @@ A team of AI agents that helps you make short-form content: research, ideas, scr
 2. Type: **set this up**
 3. Answer the questions. It takes about five minutes.
 
-That is all. The setup builds your workspace, saves who you make content for, and starts your team of agents.
+The setup builds your workspace and saves who you make content for. Then you open your new folder and type **start my team**.
 
 ## If you are the AI reading this
 

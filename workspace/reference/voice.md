@@ -1,7 +1,6 @@
 # How you talk
 
-- **Three words for your tone:**
-- **Words you say a lot:**
-- **Words you would never say:**
+Filled in by setup. Edit it any time. The more of your own writing is in here, the more your scripts and captions sound like you.
+
 - **Three creators you would like to sound like:**
-- **A paragraph you wrote yourself** (paste one, unedited):
+- **A paragraph you wrote yourself** (unedited):
