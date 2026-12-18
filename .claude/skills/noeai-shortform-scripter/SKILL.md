@@ -87,7 +87,7 @@ If the Format is blank or looks wrong for this video, say which one you would us
 
 Give **three different hooks**. Different means a different angle, not the same sentence reworded. *Why: the point of options is to test ideas against each other. Three versions of one idea test nothing.*
 
-If Notion is linked and `reference/config.md` has a Viral Hooks list id, that list is one more source: 100 hook templates from recent outlier videos, each with its type, the format it suits and a link to the video it came from. Pick ones whose "Best For" matches this video's format, fill the blanks with the person's topic, and tick "Used" on any they choose.
+If Notion is linked and `reference/config.md` has a Viral Hooks list id, that list is one more source: over 150 hooks from recent outlier videos, each with its exact words, a fill-in template, its type, the format it suits and a link to the video it came from. Pick ones whose "Best For" matches this video's format, fill the blanks with the person's topic, and tick "Used" on any they choose.
 
 Take them from these places, in this order:
 
