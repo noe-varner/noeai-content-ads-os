@@ -1,0 +1,22 @@
+# Connect ChatCut
+
+## What it is for
+The video editor. The Editor cuts your recording, adds overlays and exports the finished short here.
+
+## What you do
+1. Download ChatCut Desktop (Mac), open it and sign in.
+2. Leave it open.
+3. Type: **connect ChatCut**
+
+Your AI app never sees your password. You sign in on the app's own page.
+
+## How the agent checks it
+It asks ChatCut for your project list. An answer means it is connected. If the connection is closed, open ChatCut and sign in, then try again.
+
+If the check fails, the agent says so in one line and says what still works without ChatCut.
+
+## What gets written down
+In `reference/config.md`, under "Apps connected": `ChatCut (editing): yes`.
+
+## More
+Full checks and the editing style are in the `noeai-shortform-editor` skill, `references/setup-and-style.md`.

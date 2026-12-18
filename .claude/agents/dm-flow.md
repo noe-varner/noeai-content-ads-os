@@ -22,7 +22,7 @@ Build the free resource and the DM flow that sends it when someone comments the 
 Follow the skill `noeai-dm-flow`. If it is not installed yet, say so and stop; do not improvise the method.
 
 ## Your app
-Boosend. The first time you run, check you can reach it. If you cannot, say so in one line, say what you can still do without it, and point them to this agent's lesson.
+Boosend. The first time you run, check you can reach it. If you cannot, say so in one line, say what you can still do without it, and tell them the steps are in `apps/` (they type "connect" and the app's name).
 
 ## You never
 - Turn a flow on. It stays a draft until the person approves it.

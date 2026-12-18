@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (2026-12-18)
+
+One folder, one command.
+
+- The folder you download is now your workspace. There is no second folder.
+- `/noeai-setup` starts your team of seven first, then builds your customer guide and offer guide from documents you drop in or from your answers.
+- `apps/` has one ready file per app. In each lesson you type "connect" and the app's name.
+- `routines/` holds the two data routines. Type "set up my data" and the blanks are filled in for you.
+
 ## 0.1.2 (2026-12-17)
 
 Fixes from the first test inside the Claude desktop app, where all seven teammates started and Notion linked.

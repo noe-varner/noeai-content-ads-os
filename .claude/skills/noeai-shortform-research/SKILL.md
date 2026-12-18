@@ -161,8 +161,8 @@ The database has two other lists. **Content Pipeline** belongs to the Ideator an
 
 A routine is a saved instruction the AI app runs by itself on a schedule. The course's last lesson has the person set up two, each doing half of Job 3 every day:
 
-- [routines/own-content.md](routines/own-content.md): their own videos into My Content.
-- [routines/competitor-outliers.md](routines/competitor-outliers.md): competitor outliers into Competitor Outliers.
+- `routines/own-content.md` in the workspace: their own videos into My Content.
+- `routines/competitor-outliers.md` in the workspace: competitor outliers into Competitor Outliers.
 
 Each file is a complete instruction to paste, with a suggested schedule and a first-run check. Help set one up only when the person asks, and fill the blanks from `reference/config.md` for them. A routine has nobody to ask, so it never spends credits and never fills hooks.
 

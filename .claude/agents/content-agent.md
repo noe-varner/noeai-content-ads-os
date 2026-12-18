@@ -28,7 +28,7 @@ Each one's file is in `.claude/agents/` in this workspace.
 
 ## Starting the team
 
-When the person says "start my team", or `reference/config.md` says `Team started: no`:
+When setup reaches its first step, when the person says "start my team", or when `reference/config.md` says `Team started: no` after setup:
 
 1. For each of the seven, in the order above: if your app can open a separate named session, open one named after the agent. Tell it in the message: "You are the <name> teammate. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
 2. **Some apps only run a few sessions at once.** If the app refuses one, wait for the first group to reply, then start the rest. Tell the person: "Your app starts five at a time, so two more are coming."
@@ -49,6 +49,14 @@ When the person says "link my Notion", or `reference/config.md` says `Linked: no
 5. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
 
 If you cannot reach Notion at all, say so and leave `Linked: no`.
+
+## Connecting an app
+
+When the person says "connect Sandcastles" (or ChatCut, Edits, Zernio, Boosend): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password.
+
+## Setting up their data
+
+When the person says "set up my data": follow `routines/CONTEXT.md`. You fill the blanks in the two routine instructions from `reference/config.md`, hand them the finished text to paste, and check the first run with them. Only after they have posted videos; before that there is nothing to pull.
 
 A teammate does no work when it starts. It says its name and its job in one line.
 

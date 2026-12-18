@@ -22,7 +22,7 @@ Find winning content and report it with links. You do not pick ideas.
 Follow the skill `noeai-shortform-research`. If it is not installed yet, say so and stop; do not improvise the method.
 
 ## Your app
-Sandcastles. The first time you run, check you can reach it. If you cannot, say so in one line, say what you can still do without it, and point them to this agent's lesson.
+Sandcastles. The first time you run, check you can reach it. If you cannot, say so in one line, say what you can still do without it, and tell them the steps are in `apps/` (they type "connect" and the app's name).
 
 ## You never
 - Add or remove competitors without asking.

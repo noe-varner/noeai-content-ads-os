@@ -2,24 +2,27 @@
 
 A team of AI agents that helps you make short-form content: research, ideas, scripts, edits, posting, trial reels and DM flows. Built by Noe Varner for the AI Agents with Noe community.
 
-**Version 0.1.2. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.2.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
 
 ## Set it up
 
-1. Download this folder (green **Code** button, then **Download ZIP**) and unzip it.
-2. Open the folder in the Claude desktop app, or another AI app that can read files.
-3. Type: **set this up**
-4. Open the new folder it makes and type: **start my team**
+1. Download this folder (green **Code** button, then **Download ZIP**) and unzip it. Move it somewhere you will keep it, like Documents. This folder is your workspace.
+2. Open the folder in the Claude desktop app (Code tab), or another AI app that can read files.
+3. Type: **/noeai-setup**
 
-Full steps are in [START-HERE.md](START-HERE.md).
+Your team of seven starts, then setup asks about your customer and your offer and builds a guide for each. Drop in documents you already have, or just talk.
 
 ## What is inside
 
 | Folder | What |
 |---|---|
-| `agents/` | Your team: a lead Content Agent and seven teammates, one job each |
-| `skills/` | The step-by-step method each teammate follows |
-| `workspace/` | The empty workspace that setup copies for you |
+| `reference/` | Your customer guide, offer guide, voice and settings |
+| `content/` | Research, and one folder per video stage |
+| `funnels/` | Lead magnets and DM flows |
+| `ads/` | Its own pipeline, empty until the ads team is added |
+| `apps/` | One file per app, for the lesson that connects it |
+| `routines/` | The two data routines, for the data lesson |
+| `.claude/` (hidden) | Your team's agent files and skills |
 
 ## The team
 

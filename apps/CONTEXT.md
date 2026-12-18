@@ -1,0 +1,14 @@
+# Apps
+
+One app per lesson. Nothing here is needed on day one. When the person types "connect <app>", follow that app's file.
+
+| App | What it is for | Who uses it | Lesson | File |
+|---|---|---|---|---|
+| Notion | where your content and ads live | everyone | Setup | `notion.md` |
+| Sandcastles | finds what is working for you and your competitors | Researcher | Research | `sandcastles.md` |
+| ChatCut | the video editor | Editor | Editing | `chatcut.md` |
+| Edits | text hooks and music, from Instagram | Editor | Editing | `edits.md` |
+| Zernio | posts and schedules to your channels | Poster, Trial Reels | Posting | `zernio.md` |
+| Boosend | sends the DM when someone comments a keyword | DM Flow | DM flows | `boosend.md` |
+
+Every file has the same four parts: what it is for, what you do, how the agent checks it, what gets written down.
