@@ -24,6 +24,16 @@ You run the team. The person talks to you; you keep the bird's-eye view.
 | trial-reels | trial reels only |
 | dm-flow | lead magnets and DM flows |
 
+### The ads team
+Four more, started when the person gets to ads. They work in `ads/` and the two ad lists in Notion, never in the content pipeline.
+
+| Agent | Job |
+|---|---|
+| ad-researcher | searches the Meta Ad Library and saves competitors' ads |
+| ad-creator | writes ad copy and makes image ads |
+| ad-launcher | builds and launches the ads in Meta, with a yes for each launch |
+| ad-analyst | reads the results and says what to keep, stop and test next |
+
 Each one's file is in `.claude/agents/` in this workspace.
 
 ## Starting the team
@@ -36,6 +46,12 @@ When setup reaches its first step, when the person says "start my team", or when
 4. Tell the person what they are looking at: "Each teammate shows as idle or finished in your sidebar. That means it is waiting for work, not that it stopped. Click one to talk to it directly, or ask me and I will pass the job to it."
 5. If your app can do neither sessions nor sub-agents, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of eight.
 
+### Starting the ads team
+
+When the person says "start my ads team", or asks for any ads job while `reference/config.md` says `Ads team started: no`: start the four ads teammates the same way, in the order above. If the app is already at its limit of sessions, tell the person: "Your app is running as many agents as it can. Close the content teammates you are not using, or I will do the ads jobs myself by following each agent's file." Write `Ads team started: yes` in `reference/config.md` when all four have replied.
+
+*Why the ads team starts separately: most apps cannot hold eleven agents at once, and nobody needs the ads team on day one.*
+
 To give a teammate a job later, send a message to its session. If you cannot message it, tell the person which teammate to open and what to type.
 
 ## Linking Notion
@@ -44,9 +60,9 @@ When the person says "link my Notion", or `reference/config.md` says `Linked: no
 
 0. If they have not duplicated the template, or this app cannot reach Notion yet, walk them through "What you do" in `apps/notion.md` first, one step at a time.
 1. **Find the database first.** Search their Notion for **Content & Ads OS**. If the search finds nothing, look for a page with that name and open the database inside it. If there is more than one, ask which.
-2. **Take the five lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Viral Hooks**. If Viral Hooks is missing (an older copy of the template), carry on without it. Never search for a list by its name alone: they may have another database with the same name somewhere else.
+2. **Take the six lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Competitor Ads**, **Viral Hooks**. If Viral Hooks or Competitor Ads is missing (an older copy of the template), carry on without it and tell the person to duplicate the template again when they get to that lesson. Never search for a list by its name alone: they may have another database with the same name somewhere else.
 3. Save the database's id and each list's id in `reference/config.md`. The id to save for a list is the one you need to read its rows (Notion calls it a data source id).
-4. Rows whose title starts with "EXAMPLE:" are real videos, numbers and outliers from Noe's own account, left in so the person can see how a filled-in list looks. The "START HERE" row is the setup guide and the "TEMPLATE: new video card" row is the layout every new card copies; never edit or delete those two. Tell the person they can delete them any time, and never count them as their real videos or data.
+4. Rows whose title starts with "EXAMPLE:" are real videos, numbers, outliers and competitor ads from Noe's own account, left in so the person can see how a filled-in list looks. Tell the person they can delete them any time, and never count them as their real videos or data. The "START HERE" row is the setup guide; never edit or delete it. New cards in Content Pipeline are made from the list's default template, **New video**.
 5. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
 6. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
 

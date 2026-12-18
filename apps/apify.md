@@ -3,6 +3,8 @@
 ## What it is for
 Reads an Instagram reel and gives back what was said and what was written on screen, so your Researcher can break down why a video worked: its hook, format and topic. Used by the Researcher, through the `noeai-analyze-content` skill.
 
+Your Ad Researcher uses it too, to pull competitors' ads from the Meta Ad Library. It reads the price from Apify before each search and asks you first.
+
 Apify is pay-as-you-go. A breakdown costs about 8 cents a video, paid from your own Apify balance, and only for videos it reads successfully. You choose the most videos it may do in a day.
 
 ## What you do

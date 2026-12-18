@@ -116,7 +116,7 @@ If they get stuck on a step, ask what they see on their screen and work from tha
 1. Check the seven teammates from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all seven jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
 2. Write `Setup done: yes` in `reference/config.md`.
 3. Give them this, in plain words:
-   - who is on their team, by name, and that idle means waiting
+   - who is on their team, by name, and that idle means waiting. Add one line: "You also have an ads team of four (Ad Researcher, Ad Creator, Ad Launcher, Ad Analyst). It starts when you type **start my ads team**."
    - where their two guides are, and what is listed under "Not yet known"
    - whether Notion is linked
    - **what comes later, one lesson at a time.** Do not do any of it now:
@@ -128,6 +128,7 @@ If they get stuck on a step, ask what they see on their screen and work from tha
      | Posting lesson | Zernio | connect Zernio |
      | DM flow lesson | Boosend | connect Boosend |
      | Data lesson, after they have posted | the two data routines | set up my data |
+     | Ads lessons | your four ads agents, then Meta Ads and KIE.ai | start my ads team |
 
    - the one thing to do next: paste a video that did well in their niche and type **script this**
 

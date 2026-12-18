@@ -2,7 +2,7 @@
 
 One video is two things that always match: a page in the **Content Pipeline** list in Notion (the card) and a folder in `content/shortform/`. Whoever moves the folder changes the card's Status in the same step.
 
-Find the Content Pipeline by the id in `reference/config.md`. Use whatever Notion connection the person's AI app has. The list holds a card called **TEMPLATE: new video card**. Every new card copies its layout; never edit or delete it. Cards that start with EXAMPLE are Noe's own videos, there to show a filled-in card; never count them as the person's.
+Find the Content Pipeline by the id in `reference/config.md`. Use whatever Notion connection the person's AI app has. The list has a default template called **New video**. Make every new card from it (if your Notion tool can apply a template, use the default one; if it cannot, open the template, copy its layout into the new card and fill it in). Never edit the template. Cards that start with EXAMPLE are Noe's own videos, there to show a filled-in card; never count them as the person's.
 
 ## The folder
 

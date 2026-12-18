@@ -21,7 +21,7 @@ Your agent gives you these one at a time and waits for you after each.
 Your AI app never sees your password. You sign in on Notion's own page.
 
 ## How the agent checks it
-It finds the Content & Ads OS database, then the five lists inside it, and reads one card back from Content Pipeline.
+It finds the Content & Ads OS database, then the six lists inside it, and reads one card back from Content Pipeline.
 
 If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: everything, saved in your folder in place of Notion cards.
 

@@ -1,8 +1,8 @@
 # NoeAI Content & Ads OS
 
-A team of AI agents that helps you make short-form content: research, ideas, scripts, edits, posting, trial reels and DM flows. Built by Noe Varner for the AI Agents with Noe community.
+A team of AI agents that helps you make short-form content (research, ideas, scripts, edits, posting, trial reels and DM flows) and run ads (research, creative, launching and reading the results). Built by Noe Varner for the AI Agents with Noe community.
 
-**Version 0.3.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.4.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
 
 ## Set it up
 
@@ -19,7 +19,7 @@ Your team of seven starts, then setup asks about your customer and your offer an
 | `reference/` | Your customer guide, offer guide, voice and settings |
 | `content/` | Research, and one folder per video stage |
 | `funnels/` | Lead magnets and DM flows |
-| `ads/` | Its own pipeline, empty until the ads team is added |
+| `ads/` | Your ads: research, creative, launches and reports |
 | `apps/` | One file per app, for the lesson that connects it |
 | `routines/` | The two data routines, for the data lesson |
 | `.claude/` (hidden) | Your team's agent files and skills |
@@ -36,6 +36,16 @@ Your team of seven starts, then setup asks about your customer and your offer an
 | Poster | captions and scheduling | Zernio |
 | Trial Reels | Instagram trial reels only | Zernio |
 | DM Flow | lead magnets and the DM flows that deliver them | Boosend |
+
+### The ads team
+Starts when you type **start my ads team**.
+
+| Agent | Job | App it uses |
+|---|---|---|
+| Ad Researcher | searches the Meta Ad Library and saves the ads your competitors keep running | Meta Ads |
+| Ad Creator | writes the ad copy and makes image ads | KIE.ai |
+| Ad Launcher | builds and launches your ads, and asks before anything goes live | Meta Ads |
+| Ad Analyst | reads your results with you and says what to keep, stop and test next | Meta Ads |
 
 You do not need every app on day one. Each lesson introduces one.
 

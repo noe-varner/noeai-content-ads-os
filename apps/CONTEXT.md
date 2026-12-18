@@ -1,16 +1,18 @@
 # Apps
 
-One app per lesson, except Research, which has two. Nothing here is needed on day one. When the person types "connect <app>", follow that app's file.
+One app per lesson, except Research and Ads, which have two each. Nothing here is needed on day one. When the person types "connect <app>", follow that app's file.
 
 | App | What it is for | Who uses it | Lesson | File |
 |---|---|---|---|---|
 | Notion | where your content and ads live | everyone | Setup | `notion.md` |
 | Sandcastles | finds what is working for you and your competitors | Researcher | Research | `sandcastles.md` |
-| Apify | reads each winning video so it can be broken down (hook, format, topic) | Researcher | Research | `apify.md` |
+| Apify | reads each winning video so it can be broken down (hook, format, topic), and pulls competitors' ads from the Meta Ad Library | Researcher, Ad Researcher | Research | `apify.md` |
 | ChatCut | the video editor | Editor | Editing | `chatcut.md` |
 | Edits | text hooks and music, from Instagram | Editor | Editing | `edits.md` |
 | Zernio | posts and schedules to your channels | Poster, Trial Reels | Posting | `zernio.md` |
 | Boosend | sends the DM when someone comments a keyword | DM Flow | DM flows | `boosend.md` |
+| Meta Ads | Meta's own connector: searches the Ad Library, launches ads, reads results | Ad Researcher, Ad Launcher, Ad Analyst | Ads | `meta-ads.md` |
+| KIE.ai | makes the ad images, with whichever image model you pick | Ad Creator | Ads | `kie.md` |
 
 **Words used here.** A *connector* is how your AI app talks to another app; you add one in your AI app's settings and sign in once. A *routine* is a saved instruction Claude runs on a schedule.
 

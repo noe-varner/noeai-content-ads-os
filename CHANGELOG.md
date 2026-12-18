@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (2026-12-18)
+
+- The ads team: four new agents, started with "start my ads team".
+  - Ad Researcher searches the Meta Ad Library and saves the ads competitors keep running to a new Competitor Ads list.
+  - Ad Creator writes ad copy and makes image ads through KIE.ai.
+  - Ad Launcher builds ads through Meta's own connector, paused, and switches them on only with a yes.
+  - Ad Analyst pulls your results and reads them with you. Drop your own rules in `ads/sops/` and it follows them.
+- New app files: Meta Ads and KIE.ai.
+- The Notion template has a real card template in Content Pipeline, a Competitor Ads list, and more fields on Ad Pipeline.
+
 ## 0.3.0 (2026-12-18)
 
 From Noe's first full run-through.

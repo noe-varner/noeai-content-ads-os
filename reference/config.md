@@ -20,19 +20,52 @@ Set by your Researcher when you connect Apify.
 - Setup done: no
 
 ## Team
+- Ads team started: no
 - Team started: no
 
 ## Data
 - Data routines: off
 
+## Ads
+Asked by your Ad Launcher and Ad Analyst the first time they run.
+- Ad account name:
+- Ad account id:
+- Currency:
+- Facebook Page:
+- Instagram account:
+- Landing link:
+- A result is:
+- Most I can pay for one result:
+- Countries:
+- Daily budget per ad set:
+
+## Ad competitors
+Advertisers whose ads your Ad Researcher watches. It asks for these the first time it runs.
+- Country:
+-
+
+## Ad research
+Set by your Ad Researcher when you agree to searches through Apify.
+- Ad searches through Apify agreed:
+- Most ads a search:
+
+## Ad creative
+Set by your Ad Creator the first time it runs.
+- Brand colours:
+- Type feel:
+- Logo file:
+- Image shape:
+- Image model:
+
 ## Notion
-One database, "Content & Ads OS", with five lists inside it: Content Pipeline, My Content, Competitor Outliers, Ad Pipeline and Viral Hooks (over 150 hooks from recent outlier videos to start from). The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same lists.
+One database, "Content & Ads OS", with six lists inside it: Content Pipeline, My Content, Competitor Outliers, Ad Pipeline, Competitor Ads and Viral Hooks (over 150 hooks from recent outlier videos to start from). The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same lists.
 - Linked: no
 - Content & Ads OS database id:
 - Content Pipeline list id:
 - My Content list id:
 - Competitor Outliers list id:
 - Ad Pipeline list id:
+- Competitor Ads list id:
 - Viral Hooks list id:
 
 ## Apps connected (yes / no)
@@ -42,5 +75,7 @@ Each app is connected in its own lesson. Steps for each are in `apps/`.
 - Notion:
 - Zernio (posting):
 - Boosend (DM flows):
+- Meta Ads (ad library, launching, results):
+- KIE.ai (ad images):
 - ChatCut (editing):
 - Edits (text hooks and music):
