@@ -66,6 +66,8 @@ A real customer result may be used when all four are true:
 
 If the customer was paid or given something for the testimonial, the ad says so.
 
+**A body number in a health or fitness ad** ("lost 9 kg") is the riskiest kind of proof on Meta: ads about weight get extra review and before-and-after framing is refused. Keep it only as that named person's story, with their yes, with no picture of a body and no line telling the viewer they will get the same. Tell the person it may be rejected and offer a version without the number.
+
 Prefer results that are not dollar figures or body numbers: "booked her first five clients", "ran her first workshop". They carry the same weight with less risk.
 
 **The person's own result** ("how I went from 3 clients to a waitlist") is theirs to tell, as their own story. It still cannot turn into a promise about the viewer.
@@ -76,5 +78,5 @@ Do not fix these yourself. Show the line and ask.
 
 - The ad needs a number, a price, a guarantee or a deadline you were not given.
 - The ad uses a customer's name, face or result and you have not been told they agreed.
-- The offer is in health, money, housing, jobs or credit.
+- The offer is in health, money, housing, jobs or credit. Ask: "Your offer is in an area Meta checks harder. Are you fine with me keeping every claim to what one named customer got, with no promise to the viewer?" Money, housing, jobs and credit offers also need a special setting when launched; tell the Ad Launcher.
 - The person asks you to keep a line that fails the check. Explain which line and why once, in plain words. If they still want it, write it in the brief as their decision and leave the card at `Creative`. You do not mark it ready.

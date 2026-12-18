@@ -13,7 +13,7 @@ Commands
     make        Make images.
 
     python3 kie_image.py make --prompt-file prompt.txt --count 3 \
-        --aspect 4:5 --name problem-fix --out ads/creative/2026-01-05-problem-fix/drafts
+        --aspect 4:5 --name problem-fix --out ads/2-creative/2026-01-05-problem-fix/drafts
 
     Add --ref <file or link> (repeatable) to edit or build on existing images.
     Add --model <name> to use another model.

@@ -1,15 +1,17 @@
-# Ads
+# Ads: one folder per stage
 
-Ads are kept apart from organic content. They have their own pipeline in Notion (the **Ad Pipeline** tab) and their own folder here. An organic video never gets an ad status, and an ad never sits in `content/shortform/`.
+Ads are kept apart from organic content. They have their own lists in Notion (**Ad Pipeline** and **Competitor Ads**), their own four agents, and this folder. An organic video never gets an ad status, and an ad never sits in `content/shortform/`.
+
+Work moves left to right. Each stage belongs to one agent. The card's Status in the Ad Pipeline says where each ad is.
+
+| Folder | Who works here | What is in it | Notion | Done when |
+|---|---|---|---|---|
+| `1-research/` | Ad Researcher | One file per search, named `ad-research-YYYY-MM-DD.md`. `creative/` holds saved copies of competitors' pictures | Competitor Ads list | You have picked the ads or angles worth making |
+| `2-creative/` | Ad Creator | One folder per batch, named `YYYY-MM-DD-short-name/`: the words, the prompts, every draft, the approved pictures. `_my-photos/` holds your own photos | Ad Pipeline: Idea, Scripting, Creative, Review, then Ready to Launch | You approved the ad and it passed the rules check |
+| `3-launches/` | Ad Launcher | One file per launch: the plan you said yes to and what was built | Ad Pipeline: Ready to Launch, then Live or Killed | The ad is on, or paused |
+| `4-reports/` | Ad Analyst | One file per read of the numbers. `exports/` is where you drop files exported from Ads Manager | Ad Pipeline: Live, then Winner | You know what to keep, stop and test next |
+| `sops/` | You | Your own rules for judging and setting up ads. Drop any text file here; the Ad Launcher and Ad Analyst follow yours over their defaults | none | |
 
 The ad statuses are: Idea, Scripting, Creative, Review, Ready to Launch, Live, Winner, Killed.
 
-| Folder | What is in it | Who writes it |
-|---|---|---|
-| `research/` | what competitors are running and what is working, one file per look. `research/creative/` holds saved copies of their pictures | Ad Researcher |
-| `creative/` | finished ad images and their copy, one folder per batch. `creative/_my-photos/` holds your own photos | Ad Creator |
-| `launches/` | the plan for each launch and what was built | Ad Launcher |
-| `reports/` | each read of the numbers. `reports/exports/` is where you drop files exported from Ads Manager | Ad Analyst |
-| `sops/` | your own rules for judging ads. Drop any text file here and the Ad Analyst follows it | you |
-
-Folders appear the first time an agent writes to them. To start the four ads agents, type **start my ads team**.
+What the Analyst learns goes back to stage 1 and 2: a winner becomes the next batch's starting point.

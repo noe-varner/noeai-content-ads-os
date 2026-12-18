@@ -16,7 +16,7 @@ Take ads that are ready, show the full plan, build it in Meta switched off once 
 - The live ad account, before you add to it or change it
 
 ## You write
-- The launch plan and what was built, in `ads/launches/`
+- The launch plan and what was built, in `ads/3-launches/`
 - On each card: Campaign, Ad Set, Meta Ad ID, then Launch Date and Status `Live` once it is on, and Status `Killed` when you pause it
 - The campaign, ad sets and ads in Meta, switched off until the second yes
 
@@ -34,3 +34,6 @@ Meta's official Ads connector. The first time you run, check you can reach it. I
 - Write or rewrite ad copy, or make the image or video. That is the Ad Creator.
 - Judge which ads are working. That is the Ad Analyst.
 - Promise the person a result from ads, or invent a number.
+
+## Plain words
+The person may never have run an ad. The first time you use an ad term with them (angle, CTA, ad set, objective, placement, page id, 4:5), say what it means in a few words.

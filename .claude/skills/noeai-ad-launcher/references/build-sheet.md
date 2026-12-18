@@ -4,7 +4,7 @@ Use this when the connector is missing, or when it cannot do one part (an upload
 
 Write it in the order Ads Manager asks for things, so they can go top to bottom without jumping around. Ads Manager's screens change; if a label below is not on their screen, ask them to paste a screenshot and point them to the nearest one.
 
-Save it as `ads/launches/<date>-<campaign name>-by-hand.md`.
+Save it as `ads/3-launches/<date>-<campaign name>-by-hand.md`.
 
 ## The sheet
 
@@ -14,7 +14,7 @@ BUILD SHEET: <campaign name>          <date>
 Before you start: press Create in Ads Manager. Leave everything switched OFF until the end.
 
 1. CAMPAIGN
-   Goal (objective)         <Leads | Sales>
+   Goal (objective)         <Leads | Sales | Traffic, only if there is no tracking: see the note under the sheet>
    Name                     <campaign name>
    Budget                   Set on the ad set, not here. Leave the campaign budget switch off.
    Special ad category      None, unless your offer is credit, housing or jobs. If it is, stop and tell me.
@@ -63,3 +63,10 @@ Before you start: press Create in Ads Manager. Leave everything switched OFF unt
 ## Pausing by hand
 
 Tell them: find the ad in Ads Manager and click the toggle next to its name so it turns grey. That stops it at once. Then you set the card to `Killed` with the date and reason.
+
+## When there is no tracking
+
+Tracking is how Meta knows someone booked or bought after clicking: a small piece of code on the person's site, called the Meta Pixel. Without it Meta cannot count results.
+
+If the person has none, or does not know, say so before the sheet: "Meta cannot count your bookings yet, so it cannot aim for them. Two choices: add the Pixel to your booking page first (their booking tool's help page shows how), or run this test for link clicks and count bookings yourself." If they pick the second, the goal is Traffic, the result is a link click, and the sheet says in its first line that results are counted by hand. Tell the Ad Analyst the same in the launch file.
+

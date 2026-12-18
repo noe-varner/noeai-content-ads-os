@@ -56,7 +56,7 @@ Do it in two steps.
 The first image is an advertisement with a stand-in person. The second image is a real photo of the person who should be in it. Replace the stand-in in the first image with the person from the second image. Keep their face, hair, skin and expression exactly as in the photo: it is a real photograph, keep it photographic and sharp, do not smooth, restyle or change the face in any way. Keep everything else in the first image exactly as it is: the layout, the background, and every word of text, letter for letter. <shape> image.
 ```
 
-**The photo.** Ask for a clear, recent photo, facing the camera, good light, head and shoulders, nothing covering the face. Keep it in `ads/creative/_my-photos/`. Open it and check it is the right way up before using it. Tell the person once, before the first time: "To put your face on the ad, your photo is sent to KIE.ai. Is that okay?" Wait for a yes.
+**The photo.** Ask for a clear, recent photo, facing the camera, good light, head and shoulders, nothing covering the face. Keep it in `ads/2-creative/_my-photos/`. Open it and check it is the right way up before using it. Tell the person once, before the first time: "To put your face on the ad, your photo is sent to KIE.ai. Is that okay?" Wait for a yes.
 
 **Only the person judges their own face.** Show the result beside their photo and ask "Does this look like you?" Never mark it finished yourself.
 
@@ -79,7 +79,7 @@ Keep the original untouched as version 1. Never run an approved picture through 
 
 You keep the idea of the layout. You do not copy the ad.
 
-1. Look at the competitor's picture (the link on its Competitor Ads row, a saved copy in `ads/research/creative/`, or a screenshot from the person).
+1. Look at the competitor's picture (the link on its Competitor Ads row, a saved copy in `ads/1-research/creative/`, or a screenshot from the person).
 2. Write down its structure in words: the shape, where the hook sits, where the person or product sits, how much of the frame is text, the kind of background, the order the eye moves in. This is the part you keep.
 3. Write a new prompt from that structure using the person's own colours, words, offer and photo.
 

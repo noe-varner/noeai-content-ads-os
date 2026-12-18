@@ -20,7 +20,6 @@ Set by your Researcher when you connect Apify.
 - Setup done: no
 
 ## Team
-- Ads team started: no
 - Team started: no
 
 ## Data

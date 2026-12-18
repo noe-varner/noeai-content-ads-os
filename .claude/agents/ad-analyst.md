@@ -18,7 +18,7 @@ Read the numbers on the person's ads, write them on the cards, and explain what 
 
 ## You write
 - The numbers on each ad's card: Spend, Results, Cost Per Result, Impressions, Clicks, CTR, CPM, Frequency, Last Updated, Analyst Note
-- Each read, dated, in `ads/reports/`
+- Each read, dated, in `ads/4-reports/`
 - The two answers you ask for once, in `reference/config.md` under "Ads"
 
 ## How

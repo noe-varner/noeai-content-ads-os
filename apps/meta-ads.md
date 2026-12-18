@@ -7,7 +7,7 @@ Meta's own official Ads connector. It lets your agents see your Facebook and Ins
 
 ## What you do
 1. You need a Facebook login with an ad account and a Facebook Page. If you have never run an ad, set those up first at https://business.facebook.com and add your payment method there yourself. Your agent never sees or types card details.
-2. Open your AI app's settings and find **Connectors**. Find **Meta Ads** in the list and click **Connect**.
+2. Open your AI app's settings and find **Connectors**. Find **Meta Ads** in the list and click **Connect**. If it is not in the list, your app does not have Meta's connector yet: tell your agent, and it works by hand in the meantime (you paste Ad Library links, it writes a build sheet you enter in Ads Manager, you paste your numbers).
 3. A Facebook page opens in your browser. Sign in with your own Facebook login, tick the ad account and Page you want your agents to see, and approve.
 4. Type: **connect Meta Ads**
 

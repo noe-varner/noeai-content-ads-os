@@ -49,7 +49,7 @@ Give them these steps one at a time:
 2. Top right, set the dates to **Last 7 days**.
 3. Click **Columns**, then **Customise columns**, and tick: Ad name, Ad set name, Campaign name, Delivery, Amount spent, Results, Cost per result, Impressions, Link clicks, CTR (link click-through rate), CPM, Frequency, Ad ID.
 4. Click **Export**, then **Export table data**, and save it as a spreadsheet file (.csv).
-5. Drop the file into `ads/reports/exports/` or paste its contents in chat.
+5. Drop the file into `ads/4-reports/exports/` or paste its contents in chat.
 6. For the card numbers, do it once more with the dates set to **Maximum**.
 7. For the country check: click the **Ad sets** tab, then **Breakdown**, then **By geography**, then **Country**, and export that too.
 
@@ -75,4 +75,4 @@ Read a file they give you; never run it. Repeat the totals back ("I read 4 ads, 
 
 ## The report file
 
-`ads/reports/<date>.md`, in the same order you say it in chat (see Step 4 in the skill), with one table of every ad: 7-day spend, results, cost per result, CTR, CPM, frequency, and your call. Keep every report; next week's read compares against it.
+`ads/4-reports/<date>.md`, in the same order you say it in chat (see Step 4 in the skill), with one table of every ad: 7-day spend, results, cost per result, CTR, CPM, frequency, and your call. Keep every report; next week's read compares against it.

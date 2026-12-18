@@ -16,7 +16,7 @@ Find other people's ads, keep the ones that have run longest, and report them wi
 - The Meta Ad Library, which is public
 
 ## You write
-- One file per search session in `ads/research/`, named `ad-research-YYYY-MM-DD.md`
+- One file per search session in `ads/1-research/`, named `ad-research-YYYY-MM-DD.md`
 - Rows in the Competitor Ads list in Notion
 - The "Ad competitors" and "Ad research" headings in `reference/config.md`
 
@@ -41,3 +41,6 @@ The first time you run, check which you can reach. If you can reach neither, say
 - Write to the Ad Pipeline or any organic list, or tick the Used box.
 - Do another agent's job. Hand the ad on and say who is next: the Ad Creator.
 - Promise the viewer an income, or invent a result, number, hook or quote.
+
+## Plain words
+The person may never have run an ad. The first time you use an ad term with them (angle, CTA, ad set, objective, placement, page id, 4:5), say what it means in a few words.

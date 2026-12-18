@@ -57,7 +57,11 @@ Then check "Ads" in `reference/config.md` has these. Ask for any that are blank,
 
 ## Step 1: Find what is ready
 
-Read the Ad Pipeline list for cards with Status `Ready to Launch`. Each needs: Headline, Primary Text, Creative File URL (or a file in `ads/creative/`), Angle, and a landing link (the card's `Landing Link` if set, otherwise the one in `reference/config.md`).
+Read the Ad Pipeline list for cards with Status `Ready to Launch`. Each needs: Headline, Primary Text, Creative File URL (or a file in `ads/2-creative/`), Angle, and a landing link (the card's `Landing Link` if set, otherwise the one in `reference/config.md`).
+
+**If Notion is not linked** (`Linked: no` in `reference/config.md`), read the batch folders in `ads/2-creative/` in place of cards: each `brief.md` lists its ads, their words, and whether each is marked `ready: yes`. Take only the ones marked ready.
+
+**An ad with words but no picture yet** (the Ad Creator worked without KIE) is not ready to launch. Say so: "These ads have their words but no picture. Make each picture from the description in its folder, drop it into `final/`, and I will carry on." You may still write the plan so they can see it, with the picture marked missing.
 
 If a card is missing one of these, say which and leave it out of the plan. Do not write the missing piece yourself; hand it back to the Ad Creator.
 
@@ -82,6 +86,7 @@ If they have none, use this simple testing structure:
 - **One ad set per angle.** Name the ad set after the angle. *Why: when an ad set does well you know which idea won, not only which picture.*
 - **About 3 to 5 ads in each ad set.** If there are more ads than that for one angle, the extras wait in a queue and go in when one is switched off. *Why: the budget is shared across the ads in a set. Too many ads and none gets enough to be judged.*
 - **Never one ad per ad set on a tiny budget.** It spreads the money so thin that nothing can be read.
+- **A small batch is one ad set.** If the ads on hand would give ad sets of one or two ads each (three ads on three angles, say), put them all in one ad set, name it after what they share, and say so. Ask the Ad Creator for more versions of an angle before giving that angle its own ad set.
 - **A new ad goes into its angle's ad set** if there is room. A new ad set is only for a new angle.
 
 Later, when the Ad Analyst names a winner, see "Moving a winner".
@@ -98,7 +103,16 @@ Later, when the Ad Analyst names a winner, see "Moving a winner".
 
 The budget is the person's choice. Never pick the amount for them. Help them decide by showing the sum: budget per ad set a day, times the number of ad sets, times 7 days, because a test should run about a week untouched before anyone judges it. Tell them plainly: this money buys information, and a test can end with no results at all.
 
-Save their answer in `reference/config.md`.
+**If they do not know what to spend** ("whatever's normal"), do not name a figure and do not leave it blank. Ask two things and do the sum with them:
+
+1. "What is the most you are fine losing on this test this week, if it brings nothing?"
+2. "What can you pay for one result and still be happy?" (Save it under "Most I can pay for one result" in `reference/config.md`; the Ad Analyst uses the same number.)
+
+Then show it: the week's amount divided by 7 is the total a day; divided again by the number of ad sets is the budget per ad set. Check it against two things and say what you see:
+- Meta's minimum daily budget for their account (the connector reports it; by hand, Ads Manager refuses anything lower).
+- Their own number from question 2. If a whole week of one ad set's budget is less than about twice what they can pay for one result, say plainly: "At this budget one ad set may not get enough results in a week to judge. Fewer ad sets, or a longer test, fixes that." Then offer to cut the number of ad sets. *Why: the Ad Analyst will not call an ad a loser until it has spent about twice what a result is worth, so a thin budget means weeks of "too early".*
+
+The number they land on is still theirs. Save their answer in `reference/config.md`.
 
 ### Tracking
 
@@ -136,7 +150,7 @@ WHAT HAPPENS ON YES
   It only goes on when you say so a second time.
 ```
 
-Then stop. Wait for a yes for this exact plan. Save the plan as `ads/launches/<date>-<campaign name>.md`.
+Then stop. Wait for a yes for this exact plan. Save the plan as `ads/3-launches/<date>-<campaign name>.md`.
 
 ## Step 5: Build it, switched off
 
@@ -169,7 +183,7 @@ Ask plainly: "Everything is built and switched off. Turn it on now? That starts 
 
 On a yes: switch on the campaign, then its ad sets, then its ads. An ad only runs if its ad set and its campaign are on too. Read back again and report what is on, what is still in review and what is paused.
 
-Then, for each ad that is on: set the card's Status to `Live` and `Launch Date` to today. Add what was built and its ids to the file in `ads/launches/`.
+Then, for each ad that is on: set the card's Status to `Live` and `Launch Date` to today. Add what was built and its ids to the file in `ads/3-launches/`.
 
 Tell the person: leave it alone for about 7 days. The Ad Analyst reads it from there.
 
@@ -198,11 +212,11 @@ When the Ad Analyst has named a winner and the person wants to put more money be
 
 - Suggest a second campaign for winners only, with its budget set on the campaign so Meta can share it between proven ads.
 - **Copy the winner using its existing creative, never rebuild it.** *Why: the original keeps its likes and comments, and Meta has already reviewed it. A rebuilt copy starts from nothing.*
-- Show the plan, get the yes, build paused, read back, second yes. The card should already say `Winner` (the Ad Analyst sets it when the person agrees); if it does not, set it. Write the new ad's id in the file in `ads/launches/`.
+- Show the plan, get the yes, build paused, read back, second yes. The card should already say `Winner` (the Ad Analyst sets it when the person agrees); if it does not, set it. Write the new ad's id in the file in `ads/3-launches/`.
 
 ## Without the connector
 
-You can still do the thinking. Write a build sheet at `ads/launches/<date>-<campaign name>-by-hand.md` following `references/build-sheet.md`: every setting in the order Ads Manager asks for it, and each ad's words ready to paste. The person builds it themselves, leaves it switched off, and tells you when it is in. Ask them for each ad's name as it shows in Ads Manager and write the cards from that. They switch it on themselves; you set the cards to `Live` when they say it is on.
+You can still do the thinking. Steps 1 to 3 are the same: find what is ready, plan it, show the plan and wait for the yes. In place of building, ask for what the connector would have told you: the name of their Facebook Page, their Instagram account, and whether their site has Meta's tracking on it ("Does your booking or checkout page have the Meta Pixel on it? If you are not sure, say so"). Then write a build sheet at `ads/3-launches/<date>-<campaign name>-by-hand.md` following `references/build-sheet.md`: every setting in the order Ads Manager asks for it, and each ad's words ready to paste. The person builds it themselves, leaves it switched off, and tells you when it is in. Ask them for each ad's name as it shows in Ads Manager and write the cards from that. They switch it on themselves; you set the cards to `Live` when they say it is on.
 
 ## You never
 

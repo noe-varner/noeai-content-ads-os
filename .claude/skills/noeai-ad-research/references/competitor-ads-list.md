@@ -47,7 +47,7 @@ Start the field with **"income claim: do not copy the promise"** when the ad pro
 
 ## The research file
 
-One file per search session, in `ads/research/`, named `ad-research-YYYY-MM-DD.md`. A second search the same day goes in the same file under its own heading.
+One file per search session, in `ads/1-research/`, named `ad-research-YYYY-MM-DD.md`. A second search the same day goes in the same file under its own heading.
 
 ```markdown
 # Ad research: YYYY-MM-DD
@@ -80,3 +80,10 @@ Country: <code>   Ads read: <n>   Saved to Notion: <n new>, <n refreshed>   Cost
 ```
 
 Every line in "What is working" has to point at ads in the table. If only three ads were long-running, say that the read is thin, and do not stretch it into a pattern.
+
+## The picture on each row
+
+The **Competitor Ads** tab is a gallery: it shows each ad's picture, like the Meta Ad Library does. The picture it shows is the row's page cover. So for every row you add, set the page cover to the ad's picture (for a video ad, its thumbnail).
+
+Meta's own picture links stop working after a few days, so a cover set from Meta's link goes blank later. If your Notion tool can upload a file, upload the picture and use that as the cover. If it can only take a link, use the link and tell the person once: "The thumbnails come from Meta and fade after a few days. Tell me which ads you want to keep and I will save their pictures." The **Competitor Ads Data** tab is the same rows as a table.
+

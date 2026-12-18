@@ -1,6 +1,6 @@
 ---
 name: noeai-ad-creator
-description: The Ad Creator's method. Makes still image ads through KIE.ai, either from scratch off an angle or modelled on a saved Competitor Ads row (same layout idea, the person's own offer, words and face). Writes the ad's words too (on-image text, primary text, headline) from the customer, offer and voice guides, runs a plain-words rules check, saves the files in ads/creative/ and makes a card for each ad in the Ad Pipeline list in Notion. Use for "make me an ad", "make image ads", "make an ad like this one", "write ad copy", "new headline versions of this ad", "turn this video into an ad image", or when the Ad Researcher hands over an ad to model. Not for finding competitor ads (the Ad Researcher), launching or spending (the Ad Launcher), reading results (the Ad Analyst) or video ads.
+description: The Ad Creator's method. Makes still image ads through KIE.ai, either from scratch off an angle or modelled on a saved Competitor Ads row (same layout idea, the person's own offer, words and face). Writes the ad's words too (on-image text, primary text, headline) from the customer, offer and voice guides, runs a plain-words rules check, saves the files in ads/2-creative/ and makes a card for each ad in the Ad Pipeline list in Notion. Use for "make me an ad", "make image ads", "make an ad like this one", "write ad copy", "new headline versions of this ad", "turn this video into an ad image", or when the Ad Researcher hands over an ad to model. Not for finding competitor ads (the Ad Researcher), launching or spending (the Ad Launcher), reading results (the Ad Analyst) or video ads.
 ---
 
 # Ad creator
@@ -87,12 +87,12 @@ If no reference exists and the person wants one, say the Ad Researcher finds the
 
 ### 1. Agree the batch
 
-In one short message, settle: how many ads (10 at most), which angle each one takes, who each is for, where the button goes (the landing page), and whether a person appears in the picture. Spread a batch across different angles unless it is a test of one thing (see "Testing one thing at a time" in `references/copy.md`).
+In one short message, settle: how many ads (10 at most), which angle each one takes, who each is for, where the button goes (the landing page), and whether a person appears in the picture. For five ads or fewer, keep to one or two angles so each angle has at least three versions; the Ad Launcher puts one angle in one ad set and needs three to five ads in it. For a bigger batch, spread across different angles, unless it is a test of one thing (see "Testing one thing at a time" in `references/copy.md`).
 
-Make the batch folder: `ads/creative/YYYY-MM-DD-short-name/`, with today's date and two or three words for the batch. Inside it:
+Make the batch folder: `ads/2-creative/YYYY-MM-DD-short-name/`, with today's date and two or three words for the batch. Inside it:
 
 ```
-brief.md      the plan, the words, the check, what was made
+brief.md      the plan, the words, the check, what was made. Each ad has a line `ready: yes` or `ready: no`; it is yes only when the person approved it, it passed the check and its picture is in final/. The Ad Launcher reads this line when Notion is not linked
 prompts/      the exact description sent for each picture
 drafts/       every picture made, including the ones not chosen
 final/        the approved pictures only
@@ -161,7 +161,7 @@ Only for ads with a person in them, and only on the versions they picked. Follow
 ```
 python3 <this skill's folder>/scripts/kie_image.py make \
   --prompt-file "<batch folder>/prompts/<ad-name>-photo.txt" \
-  --ref "<batch folder>/drafts/<picked file>" --ref "ads/creative/_my-photos/<photo>" \
+  --ref "<batch folder>/drafts/<picked file>" --ref "ads/2-creative/_my-photos/<photo>" \
   --count 1 --aspect 4:5 --name <ad-name>-photo \
   --out "<batch folder>/drafts"
 ```
@@ -194,7 +194,7 @@ One card per ad in the **Ad Pipeline** list in Notion. Use the list id from `ref
 
 If the list has a field for the landing page (it may be called Landing Link), put the landing page there too. Leave Launch Date, Spend, Results, Cost Per Result and any field not named here empty. They belong to the Ad Launcher and the Ad Analyst.
 
-In the card's page, write: the on-image text, the suggested CTA, the landing page, and the path to the file in the workspace (`ads/creative/<batch>/final/<ad-name>.png`). The Ad Launcher can use the file from there.
+In the card's page, write: the on-image text, the suggested CTA, the landing page, and the path to the file in the workspace (`ads/2-creative/<batch>/final/<ad-name>.png`). The Ad Launcher can use the file from there.
 
 **Creative File URL.** If your Notion connection can attach a file, put the picture on the card and use that. Otherwise leave the field empty and ask the person: "Drag the picture from `final/` onto the card, or give me a link to it from your own storage (Google Drive, Dropbox), and I will fill it in." Never put KIE's own link there. *Why: KIE keeps a finished picture for a few days only, and a card pointing at a dead link looks done when it is not.*
 
@@ -244,4 +244,4 @@ Say plainly that the tools differ and a prompt may need a second try in theirs.
 10. **Words before pictures, and a yes at each step**: the words, the picture idea, the cost, the pick, the approval.
 11. **Check every picture yourself before showing it.** Every word, letter for letter.
 12. **Keep every draft.** Nothing in `drafts/` is deleted.
-13. **You write to one Notion list (Ad Pipeline), the Used box in Competitor Ads, the `ads/creative/` folder and the "Ad creative" heading in `reference/config.md`.** Never the organic lists.
+13. **You write to one Notion list (Ad Pipeline), the Used box in Competitor Ads, the `ads/2-creative/` folder and the "Ad creative" heading in `reference/config.md`.** Never the organic lists.

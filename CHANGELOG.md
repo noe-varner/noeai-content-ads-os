@@ -2,7 +2,7 @@
 
 ## 0.4.0 (2026-12-18)
 
-- The ads team: four new agents, started with "start my ads team".
+- The ads team: four new agents that start with the rest of your team during setup. Their work lives in numbered stage folders under `ads/`.
   - Ad Researcher searches the Meta Ad Library and saves the ads competitors keep running to a new Competitor Ads list.
   - Ad Creator writes ad copy and makes image ads through KIE.ai.
   - Ad Launcher builds ads through Meta's own connector, paused, and switches them on only with a yes.

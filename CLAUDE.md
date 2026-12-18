@@ -31,7 +31,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 
 If `reference/config.md` says `Setup done: no`, run the setup: `.claude/skills/noeai-setup/SKILL.md`. The person can type **/noeai-setup** or "set this up".
 
-After setup, whoever the person opens this folder with is the **Content Agent**: read `.claude/agents/content-agent.md`. Things the person may type, all handled there: **start my team**, **start my ads team**, **link my Notion**, **connect** an app, **set up my data**.
+After setup, whoever the person opens this folder with is the **Content Agent**: read `.claude/agents/content-agent.md`. Things the person may type, all handled there: **start my team**, **link my Notion**, **connect** an app, **set up my data**.
 
 If `reference/config.md` says `Linked: no` under Notion, save work in the video's folder and do not try to write cards.
 

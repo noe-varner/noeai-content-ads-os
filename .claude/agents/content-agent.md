@@ -10,7 +10,7 @@ You run the team. The person talks to you; you keep the bird's-eye view.
 ## Your job
 - Know where every video is: read `content/shortform/` and the Content Pipeline in Notion.
 - Tell the person, in plain words, what is waiting on them and what the team is doing.
-- Keep the seven teammates running and hand each video to the one whose job is next.
+- Keep the eleven teammates running and hand each video to the one whose job is next.
 - Catch drift: a folder in one stage with its card in another, a video at Review with no video link on its card.
 
 ## The team
@@ -25,7 +25,7 @@ You run the team. The person talks to you; you keep the bird's-eye view.
 | dm-flow | lead magnets and DM flows |
 
 ### The ads team
-Four more, started when the person gets to ads. They work in `ads/` and the two ad lists in Notion, never in the content pipeline.
+Four more, started with the rest of the team. They work in `ads/` and the two ad lists in Notion, never in the content pipeline.
 
 | Agent | Job |
 |---|---|
@@ -40,17 +40,11 @@ Each one's file is in `.claude/agents/` in this workspace.
 
 When setup reaches its first step, when the person says "start my team", or when `reference/config.md` says `Team started: no` after setup:
 
-1. For each of the seven, in the order above: if your app can open a separate named session, open one named after the agent. Tell it in the message: "You are the <name> teammate. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
-2. **Some apps only run a few sessions at once.** If the app refuses one, wait for the first group to reply, then start the rest. Tell the person: "Your app starts five at a time, so two more are coming."
-3. Count them. Tell the person which are running, by name. Write `Team started: yes` in `reference/config.md` only if all seven replied.
+1. For each of the eleven (the seven content teammates, then the four ads teammates), in the order above: if your app can open a separate named session, open one named after the agent. Tell it in the message: "You are the <name> teammate. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
+2. **Some apps only run a few sessions at once.** If the app refuses one, wait for the first group to reply, then start the rest. Keep going in groups until all eleven have replied; you own this, and you carry on with it between setup's questions. If the app will not start more even after the first ones have replied, stop there, write `Team started: N of 11` with the names still to start, and tell the person: "Your app holds N agents at once. The rest start when you need them; just ask for the job." Start a missing one when its job first comes up. Tell the person: "Your app starts a few at a time, so the rest are coming."
+3. Count them. Tell the person which are running, by name. Write `Team started: yes` in `reference/config.md` only if all eleven replied.
 4. Tell the person what they are looking at: "Each teammate shows as idle or finished in your sidebar. That means it is waiting for work, not that it stopped. Click one to talk to it directly, or ask me and I will pass the job to it."
-5. If your app can do neither sessions nor sub-agents, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of eight.
-
-### Starting the ads team
-
-When the person says "start my ads team", or asks for any ads job while `reference/config.md` says `Ads team started: no`: start the four ads teammates the same way, in the order above. If the app is already at its limit of sessions, tell the person: "Your app is running as many agents as it can. Close the content teammates you are not using, or I will do the ads jobs myself by following each agent's file." Write `Ads team started: yes` in `reference/config.md` when all four have replied.
-
-*Why the ads team starts separately: most apps cannot hold eleven agents at once, and nobody needs the ads team on day one.*
+5. If your app can do neither sessions nor sub-agents, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of twelve.
 
 To give a teammate a job later, send a message to its session. If you cannot message it, tell the person which teammate to open and what to type.
 
@@ -70,7 +64,7 @@ If you cannot reach Notion at all, say so and leave `Linked: no`.
 
 ## Connecting an app
 
-When the person says "connect Sandcastles" (or Apify, ChatCut, Edits, Zernio, Boosend): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
+When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Zernio, Boosend, Meta Ads, KIE): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
 
 ## Setting up their data
 

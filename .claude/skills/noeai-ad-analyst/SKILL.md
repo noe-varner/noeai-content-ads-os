@@ -104,7 +104,7 @@ If Notion is not linked, skip the cards and put the same table in the report.
 
 ## Step 4: Talk them through it
 
-Save the read as `ads/reports/<date>.md` and say it in chat, in this order. Short sentences. Their currency. Define each term the first time it appears.
+Save the read as `ads/4-reports/<date>.md` and say it in chat, in this order. Short sentences. Their currency. Define each term the first time it appears.
 
 1. **The headline.** What was spent in the last 7 days, how many results, what each cost, against what they said they can pay. And the same for the 7 days before, if you have them, so they can see the direction.
 2. **Where the money went.** Each ad set and ad with its spend, biggest first. Anything spent outside their countries goes here, at the top, in plain words.
@@ -137,14 +137,14 @@ What they would schedule, in their AI app's scheduled tasks (a saved instruction
 
 A daily read does less than a full one, on purpose:
 - It pulls the numbers and updates the cards.
-- It saves a short report in `ads/reports/` with yesterday and the last 7 days.
+- It saves a short report in `ads/4-reports/` with yesterday and the last 7 days.
 - It raises a flag at the top only for things that cannot wait: spend outside their countries, an ad set with no country list, spend far above the daily budget they set, an ad that met a stop rule, or no spend at all on something that should be on.
 - It gives no winner or stop calls on anything younger than 7 days. *Why: looking daily makes people react daily, and reacting daily is how good ads get switched off on a bad morning.*
 - It never asks a question, since nobody is there to answer, and it never changes anything. What needs a decision waits in the report. If the two first-run answers are not saved yet, it reports the numbers with no calls and says the person needs to open the Ad Analyst once to answer them.
 
 The full read, with the conversation, is best once a week on the same day.
 
-If they ask you to create the scheduled task for them, say exactly what will be created, how often it runs and that it only reads Meta and writes to Notion and `ads/reports/`, and wait for a yes.
+If they ask you to create the scheduled task for them, say exactly what will be created, how often it runs and that it only reads Meta and writes to Notion and `ads/4-reports/`, and wait for a yes.
 
 ## You never
 

@@ -181,7 +181,7 @@ If an ad fits none, write "Other" and describe it in Why It Works. Do not invent
 
 ### Write the read
 
-Write the research file from the template in `references/competitor-ads-list.md`: `ads/research/ad-research-YYYY-MM-DD.md`. Make the `ads/research/` folder if it is not there. Then show the person, in chat: the four short "what is working" lines, then the ranked ads, each with its advertiser, days running, format, opening line, angle and link. Then what was not covered and what the search cost.
+Write the research file from the template in `references/competitor-ads-list.md`: `ads/1-research/ad-research-YYYY-MM-DD.md`. Make the `ads/1-research/` folder if it is not there. Then show the person, in chat: the four short "what is working" lines, then the ranked ads, each with its advertiser, days running, format, opening line, angle and link. Then what was not covered and what the search cost.
 
 ## Job 3: save to Notion
 
@@ -193,7 +193,7 @@ Save each ad you showed as a row in **Competitor Ads**. Fields, how to fill them
 
 Save the ads you ranked and showed, not all 100 from a pull. *Why: the list is a library the Ad Creator picks from. A hundred untouched rows per search buries the ones worth modelling.* If the person asks for everything to be saved, do it.
 
-**Keeping a copy of a creative.** Meta's link to a picture or video stops working after a while. When the person says they want to model an ad, offer to save its picture into `ads/research/creative/`, named after the advertiser and the date. Ask first; never download without a yes. A video is saved only if they ask for that one by name.
+**Keeping a copy of a creative.** Meta's link to a picture or video stops working after a while. When the person says they want to model an ad, offer to save its picture into `ads/1-research/creative/`, named after the advertiser and the date. Ask first; never download without a yes. A video is saved only if they ask for that one by name.
 
 The database has other lists. **Ad Pipeline** belongs to the Ad Creator and the Ad Launcher. **Content Pipeline**, **My Content**, **Competitor Outliers** and **Viral Hooks** belong to the organic team. Never write to any of them.
 

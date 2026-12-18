@@ -10,7 +10,7 @@ A team of AI agents that helps you make short-form content (research, ideas, scr
 2. Open the folder in the Claude desktop app (Code tab), or another AI app that can read files.
 3. Type: **/noeai-setup**
 
-Your team of seven starts, then setup asks about your customer and your offer and builds a guide for each. Drop in documents you already have, or just talk.
+Your team of eleven starts (seven for content, four for ads), then setup asks about your customer and your offer and builds a guide for each. Drop in documents you already have, or just talk.
 
 ## What is inside
 
@@ -38,7 +38,6 @@ Your team of seven starts, then setup asks about your customer and your offer an
 | DM Flow | lead magnets and the DM flows that deliver them | Boosend |
 
 ### The ads team
-Starts when you type **start my ads team**.
 
 | Agent | Job | App it uses |
 |---|---|---|

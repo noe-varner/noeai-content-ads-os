@@ -11,7 +11,7 @@ KIE.ai is pay-as-you-go. Each image uses credits from your own KIE balance. Befo
 1. Make a KIE.ai account: https://kie.ai
 2. Add credits to your account on KIE's own site. How much is up to you; their site shows what each model costs.
 3. In your KIE account, open the **API Key** page and create a key. Copy it. Do not paste it into your chat.
-4. Type: **connect KIE**
+4. Tell your agent you have the key (if you have not typed **connect KIE** yet, type it now).
 5. A small window opens on your screen asking for the key. Paste it there and click **Save**. On a Mac it goes into your Mac's own password store (Keychain). On other computers it goes into a private file in your home folder, outside this workspace.
 
 Your agent never sees the key. If you ever paste a key into the chat by mistake, delete that key on KIE's site and make a new one.
@@ -38,4 +38,4 @@ In `reference/config.md`:
 The key is never written in `reference/config.md` or anywhere else in this workspace.
 
 ## More
-How ads are made is in the `noeai-ad-creator` skill. Your Ad Creator never states a price or tells you how much to add; KIE's site is the place for that. It reports the credits a batch used whenever KIE tells it. KIE keeps a finished picture for a few days only, so every picture is saved into your `ads/creative/` folder as soon as it is made. If your photo is used in an ad, it is sent to KIE to place it; your Ad Creator asks you first.
+How ads are made is in the `noeai-ad-creator` skill. Your Ad Creator never states a price or tells you how much to add; KIE's site is the place for that. It reports the credits a batch used whenever KIE tells it. KIE keeps a finished picture for a few days only, so every picture is saved into your `ads/2-creative/` folder as soon as it is made. If your photo is used in an ad, it is sent to KIE to place it; your Ad Creator asks you first.
