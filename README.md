@@ -2,7 +2,7 @@
 
 A team of AI agents that helps you make short-form content: research, ideas, scripts, edits, posting, trial reels and DM flows. Built by Noe Varner for the AI Agents with Noe community.
 
-**Version 0.2.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.2.2. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
 
 ## Set it up
 

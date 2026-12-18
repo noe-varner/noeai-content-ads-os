@@ -43,10 +43,11 @@ To give a teammate a job later, send a message to its session. If you cannot mes
 When the person says "link my Notion", or `reference/config.md` says `Linked: no` and they say they have the template:
 
 1. **Find the database first.** Search their Notion for **Content & Ads OS**. If the search finds nothing, look for a page with that name and open the database inside it. If there is more than one, ask which.
-2. **Take the four lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**. Never search for a list by its name alone: they may have another database with the same name somewhere else.
+2. **Take the five lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Viral Hooks**. If Viral Hooks is missing (an older copy of the template), carry on without it. Never search for a list by its name alone: they may have another database with the same name somewhere else.
 3. Save the database's id and each list's id in `reference/config.md`. The id to save for a list is the one you need to read its rows (Notion calls it a data source id).
-4. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
-5. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
+4. Rows whose title starts with "EXAMPLE:" are samples that show how each list looks. Tell the person they can delete them any time, and never count them as their real videos or data.
+5. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
+6. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
 
 If you cannot reach Notion at all, say so and leave `Linked: no`.
 

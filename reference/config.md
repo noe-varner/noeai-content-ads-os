@@ -20,13 +20,14 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 - Data routines: off
 
 ## Notion
-One database, "Content & Ads OS", with four lists inside it. The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same four lists.
+One database, "Content & Ads OS", with five lists inside it: Content Pipeline, My Content, Competitor Outliers, Ad Pipeline and Viral Hooks (100 hook templates to start from). The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same lists.
 - Linked: no
 - Content & Ads OS database id:
 - Content Pipeline list id:
 - My Content list id:
 - Competitor Outliers list id:
 - Ad Pipeline list id:
+- Viral Hooks list id:
 
 ## Apps connected (yes / no)
 Each app is connected in its own lesson. Steps for each are in `apps/`.

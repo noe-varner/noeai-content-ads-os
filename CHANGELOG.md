@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-18)
+
+- The Notion template now has colored stages, example rows in every list, and a bonus list: 100 Viral Hooks, templates from recent outlier videos with a link to each source.
+- The Scripter can pull hook options from the Viral Hooks list.
+- The template link is in `apps/notion.md`.
+
 ## 0.2.0 (2026-12-18)
 
 One folder, one command.
