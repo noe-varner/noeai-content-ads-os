@@ -29,6 +29,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 |---|---|
 | Break a video down: its hook, format, topic and why it worked | `noeai-analyze-content` |
 | Pull hooks that fit the video you are about to film, from your own data and the Viral Hooks list | `noeai-hook-generator` |
+| Check for a newer version and see what it would change for you. Nothing changes without a yes | `noeai-update` |
 | After you film: match each recording to its video, check it against the script, hand it to the Editor | `noeai-raw-intake` |
 | Turn a video link or file into text, on this computer, for free | `noeai-transcribe` |
 

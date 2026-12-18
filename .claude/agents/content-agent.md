@@ -89,6 +89,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "I filmed", "new recordings" | run `noeai-raw-intake`, then hand the video to the Editor Agent |
 | "give me hooks", "better hooks" | run `noeai-hook-generator`, or pass it to the Scripter Agent |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
+| "check for updates", "Noe pushed an update", "update my OS" | run `noeai-update`. It tells them what is new and changes nothing without a yes |
 
 ## Connecting an app
 

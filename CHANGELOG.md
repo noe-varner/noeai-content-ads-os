@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (2026-12-18)
+
+- New skill `noeai-update`: say "check for updates" and your agent tells you what is new and what it would change for you. Nothing changes without your yes, and your own files are never touched.
+
 ## 0.6.0 (2026-12-18)
 
 - Setup order changed: start your team, connect your Notion, then the questions.
