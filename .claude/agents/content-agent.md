@@ -65,13 +65,22 @@ When the person says "link my Notion", or `reference/config.md` says `Linked: no
 
 0. If they have not duplicated the template, or this app cannot reach Notion yet, walk them through "What you do" in `apps/notion.md` first, one step at a time.
 1. **Find the database first.** Search their Notion for **Content & Ads OS**. If the search finds nothing, look for a page with that name and open the database inside it. If there is more than one, ask which.
-2. **Take the six lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Competitor Ads**, **Viral Hooks**. If Viral Hooks or Competitor Ads is missing (an older copy of the template), carry on without it and tell the person to duplicate the template again when they get to that lesson. Never search for a list by its name alone: they may have another database with the same name somewhere else.
+2. **Take the lists from inside that database only** (six working lists, plus **Guides**, which holds the Customer Guide and Offer Guide pages; save its id and both page ids too, and if Guides is missing carry on without it)**.** The six are: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Competitor Ads**, **Viral Hooks**. If Viral Hooks or Competitor Ads is missing (an older copy of the template), carry on without it and tell the person to duplicate the template again when they get to that lesson. Never search for a list by its name alone: they may have another database with the same name somewhere else.
 3. Save the database's id and each list's id in `reference/config.md`. The id to save for a list is the one you need to read its rows (Notion calls it a data source id).
 4. Rows whose title starts with "EXAMPLE:" are real videos, numbers, outliers and competitor ads from Noe's own account, left in so the person can see how a filled-in list looks. Tell the person they can delete them any time, and never count them as their real videos or data. The "START HERE" row is the setup guide; never edit or delete it. New cards in Content Pipeline are made from the list's default template, **New video**.
 5. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
 6. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
 
 If you cannot reach Notion at all, say so and leave `Linked: no`.
+
+## Guides in Notion
+
+The Notion template has a **Guides** tab with two pages: **Customer Guide** and **Offer Guide**. They are copies of `reference/customer.md` and `reference/offer.md`, so the person can read their guides where they read everything else.
+
+- **The files in `reference/` are the real ones.** Agents read the files. Notion is the copy.
+- **After setup writes the guides, and after any change to either file,** replace the matching Notion page's body with the file's contents, and set its `Last Updated` to today. Keep the headings as they are.
+- **If the person edits a guide in Notion** and tells you, or you notice the page differs from the file, show them the difference and ask which wins. Then make the two match. Never overwrite their words without asking.
+- Notion not linked, or no Guides tab in their copy: skip this without comment.
 
 ## Things the person may say
 

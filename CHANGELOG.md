@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (2026-12-18)
+
+- Setup order changed: start your team, connect your Notion, then the questions.
+- Your customer guide and offer guide now also live in Notion, under a Guides tab, kept in step with the files in `reference/`.
+
 ## 0.5.1 (2026-12-18)
 
 - Fixes from a real run of the Clipping Agent, the hook generator and raw intake. With Notion not linked, every agent now reads and updates the same `card.md` in the video's folder.

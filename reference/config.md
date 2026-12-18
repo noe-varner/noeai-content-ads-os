@@ -57,7 +57,7 @@ Set by your Ad Creator the first time it runs.
 - Image model:
 
 ## Notion
-One database, "Content & Ads OS", with six lists inside it: Content Pipeline, My Content, Competitor Outliers, Ad Pipeline, Competitor Ads and Viral Hooks (over 150 hooks from recent outlier videos to start from). The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same lists.
+One database, "Content & Ads OS", with six lists inside it: Content Pipeline, My Content, Competitor Outliers, Ad Pipeline, Competitor Ads and Viral Hooks (over 150 hooks from recent outlier videos to start from). A seventh tab, Guides, holds a copy of your customer guide and offer guide. The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same lists.
 - Linked: no
 - Content & Ads OS database id:
 - Content Pipeline list id:
@@ -66,6 +66,9 @@ One database, "Content & Ads OS", with six lists inside it: Content Pipeline, My
 - Ad Pipeline list id:
 - Competitor Ads list id:
 - Viral Hooks list id:
+- Guides list id:
+- Customer Guide page id:
+- Offer Guide page id:
 
 ## Apps connected (yes / no)
 Each app is connected in its own lesson. Steps for each are in `apps/`.

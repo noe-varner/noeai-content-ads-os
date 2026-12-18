@@ -20,10 +20,10 @@ There are six steps. Show them as a checklist the whole way through:
 
 ```
 ✅ 1. Start your team
-▶️ 2. Your customer and your offer
-⬜ 3. How you talk
-⬜ 4. Your accounts
-⬜ 5. Your Notion
+▶️ 2. Connect your Notion
+⬜ 3. Your customer and your offer
+⬜ 4. How you talk
+⬜ 5. Your accounts
 ⬜ 6. Finish
 ```
 
@@ -39,9 +39,25 @@ Before step 1, rename this session to **Creative Agent Team** if your app lets y
 
 Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: twelve agents (eight for content, four for ads), each says its name and job in one line and does no work. Do not wait for all twelve before moving to step 2; check back on them at step 6.
 
-Say: "Your team is starting. While they come online, tell me about your business." If your app cannot run separate agents, say this in its place: "This app runs one agent, not a team, so I will do all twelve jobs myself. Everything still works. Tell me about your business."
+Then go straight to step 2. If your app cannot run separate agents, say this first: "This app runs one agent, not a team, so I will do all twelve jobs myself. Everything still works."
 
-## Step 2: The customer guide and the offer guide
+## Step 2: Their Notion
+
+*Why second: this is the moment it becomes real. They see their board, their hooks list and their guides sitting in their own Notion before they answer a single question. Notion is where they watch their videos move from idea to posted.*
+
+Say first: "Your team is starting. While they come online, let's get your board into Notion. It takes about two minutes."
+
+Ask: "Have you already duplicated the Content & Ads OS template into your Notion?"
+
+**If not, or if this app is not connected to Notion yet,** walk them through "What you do" in `apps/notion.md`. Give one step, wait for them to say done, then give the next. Give every link as a link they can click. If you know the exact menu path for the app you are running in, say it.
+
+Then follow "Linking Notion" in `.claude/agents/content-agent.md`.
+
+If they get stuck on a step, ask what they see on their screen and work from that. If they want to skip Notion, or you cannot reach it, leave `Linked: no` and carry on. Say: "Your agents will save their work in this folder for now. When you have the template, type: link my Notion."
+
+When it is linked, tell them to look: "Open Notion. That board is yours now: your pipeline, over 150 hooks, a library of competitor ads, and two empty guides we are about to fill in." Then go to step 3.
+
+## Step 3: The customer guide and the offer guide
 
 *Why: every agent reads these two before writing a word. Thin guides give generic content.*
 
@@ -78,8 +94,9 @@ Write each answer under its heading in the two guides, in their words.
 - Anything they did not know goes under "Not yet known" in that guide, as a plain list. Never fill a blank with a guess.
 - If they give an income figure as proof, save it under "Proof you are allowed to use" with whose result it is. Agents may state a real result as that person's result. They never promise it to the viewer.
 - Show them both guides and ask: "Is this right? Change anything that is off."
+- **Copy both guides into their Notion** once they say it is right, if Notion is linked: follow "Guides in Notion" in `.claude/agents/content-agent.md`. Then say: "Both guides are in your Notion too, under the Guides tab."
 
-## Step 3: How they talk
+## Step 4: How they talk
 
 *Why: scripts and captions are written to sound like them. The best sample is them talking, not them writing.*
 
@@ -95,23 +112,11 @@ If the transcript cannot be made, follow "When nothing can be installed" in the 
 
 Then: "Name up to three creators you would like to sound like." Skip is fine.
 
-## Step 4: Their accounts
+## Step 5: Their accounts
 
 Ask for their own Instagram, TikTok and YouTube handles. Skip any they do not use, and write `none` for those in `reference/config.md`.
 
 That is all for this step. Do not ask for competitors or other accounts in their niche: the Researcher does that with them in the research lesson. Do not connect anything.
-
-## Step 5: Their Notion
-
-*Why: Notion is where they see their videos move from idea to posted. The template has every list already built.*
-
-Ask: "Have you already duplicated the Content & Ads OS template into your Notion?"
-
-**If not, or if this app is not connected to Notion yet,** walk them through "What you do" in `apps/notion.md`. Give one step, wait for them to say done, then give the next. Give every link as a link they can click. If you know the exact menu path for the app you are running in, say it.
-
-Then follow "Linking Notion" in `.claude/agents/content-agent.md`.
-
-If they get stuck on a step, ask what they see on their screen and work from that. If they want to skip Notion, or you cannot reach it, leave `Linked: no` and carry on. Say: "Your agents will save their work in this folder for now. When you have the template, type: link my Notion."
 
 ## Step 6: Check the team and finish
 
