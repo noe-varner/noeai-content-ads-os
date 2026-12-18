@@ -4,7 +4,7 @@
 Watches your Instagram comments and sends the DM when someone comments your keyword.
 
 ## What you do
-1. Make a Boosend account and connect your Instagram inside Boosend.
+1. Make a Boosend account here: https://boosend.ai?ref=noevarner1y2mcm Then connect your Instagram inside Boosend.
 2. Add Boosend in your AI app's connector settings. The address is `https://mcp.boosend.ai/mcp/server`. Sign in through the browser.
 3. Type: **connect Boosend**
 

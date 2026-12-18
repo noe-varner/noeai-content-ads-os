@@ -42,10 +42,11 @@ To give a teammate a job later, send a message to its session. If you cannot mes
 
 When the person says "link my Notion", or `reference/config.md` says `Linked: no` and they say they have the template:
 
+0. If they have not duplicated the template, or this app cannot reach Notion yet, walk them through "What you do" in `apps/notion.md` first, one step at a time.
 1. **Find the database first.** Search their Notion for **Content & Ads OS**. If the search finds nothing, look for a page with that name and open the database inside it. If there is more than one, ask which.
 2. **Take the five lists from inside that database only**: **Content Pipeline**, **My Content**, **Competitor Outliers**, **Ad Pipeline**, **Viral Hooks**. If Viral Hooks is missing (an older copy of the template), carry on without it. Never search for a list by its name alone: they may have another database with the same name somewhere else.
 3. Save the database's id and each list's id in `reference/config.md`. The id to save for a list is the one you need to read its rows (Notion calls it a data source id).
-4. Rows whose title starts with "EXAMPLE:" are samples that show how each list looks, and the "START HERE" row is the setup guide. Tell the person they can delete them any time, and never count them as their real videos or data.
+4. Rows whose title starts with "EXAMPLE:" are real videos, numbers and outliers from Noe's own account, left in so the person can see how a filled-in list looks. The "START HERE" row is the setup guide and the "TEMPLATE: new video card" row is the layout every new card copies; never edit or delete those two. Tell the person they can delete them any time, and never count them as their real videos or data.
 5. Read one row from Content Pipeline to prove it works. Set `Linked: yes` and, under "Apps connected", `Notion: yes`.
 6. Tell the person in one line: "Your Notion is linked. From now on your agents put each video on a card in Content Pipeline."
 
@@ -53,7 +54,7 @@ If you cannot reach Notion at all, say so and leave `Linked: no`.
 
 ## Connecting an app
 
-When the person says "connect Sandcastles" (or ChatCut, Edits, Zernio, Boosend): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password.
+When the person says "connect Sandcastles" (or Apify, ChatCut, Edits, Zernio, Boosend): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
 
 ## Setting up their data
 

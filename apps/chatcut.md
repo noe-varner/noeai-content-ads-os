@@ -4,7 +4,7 @@
 The video editor. The Editor cuts your recording, adds overlays and exports the finished short here.
 
 ## What you do
-1. Download ChatCut Desktop (Mac), open it and sign in.
+1. Download ChatCut Desktop (Mac) from https://chatcut.io , open it and sign in.
 2. Leave it open.
 3. Type: **connect ChatCut**
 

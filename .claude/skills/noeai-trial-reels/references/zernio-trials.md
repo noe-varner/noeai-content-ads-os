@@ -15,6 +15,8 @@ One post per version, with one channel on it: Instagram.
   - Do not send `shareToFeed`.
 - `content` (same caption), `mediaItems`, `scheduledFor` in UTC with `timezone: "UTC"`, `isDraft: false`, as for any post.
 - Upload each version as its own file. Do not reuse one uploaded link for two posts.
+- Never add a Facebook entry to `platforms` on a trial, or any channel other than Instagram.
+- Before creating a day's posts, list what is already scheduled or published for that day and count it toward the ceiling of 10. Ask the person about trials they posted in the app; Zernio cannot see those.
 
 ## Reading it back
 
@@ -33,7 +35,17 @@ Check the third on what Zernio returns, not on what you sent.
 | Views, likes, comments, shares, saves | `get_post_metrics` *(docs)* | Instagram app: open the reel, View insights |
 | Skip rate | On v1 the analytics call returned a `reelsSkipRate` field for reels *(run)*. Zernio's current docs do not list it, so it may be missing | Instagram app insights for the reel, or Meta's Edits app, which lists it per reel |
 
+| Bio link taps | Not available | Instagram app, the reel's Insights, under profile activity |
+
 If skip rate is not returned, ask the person to read it from the app for each version. Never work it out from other numbers.
+
+## Numbers for the whole account (sorting, and the daily look)
+
+The analytics call lists the account's posts with their numbers, including views and, when Zernio returns it, `reelsSkipRate` per reel. Read the tool's description for how to ask for a date range and for the next page; ask for the last 90 days.
+
+- Check the first few rows against what the person sees in the app before trusting the list.
+- If the list only holds posts made through Zernio, or has no skip rate, say so. Use the My Content list in Notion for views and links, and ask the person for skip rates from the Instagram app or the Edits app. A screenshot is fine.
+- Trial reels may appear in the same list. Leave them out of the baseline.
 
 ## Things that go wrong
 
@@ -44,3 +56,4 @@ If skip rate is not returned, ask the person to read it from the app for each ve
 | Graduation is not `MANUAL` on the read-back | Stop the batch and report. Do not let it go out |
 | The trial published as a normal reel | Report at once with the link. The person decides whether to archive it in the app |
 | 5xx on create | It may have worked. List scheduled posts before creating again |
+| Instagram refuses a trial, or says trials are not available | The account may be over its daily limit or not eligible. Stop the batch, report, and do not retry that day |

@@ -16,7 +16,7 @@ What it is designed to do. Agents never promise your viewers an income or a guar
 Real results, with whose they are. Leave empty if none.
 
 ## Price
-Leave empty if you do not say it in content.
+The price, then whether you say it in content (yes or no). Agents only mention it when it says yes.
 
 ## Where people go to buy or book
 

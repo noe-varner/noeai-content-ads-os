@@ -2,7 +2,7 @@
 
 A team of AI agents that helps you make short-form content: research, ideas, scripts, edits, posting, trial reels and DM flows. Built by Noe Varner for the AI Agents with Noe community.
 
-**Version 0.2.2. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.3.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
 
 ## Set it up
 
@@ -29,7 +29,7 @@ Your team of seven starts, then setup asks about your customer and your offer an
 | Agent | Job | App it uses |
 |---|---|---|
 | Content Agent | runs the team and tells you what needs you | none |
-| Researcher | finds what is working for you and your competitors | Sandcastles |
+| Researcher | finds what is working for you and your competitors, and breaks each winning video down | Sandcastles, Apify |
 | Ideator | ideas, then each one prepared for scripting | none |
 | Scripter | hooks and the script framework, in your words | none |
 | Editor | turns your recording into a finished short | ChatCut, Edits |

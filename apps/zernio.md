@@ -4,7 +4,7 @@
 Posts one video to several channels at once, and schedules it. Used by the Poster and by Trial Reels.
 
 ## What you do
-1. Make a Zernio account and connect your channels inside Zernio.
+1. Make a Zernio account here: https://zernio.com/?utm_source=youtube&utm_medium=video&utm_campaign=noe Then connect your channels inside Zernio.
 2. Add Zernio in your AI app's connector settings. The address is `https://mcp.zernio.com/v2/mcp`. Approve it in the browser.
 3. Type: **connect Zernio**
 

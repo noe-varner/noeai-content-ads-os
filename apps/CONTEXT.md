@@ -1,11 +1,12 @@
 # Apps
 
-One app per lesson. Nothing here is needed on day one. When the person types "connect <app>", follow that app's file.
+One app per lesson, except Research, which has two. Nothing here is needed on day one. When the person types "connect <app>", follow that app's file.
 
 | App | What it is for | Who uses it | Lesson | File |
 |---|---|---|---|---|
 | Notion | where your content and ads live | everyone | Setup | `notion.md` |
 | Sandcastles | finds what is working for you and your competitors | Researcher | Research | `sandcastles.md` |
+| Apify | reads each winning video so it can be broken down (hook, format, topic) | Researcher | Research | `apify.md` |
 | ChatCut | the video editor | Editor | Editing | `chatcut.md` |
 | Edits | text hooks and music, from Instagram | Editor | Editing | `edits.md` |
 | Zernio | posts and schedules to your channels | Poster, Trial Reels | Posting | `zernio.md` |

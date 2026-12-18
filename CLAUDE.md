@@ -16,9 +16,16 @@ This is your workspace. Every agent reads this file first. It says where things 
 | This week's research and competitor outliers | `content/research/` |
 | A video, at any stage | `content/shortform/` (one folder per stage) |
 | Lead magnets and DM flows | `funnels/` |
-| Connecting an app (one per lesson) | `apps/` |
+| Connecting an app (one per lesson), with its sign-up link | `apps/` |
 | The two data routines | `routines/` |
 | Ads | `ads/` (its own pipeline, separate from organic; empty until the ads team is added) |
+
+## Tools any agent can use
+
+| Need | Skill |
+|---|---|
+| Break a video down: its hook, format, topic and why it worked | `noeai-analyze-content` |
+| Turn a video link or file into text, on this computer, for free | `noeai-transcribe` |
 
 ## First time here
 
@@ -33,6 +40,6 @@ If `reference/config.md` says `Linked: no` under Notion, save work in the video'
 1. **A video's folder is its stage.** A video is one folder. It sits in exactly one stage folder and moves forward.
 2. **The Notion card moves with it.** Whoever moves the folder changes the card's Status to the same stage, in the same step.
 3. **Nothing is posted, scheduled or sent without a yes** from the person, for that specific post.
-4. **Never promise the viewer an income.**
+4. **Never promise the viewer an income or any guaranteed result** (money, weight, clients, anything). A real result is told as that person's result.
 5. **Organic and ads are separate.** Organic videos live in `content/` and the Content Pipeline. Ads live in `ads/` and the Ad Pipeline. An organic video that becomes an ad gets a new ad card that links back to it.
 6. **One agent, one job.** The Scripter does not edit. The Editor does not post.

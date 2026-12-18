@@ -12,6 +12,7 @@ Written by the Researcher for the Ideator. Read only: nothing in this file is an
 - **Window:** the dates covered
 - **Bar:** outlier score 3 or more, 25,000 views or more, 2% engagement or more (or the bar the person agreed to)
 - **Source:** Sandcastles, plan name. Accounts on the watchlist: N. Accounts that did not answer: names, or none
+- **Breakdowns:** how many of this week's outliers have one, how many do not and why, and what they cost
 - **Outlier score** means a video's views divided by that creator's usual views.
 
 ## 1. What changed since last week
@@ -31,7 +32,7 @@ One line under the table: what the top ones share, only if the numbers show it.
 
 ## 3. Competitor outliers, by topic
 
-Group the week's outliers into three to five topics, named in the words the person's customer would use (read `reference/customer.md`). Sandcastles does not sort by topic for unanalyzed videos, so the grouping is your judgment from the titles. Say that here.
+Group the week's outliers into three to five topics, named in the words the person's customer would use (read `reference/customer.md`). Use each video's Topic from its breakdown. For a video with no breakdown, the grouping is your judgment from its title. Say which rows those are.
 
 ### Topic name
 
@@ -39,7 +40,7 @@ Group the week's outliers into three to five topics, named in the words the pers
 |---|---|---|---|---|---|---|---|---|---|
 | [title](link) | @handle | | | | | | | | |
 
-Up to eight per topic, ranked by views. Leave hook and format cells empty for videos that were not analyzed. Mark any income-claim hook.
+Up to eight per topic, ranked by views. Leave hook and format cells empty for videos with no breakdown. Mark any income-claim hook.
 
 ## 4. Topics showing up more than once
 
@@ -47,8 +48,8 @@ A short table: the topic, how many outliers and from how many accounts, and the 
 
 ## 5. Hooks and formats that repeat
 
-Only from analyzed videos. Which opening lines share a shape, which formats win. Quote the hooks with their links.
-If nothing was analyzed, say: "No videos were read in depth this week, so there are no hook patterns. Reading one costs 1 credit."
+Only from videos with a breakdown. Which hook types and hook frameworks show up more than once, which formats win. Quote the hooks with their links.
+If no video has a breakdown, say: "No videos were broken down this week, so there are no hook patterns." and give the reason (Apify not connected, automatic breakdowns off, or the daily number was reached).
 
 ## 6. Beyond your competitors
 
@@ -57,7 +58,7 @@ On the Starter plan this search is not available. Say so and skip.
 
 ## 7. Not covered
 
-Everything this file could not see and why: accounts that never answered, videos with no hook, LinkedIn, shares and saves, anything outside Sandcastles such as news or long YouTube videos.
+Everything this file could not see and why: accounts that never answered, videos with no breakdown, LinkedIn, shares and saves, anything outside Sandcastles such as news or long YouTube videos.
 ```
 
 ## Notes on writing it

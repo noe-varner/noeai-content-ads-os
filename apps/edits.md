@@ -4,7 +4,7 @@
 Instagram's own editing app. Used last, for the text hook and the music, so they are native to Instagram.
 
 ## What you do
-1. Install Edits and sign in with your Instagram account.
+1. Install Edits, Instagram's free video app. Search "Edits" in the App Store, or get it from https://www.instagram.com/edits Sign in with your Instagram account.
 2. Type: **connect Edits**
 
 Your AI app never sees your password. You sign in on the app's own page.

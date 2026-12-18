@@ -5,7 +5,7 @@ Who your content is for. Built by setup from your documents or your answers, in 
 ## Who they are
 
 ## Where they are now
-What their days look like, what they have tried, what it costs them.
+What their days look like and what the problem costs them.
 
 ## The problem, in their words
 The phrases they use when they describe it.

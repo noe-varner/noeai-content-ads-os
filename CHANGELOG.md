@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-18)
+
+From Noe's first full run-through.
+
+- Setup shows a six-step checklist, takes a video of you talking for your voice, asks only for your own handles, and walks the Notion steps one at a time.
+- New skill `noeai-analyze-content`: breaks a video down (hook, format, topic, why it worked) through Apify.
+- New skill `noeai-transcribe`: turns a video link or file into text on your computer.
+- The Researcher finds outliers in Sandcastles and breaks each one down with Apify. It no longer spends Sandcastles credits, and it asks for the accounts to watch on its first run.
+- Trial Reels now runs the whole playbook: sorts every reel, drafts new hooks, checks each version, dips winners, keeps a ledger, and answers "what should I trial today".
+- Every app file gives a sign-up link.
+- The Notion template has a card template, the full set of data fields, and Noe's real cards, numbers and outliers as the examples.
+
 ## 0.2.2 (2026-12-18)
 
 - The Notion template now has colored stages, example rows in every list, and a bonus list: Viral Hooks, over 150 hooks from recent outlier videos, each with its exact words, a fill-in template and a link to the source.
