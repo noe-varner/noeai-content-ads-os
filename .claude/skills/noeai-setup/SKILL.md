@@ -31,11 +31,13 @@ Do the steps in order. After each step, say in one line what is done. If a step 
 
 If `reference/config.md` already says `Setup done: yes`, say so and ask which part they want to redo. Never overwrite a filled-in guide without asking.
 
+Before step 1, rename this session to **Creative Agent Team** if your app lets you (see "Session names" in `.claude/agents/content-agent.md`). The other sessions are named `<Name> Agent`, for example `Poster Agent`.
+
 ## Step 1: Start the team
 
 *Why first: they see their team appear straight away, and it runs while they answer the questions.*
 
-Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: eleven teammates (seven for content, four for ads), each says its name and job in one line and does no work. Do not wait for all eleven before moving to step 2; check back on them at step 6.
+Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: eleven agents (seven for content, four for ads), each says its name and job in one line and does no work. Do not wait for all eleven before moving to step 2; check back on them at step 6.
 
 Say: "Your team is starting. While they come online, tell me about your business." If your app cannot run separate agents, say this in its place: "This app runs one agent, not a team, so I will do all eleven jobs myself. Everything still works. Tell me about your business."
 
@@ -113,7 +115,7 @@ If they get stuck on a step, ask what they see on their screen and work from tha
 
 ## Step 6: Check the team and finish
 
-1. Check the eleven teammates from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all eleven jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
+1. Check the eleven agents from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all eleven jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
 2. Write `Setup done: yes` in `reference/config.md`.
 3. Give them this, in plain words:
    - who is on their team, by name, and that idle means waiting. Name the content seven first, then the ads four (Ad Researcher, Ad Creator, Ad Launcher, Ad Analyst).

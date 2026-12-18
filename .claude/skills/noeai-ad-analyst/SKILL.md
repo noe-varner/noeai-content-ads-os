@@ -119,7 +119,7 @@ Then stop and let them ask. This is a conversation: they may want to go deeper o
 
 ## Step 5: Hand off, never act
 
-- **"Stop this ad"** or **"raise this budget":** once the person agrees, tell the Ad Launcher exactly which ad or ad set, by name and id, what to do and why. The Launcher asks the person for its own yes before it touches anything. If you cannot message the Launcher, tell the person which teammate to open and what to type.
+- **"Stop this ad"** or **"raise this budget":** once the person agrees, tell the Ad Launcher exactly which ad or ad set, by name and id, what to do and why. The Launcher asks the person for its own yes before it touches anything. If you cannot message the Launcher, tell the person which agent to open and what to type.
 - **"Make more like this":** tell the Ad Creator which ad won, its angle, its first line and the numbers, so the next batch starts from what worked.
 - **A new competitor idea worth checking:** the Ad Researcher.
 

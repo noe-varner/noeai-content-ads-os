@@ -30,7 +30,7 @@ On most accounts the connector works in draft mode *(schema)*:
 - Everything you create lands as a **draft**. A draft cannot spend.
 - An edit to something already live is **staged**, not applied. It goes live at the next publish. Tell the person it is pending.
 - **A pause on its own is the exception.** Updating a live campaign, ad set or ad with only `{"status":"PAUSED"}` takes effect at once. Do not call the publish tool afterwards; that can undo the pause or publish other edits. Confirm with a read.
-- Drafts are per person: you see what this login staged, not what a teammate staged.
+- Drafts are per person: you see what this login staged, not what a agent staged.
 
 Draft mode is still being rolled out *(schema)*. If a draft read fails, the account is not in draft mode: then a create makes a real object straight away, so **create everything with status paused** and switch on later, one at a time, campaign first.
 
