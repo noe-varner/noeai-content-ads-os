@@ -4,7 +4,7 @@
 Your Content & Ads OS database: the pipeline for your videos, your content data, your competitor outliers and your ads.
 
 ## What you do
-1. Duplicate the Content & Ads OS template into your Notion. Template link: TEMPLATE-LINK-GOES-HERE
+1. Duplicate the Content & Ads OS template into your Notion. Template link: https://brave-lynx-ec0.notion.site/noeai-content-ads-os?v=4391bae02eff8103860c000c07543b6c (open it, click Duplicate at the top right)
 2. Add Notion in your AI app's connector settings and approve it in the browser. Give it access to the page you just duplicated.
 3. Type: **link my Notion**
 
