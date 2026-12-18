@@ -29,7 +29,7 @@ The person has filmed. You get the recording ready for the Editor and learn from
 Nothing has to be connected.
 
 - **Transcripts** come from the `noeai-transcribe` skill, which runs on the person's computer and costs nothing. The first time, it asks the person before installing its two free tools. If they say no, see "Without a transcript" at the bottom.
-- **Notion linked** (`reference/config.md`): the script comes from the card, and you set the card's Status. **Not linked:** the script comes from the video folder's `notes.md`, and you skip every card step without comment.
+- **Notion linked** (`reference/config.md`): the script comes from the card, and you set the card's Status. **Not linked:** the card is the file `card.md` in the video's folder (same fields, same `### Hooks` and `### Script` headings). Read the script from it and set its `Status:` line the same way you would set the card's. If a folder has no `card.md`, look for the script in its `notes.md`.
 
 Read `CLAUDE.md` and `content/shortform/CONTEXT.md` first.
 
@@ -45,7 +45,7 @@ Look in these places, in this order:
 
 A recording is a video or sound file: `.mp4`, `.mov`, `.m4v`, `.m4a`, `.wav`, `.mp3`. **New** means it is in `4-film/`, or the person pointed at it. A video folder already in `5-editing/` or later has been taken in; leave it alone unless the person says they added a pickup to it.
 
-Tell them what you found before you do anything: how many files, their names, and how long each is if the computer can tell you (on a Mac, `mdls -name kMDItemDurationSeconds "<file>"` reads it without installing anything).
+Tell them what you found before you do anything: how many files, their names, and how long each is if the computer can tell you (on a Mac, `mdls -name kMDItemDurationSeconds "<file>"` reads it without installing anything; if that comes back empty, the transcribe skill reports the length when it runs, so say it then).
 
 If you find nothing, say where to put a recording: "Drop it into the video's folder in `content/shortform/4-film/`, in `raw/`, or straight into `4-film/` and I will work out which video it is."
 
@@ -53,7 +53,7 @@ If you find nothing, say where to put a recording: "Drop it into the video's fol
 
 Follow `noeai-transcribe` for each file. Give it a folder and a name:
 
-- A file already inside a video folder: save the transcript in that video folder (beside `notes.md`, not inside `raw/`), named `transcript-<recording name>`.
+- A file already inside a video folder: save the transcript in that video folder (beside `notes.md`, not inside `raw/`), named `transcript-<recording name>` (the transcribe skill writes the name in small letters; that is fine). When you rename the recording in step 4, rename its transcript to match.
 - A loose file: save the transcript next to it in `4-film/` for now. It moves with the recording in step 4.
 
 Tell the person how long it will take before a long one starts.
@@ -62,7 +62,7 @@ Tell the person how long it will take before a long one starts.
 
 ### 3. Match each recording to its video
 
-The videos waiting to be filmed are the folders in `4-film/` (with Notion linked, the cards whose Status is `Film`). For each, get its script: the card's `### Hooks` and `### Script`, or the folder's `notes.md`.
+The videos waiting to be filmed are the folders in `4-film/` (with Notion linked, the cards whose Status is `Film`). For each, get its script: the card's `### Hooks` and `### Script`, or, with Notion not linked, the same headings in the folder's `card.md` (failing that, its `notes.md`).
 
 **Match on what was said, never on the file's name, its date or the order the files came in.** *Why: phones name files with numbers, and people film videos out of order. The words are the only thing that says which video it is.*
 
@@ -132,7 +132,7 @@ Unless the person has just said they will re-record a line, move the video's fol
 - Read the Status choices on the card first. Set `Editing` only if that choice exists, spelled that way. If it does not, stop and tell the person; never add a choice.
 - This is the only Status you ever set, and only on videos you matched.
 - **If they are going to re-record a line,** leave the folder in `4-film/` with everything you have done so far saved in it. When they say the pickup is in, run this skill again; it finishes from here.
-- Notion not linked: move the folder only.
+- Notion not linked: move the folder and change the `Status:` line in its `card.md` to `Editing`, so the file and the folder agree.
 
 ### 7. Save how they really talk
 

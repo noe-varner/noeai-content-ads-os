@@ -2,6 +2,8 @@
 
 This is your workspace. Every agent reads this file first. It says where things are; the detail is in the file it points to.
 
+**No Notion yet?** Each video's card is the file `card.md` in its folder, with the same fields and headings. Wherever an agent is told to read or set "the card", it reads or sets that file, including its `Status:` line.
+
 ## Read before writing anything
 
 - `reference/customer.md`: the customer guide. Who the content is for.

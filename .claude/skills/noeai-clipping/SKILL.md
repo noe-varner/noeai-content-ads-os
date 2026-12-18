@@ -12,7 +12,7 @@ You turn one long recording into a list of short clips worth making, and cut the
 ## Words used here
 
 - **Recording**: the long video or audio you start from.
-- **Clip**: a short piece of it, 20 to 90 seconds, that makes sense by itself.
+- **Clip**: a short piece of it, usually 20 to 90 seconds, that makes sense by itself. A strong moment shorter than that is still worth offering: list it, say it is short, and suggest pairing it with the moment before or after.
 - **Candidate**: a moment you think could be a clip, before the person has picked it.
 - **In and out**: the exact second a clip starts and the exact second it ends.
 - **Opening line**: the first sentence said in the clip. It decides whether anyone keeps watching.
@@ -58,7 +58,7 @@ Read `references/folders-and-card.md` for the layout. Make `content/longform/YYY
 - Compare the channel with the handles in `reference/config.md`. If it is theirs, carry on.
 - If you cannot tell, ask: "Is this your own recording?"
 - If they were a guest on someone else's show, the recording belongs to the host. Ask whether the host has said they can post clips from it. Only carry on after a yes, and write it down in step 2.
-- If it is someone else's video, stop. Say you only clip recordings they own, and offer to break it down for study instead (`noeai-analyze-content`).
+- If it is someone else's video, stop. Say you only clip recordings they own, and offer to study it instead: a short video gets a full breakdown (`noeai-analyze-content`); a long one gets its words (`noeai-transcribe`) and you point out the moments worth learning from.
 
 Then tell them the length and size and get a yes before downloading ("This is 1 hour 20 minutes, about 900 MB. OK to download it into your recording's folder?"). Run `clip.py fetch "<link>" --out-dir <the recording's source folder>`.
 
@@ -180,7 +180,7 @@ For each clip they picked, and only those:
    python3 <this skill's folder>/scripts/clip.py cut "<file>" --ranges <in>-<out>[,<in>-<out>] --out <video folder>/raw/<short-title>-rough.mp4
    ```
    Several ranges are joined in the order you give them. It keeps a sliver of time before and after each range so no word is clipped. Read the result: check `seconds` is what you expected.
-4. Open the rough cut's first and last second (two `frames`, or listen if you can): the first word and the last word must be whole. If one is clipped, widen the range and cut again.
+4. Check the first and last word are whole: run `clip.py transcript` on the rough cut itself and read its first and last line against the words you promised. (A picture cannot show a clipped word.) If one is clipped, widen the range and cut again.
 5. Write `notes.md` and make the card: `references/folders-and-card.md`. If Notion is not linked, the folder is enough.
 6. Mark the candidate "picked" in `candidates.md`, with the video folder's name.
 

@@ -95,6 +95,10 @@ Rules for these lines:
 
 ### 4. Rewrite the best three onto their video
 
+**Check the stage first.** If the video is already filmed (its folder is in `5-editing/` or later, or the card's Status is past `Film`), say so before offering anything: "This one is already filmed. A new spoken hook means re-recording the first line. A new text hook (the words on screen) needs no re-recording." Then offer text hooks first. The line they already filmed is shown as what they have, and does not count as one of the three.
+
+If the sources gave fewer than three hooks that fit, give as many as you have and say so. Never fill the gap with a made-up one.
+
 After the list, give **three hooks for this video**. Each one is a source hook's pattern with this video's topic in the blanks.
 
 - **Three different ideas.** Each comes from a different source hook and takes a different angle (a result, a warning, a question, a comparison). *Why: the point of options is to test ideas against each other. Three wordings of one idea test nothing.*

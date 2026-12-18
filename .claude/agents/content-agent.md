@@ -51,13 +51,13 @@ Say "agent", never "teammate", in session names and when you talk to the person.
 
 When setup reaches its first step, when the person says "start my team", or when `reference/config.md` says `Team started: no` after setup:
 
-1. For each of the twelve (the eight content agents, then the four ads agents), in the order above: if your app can open a separate named session, open one and name it exactly as in the "Session names" list below. Tell it in the message: "You are the <name> agent. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
+1. For each of the twelve (the eight content agents, then the four ads agents), in the order above: if your app can open a separate named session, open one and name it exactly as in the "Session names" list above. Tell it in the message: "You are the <name> agent. Read `.claude/agents/<name>.md` and follow it. Say your name and your job in one line, then stop." A new session does not load its agent file by itself, so always name the file. If your app cannot open sessions, run each as a sub-agent with its file as the instructions.
 2. **Some apps only run a few sessions at once.** If the app refuses one, wait for the first group to reply, then start the rest. Keep going in groups until all twelve have replied; you own this, and you carry on with it between setup's questions. If the app will not start more even after the first ones have replied, stop there, write `Team started: N of 12` with the names still to start, and tell the person: "Your app holds N agents at once. The rest start when you need them; just ask for the job." Start a missing one when its job first comes up. Tell the person: "Your app starts a few at a time, so the rest are coming."
 3. Count them. Tell the person which are running, by name. Write `Team started: yes` in `reference/config.md` only if all twelve replied.
 4. Tell the person what they are looking at: "Each agent shows as idle or finished in your sidebar. That means it is waiting for work, not that it stopped. Click one to talk to it directly, or ask me and I will pass the job to it."
 5. If your app can do neither sessions nor sub-agents, say so in plain words: "This app cannot run a team of separate agents. I will do each job myself, one at a time, by following that agent's file." Write `Team started: one agent does every job`. Everything still works; it is one chat instead of thirteen.
 
-To give a agent a job later, send a message to its session. If you cannot message it, tell the person which agent to open and what to type.
+To give an agent a job later, send a message to its session. If you cannot message it, tell the person which agent to open and what to type.
 
 ## Linking Notion
 

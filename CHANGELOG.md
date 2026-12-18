@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-18)
+
+- Fixes from a real run of the Clipping Agent, the hook generator and raw intake. With Notion not linked, every agent now reads and updates the same `card.md` in the video's folder.
+
 ## 0.5.0 (2026-12-18)
 
 - New agent: **Clipping Agent**. Give it a podcast, a call or a long video of yours and it finds the best moments, cuts them on your computer and hands each to the Editor.

@@ -34,7 +34,7 @@ Both are options for the person to take, change or ignore. Everything else in th
 
 ## Two ways to run
 
-**Quick start.** The person has a video link or a pasted transcript and no card for this video yet. That includes a person who has run setup but has not linked Notion. Work in the chat. If a workspace exists, create the video's folder yourself at `content/shortform/3-scripting/YYYY-MM-DD-short-title/` and save the result in its `notes.md`; if there is no workspace, give the result as one block they can copy. Skip every step below that mentions a card.
+**Quick start.** The person has a video link or a pasted transcript and no card for this video yet. That includes a person who has run setup but has not linked Notion. Work in the chat. If a workspace exists, create the video's folder yourself at `content/shortform/3-scripting/YYYY-MM-DD-short-title/` and save the result in its `card.md` under `### Hooks` and `### Script` (the layout in the ideator's `references/card.md`, "No Notion"), so the next agent finds the script where it expects it; if there is no workspace, give the result as one block they can copy. Skip every step below that mentions a card.
 
 **Full workspace.** The person has run the setup. Then:
 

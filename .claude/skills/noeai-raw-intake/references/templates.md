@@ -55,11 +55,11 @@ Everything this skill writes sits under one heading at the bottom of the file. T
 
 Added by raw intake after each shoot: where what you said differed from the script. Your Scripter reads this. Delete any line that is not you.
 
-**Seen three times or more:**
+### Seen three times or more
 - (nothing yet)
 ```
 
-Then one entry per video, newest first, under the "Seen three times or more" list. Five lines at most.
+Then one entry per video, newest first, under the "Seen three times or more" list, each as a `####` heading so it sits inside this section. If `reference/voice.md` already has the "How you say it on camera" heading (it ships with it), keep the wording that is there and add below it. Five lines at most.
 
 ```
 ### 2026-12-18, three client questions (listicle)
