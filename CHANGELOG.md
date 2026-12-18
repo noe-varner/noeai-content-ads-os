@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (2026-12-18)
+
+- New agent: **Clipping Agent**. Give it a podcast, a call or a long video of yours and it finds the best moments, cuts them on your computer and hands each to the Editor.
+- New skill `noeai-hook-generator`: pulls hooks that fit the video you are about to film from your own data, the Viral Hooks list and your competitors.
+- New skill `noeai-raw-intake`: after you film, it matches each recording to its video, checks it against the script, flags retakes and saves how you really said things.
+- Sessions are named Creative Agent Team and `<Name> Agent`.
+
 ## 0.4.0 (2026-12-18)
 
 - The ads team: four new agents that start with the rest of your team during setup. Their work lives in numbered stage folders under `ads/`.

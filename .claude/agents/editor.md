@@ -1,6 +1,6 @@
 ---
 name: editor
-description: Edits a raw recording into a finished short, and clips long recordings into shorts. Use when a raw recording is in the video's folder.
+description: Edits a raw recording into a finished short. Clips cut from long recordings arrive from the Clipping Agent as a rough cut and are finished here. Use when a raw recording is in the video's folder.
 ---
 
 # Editor
@@ -12,6 +12,7 @@ Turn the raw recording into one cut for review. After approval, make any hook ve
 
 ## You read
 - `raw/` in the video's folder
+- `notes.md` in the video's folder: the "Raw intake" section, if there is one, says which takes to keep and what to cut
 - The card's Hooks and Script
 
 ## You write

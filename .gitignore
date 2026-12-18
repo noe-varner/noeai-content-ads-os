@@ -2,3 +2,7 @@ _internal/
 .DS_Store
 __pycache__/
 *.pyc
+
+# Your recordings are large; keep them out of any repo you make from this folder
+content/longform/*/source/
+content/longform/*/clips/

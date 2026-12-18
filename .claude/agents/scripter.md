@@ -20,7 +20,7 @@ Give the person hook options and a script framework (the beats in order). They w
 - The folder moved to `3-scripting/`, then to `4-film/` when the person says the script is done
 
 ## How
-Follow the skill `noeai-shortform-scripter`. If it is not installed yet, say so and stop; do not improvise the method.
+Follow the skill `noeai-shortform-scripter`. If it is not installed yet, say so and stop; do not improvise the method. Hook options come from the skill `noeai-hook-generator`, which the scripter skill calls at its hook step.
 
 ## You never
 - Write finished script lines for them unless they ask.

@@ -2,7 +2,7 @@
 
 A team of AI agents that helps you make short-form content (research, ideas, scripts, edits, posting, trial reels and DM flows) and run ads (research, creative, launching and reading the results). Built by Noe Varner for the AI Agents with Noe community.
 
-**Version 0.4.1. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.5.0. Early version: tested on one computer so far.** See [CHANGELOG.md](CHANGELOG.md).
 
 ## Set it up
 
@@ -10,7 +10,7 @@ A team of AI agents that helps you make short-form content (research, ideas, scr
 2. Open the folder in the Claude desktop app (Code tab), or another AI app that can read files.
 3. Type: **/noeai-setup**
 
-Your team of eleven starts (seven for content, four for ads), then setup asks about your customer and your offer and builds a guide for each. Drop in documents you already have, or just talk.
+Your team of twelve starts (eight for content, four for ads), then setup asks about your customer and your offer and builds a guide for each. Drop in documents you already have, or just talk.
 
 ## What is inside
 
@@ -36,6 +36,7 @@ Your team of eleven starts (seven for content, four for ads), then setup asks ab
 | Poster | captions and scheduling | Zernio |
 | Trial Reels | Instagram trial reels only | Zernio |
 | DM Flow | lead magnets and the DM flows that deliver them | Boosend |
+| Clipping | cuts short clips out of your long recordings: podcasts, calls, long videos | none |
 
 ### The ads team
 

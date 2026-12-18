@@ -14,6 +14,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 | Need | Go to |
 |---|---|
 | This week's research and competitor outliers | `content/research/` |
+| A long recording and the clips cut from it | `content/longform/` (one folder per recording) |
 | A video, at any stage | `content/shortform/` (one folder per stage) |
 | Lead magnets and DM flows | `funnels/` |
 | Connecting an app (one per lesson), with its sign-up link | `apps/` |
@@ -25,6 +26,8 @@ This is your workspace. Every agent reads this file first. It says where things 
 | Need | Skill |
 |---|---|
 | Break a video down: its hook, format, topic and why it worked | `noeai-analyze-content` |
+| Pull hooks that fit the video you are about to film, from your own data and the Viral Hooks list | `noeai-hook-generator` |
+| After you film: match each recording to its video, check it against the script, hand it to the Editor | `noeai-raw-intake` |
 | Turn a video link or file into text, on this computer, for free | `noeai-transcribe` |
 
 ## First time here

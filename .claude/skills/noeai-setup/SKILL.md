@@ -1,6 +1,6 @@
 ---
 name: noeai-setup
-description: Sets up the NoeAI Content and Ads OS for a new person, in the folder they opened. Starts their team of eleven agents (seven for content, four for ads), builds their customer guide and offer guide from their documents or their answers, saves how they talk from a video or their writing, and walks them through their Notion. Use when they type /noeai-setup, say "set this up", "set up the content OS", "noeai setup", or open this folder for the first time.
+description: Sets up the NoeAI Content and Ads OS for a new person, in the folder they opened. Starts their team of twelve agents (eight for content, four for ads), builds their customer guide and offer guide from their documents or their answers, saves how they talk from a video or their writing, and walks them through their Notion. Use when they type /noeai-setup, say "set this up", "set up the content OS", "noeai setup", or open this folder for the first time.
 ---
 
 # NoeAI setup
@@ -37,9 +37,9 @@ Before step 1, rename this session to **Creative Agent Team** if your app lets y
 
 *Why first: they see their team appear straight away, and it runs while they answer the questions.*
 
-Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: eleven agents (seven for content, four for ads), each says its name and job in one line and does no work. Do not wait for all eleven before moving to step 2; check back on them at step 6.
+Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: twelve agents (eight for content, four for ads), each says its name and job in one line and does no work. Do not wait for all twelve before moving to step 2; check back on them at step 6.
 
-Say: "Your team is starting. While they come online, tell me about your business." If your app cannot run separate agents, say this in its place: "This app runs one agent, not a team, so I will do all eleven jobs myself. Everything still works. Tell me about your business."
+Say: "Your team is starting. While they come online, tell me about your business." If your app cannot run separate agents, say this in its place: "This app runs one agent, not a team, so I will do all twelve jobs myself. Everything still works. Tell me about your business."
 
 ## Step 2: The customer guide and the offer guide
 
@@ -115,10 +115,10 @@ If they get stuck on a step, ask what they see on their screen and work from tha
 
 ## Step 6: Check the team and finish
 
-1. Check the eleven agents from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all eleven jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
+1. Check the twelve agents from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all twelve jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
 2. Write `Setup done: yes` in `reference/config.md`.
 3. Give them this, in plain words:
-   - who is on their team, by name, and that idle means waiting. Name the content seven first, then the ads four (Ad Researcher, Ad Creator, Ad Launcher, Ad Analyst).
+   - who is on their team, by name, and that idle means waiting. Name the content eight first, then the ads four (Ad Researcher, Ad Creator, Ad Launcher, Ad Analyst).
    - where their two guides are, and what is listed under "Not yet known"
    - whether Notion is linked
    - **what comes later, one lesson at a time.** Do not do any of it now:

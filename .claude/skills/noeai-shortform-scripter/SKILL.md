@@ -38,7 +38,7 @@ Both are options for the person to take, change or ignore. Everything else in th
 
 **Full workspace.** The person has run the setup. Then:
 
-- `reference/customer.md`, `reference/offer.md` and `reference/voice.md` say who they help, what they sell and how they talk. Read all three first.
+- `reference/customer.md`, `reference/offer.md` and `reference/voice.md` say who they help, what they sell and how they talk. Read all three first. If `reference/voice.md` has a section "How you say it on camera", it is the record of how their filmed takes differed from past scripts (written by `noeai-raw-intake`). Follow it for anything you write.
 - `reference/config.md` holds the ids of their Notion lists: **Content Pipeline** (one card per video), **My Content** (their own posted videos) and **Competitor Outliers** (other creators' videos that did well).
 - Each video has a folder under `content/shortform/`.
 
@@ -87,17 +87,13 @@ If the Format is blank or looks wrong for this video, say which one you would us
 
 Give **three different hooks**. Different means a different angle, not the same sentence reworded. *Why: the point of options is to test ideas against each other. Three versions of one idea test nothing.*
 
-If Notion is linked and `reference/config.md` has a Viral Hooks list id, that list is one more source: over 150 hooks from recent outlier videos, each with its exact words, a fill-in template, its type, the format it suits and a link to the video it came from. Pick ones whose "Best For" matches this video's format, fill the blanks with the person's topic, and tick "Used" on any they choose.
-
 Take them from these places, in this order:
 
 1. **A hook line the person said themselves.** It goes first. Tell them it only stays if it is true.
 2. **The reference video's hook.** It already worked on this exact shape. Keep its pattern, change the subject.
-3. **Their own best hooks.** If My Content has rows, read the ones in the same Format, highest Outlier Score first, then Views.
-4. **Competitors' hooks.** If Competitor Outliers has rows, same Format, highest Outlier Score first.
-5. **The patterns in [`hooks.md`](hooks.md).**
+3. **The hook generator.** Run the skill `noeai-hook-generator` for this video's format and topic. It is the one place hooks are pulled from: the person's own videos with the lowest skip rate (the share of viewers who swiped away in the first seconds), the Viral Hooks list and Competitor Outliers, each with its source and numbers. With Notion not linked it falls back to the patterns in [`hooks.md`](hooks.md) and says so. Do not search those lists yourself. *Why: one skill reading the lists means one set of rules for what counts as a proven hook.*
 
-Sources 3 and 4 are a bonus. If the lists are empty or not connected, skip them without comment.
+If the hook generator skill is not installed, use the patterns in [`hooks.md`](hooks.md) directly.
 
 How to build one: keep the source hook's fixed words and its sentence count, and change only the subject. Never add a number, result or claim the video cannot back.
 

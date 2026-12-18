@@ -1,5 +1,8 @@
 # Shorts from a long recording
 
+> The Clipping Agent (`noeai-clipping`) finds, scores and rough-cuts clips. You start from its rough cut in the video folder's `raw/` and its note in `notes.md`. Use the parts below about finishing a clip; skip the parts about finding one.
+
+
 For a podcast, a client or group call, a workshop or a long video: find the moments that work as shorts on their own, get the person's pick, then edit each pick as its own short.
 
 **The hard part isn't cutting. It's knowing which 45 seconds out of 90 minutes will hold a stranger.** That judgment is what this file is for.

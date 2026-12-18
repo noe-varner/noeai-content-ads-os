@@ -38,7 +38,7 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 
 ## The steps
 
-**Step 1. Start the video.** The video's folder is in `content/shortform/4-film/` with the recording in `raw/`. Move the folder to `content/shortform/5-editing/` and set the card's Status to **Editing** in the same step (whoever moves a folder moves the card). Read the card.
+**Step 1. Start the video.** If the person ran raw intake (the skill `noeai-raw-intake`, "I filmed"), the folder is already in `content/shortform/5-editing/` with the card at **Editing**, and its `notes.md` has a "Raw intake" section: which file is the recording, which take of each line to keep, what to cut and where the recording differs from the card's Script. Read it; where it and the card's Script disagree, the note is what was filmed. If intake has not run, the video's folder is in `content/shortform/4-film/` with the recording in `raw/`: move the folder to `content/shortform/5-editing/` and set the card's Status to **Editing** in the same step (whoever moves a folder moves the card). Read the card.
 
 **Step 2. Pick the format.** Look at the raw and read the card's Format. Then read its section in `references/formats.md`:
 
@@ -48,7 +48,7 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 | A selfie about a tool, a result or a system, that needs proof on screen | Selfie with proof |
 | Counting through a list ("my 5 favourite…", "30 things I…") | List video |
 | On a camera that doesn't move (tripod, desk, sitting) | Talking head |
-| A long recording (podcast, call, workshop) to cut shorts out of | `references/clips.md` |
+| A rough cut from the Clipping Agent (a clip out of a podcast, call or long video) | `references/clips.md`. Finding and cutting the clip is the Clipping Agent's job (`noeai-clipping`); if the person hands you a whole long recording, pass it there |
 
 None fits: use the Phone take steps (cut, then Edits) and ask before inventing a layout.
 
