@@ -16,6 +16,9 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 ## Team
 - Team started: no
 
+## Data
+- Data routines: off
+
 ## Notion
 One database, "Content & Ads OS", with four lists inside it. The other tabs you see in Notion (Publishing Calendar, My Content Data, All Ads) are views of these same four lists.
 - Linked: no

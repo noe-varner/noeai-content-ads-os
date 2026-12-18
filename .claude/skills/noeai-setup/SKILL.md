@@ -19,7 +19,7 @@ If `reference/config.md` already says `Setup done: yes`, say so and ask which pa
 
 Follow "Starting the team" in `.claude/agents/content-agent.md` exactly: seven teammates, each says its name and job in one line and does no work. Do not wait for all seven before moving to step 2; check back on them at step 6.
 
-Say: "Your team is starting. While they come online, tell me about your business."
+Say: "Your team is starting. While they come online, tell me about your business." If your app cannot run separate agents, say this in its place: "This app runs one agent, not a team, so I will do all seven jobs myself. Everything still works. Tell me about your business."
 
 ## Step 2: The customer guide and the offer guide
 
@@ -30,7 +30,7 @@ Ask once: "Do you already have anything written about your customer or your offe
 **If they give you documents or text**
 1. Read all of it.
 2. Fill `reference/customer.md` and `reference/offer.md` section by section, **using their own sentences**. Copy their wording; do not polish or summarise it into marketing language.
-3. Save the files they dropped in `reference/sources/` so the originals stay with the workspace.
+3. Save the files they dropped in `reference/sources/` (make the folder) so the originals stay with the workspace.
 4. For each section their material does not cover, ask one short question. Stop asking when they say that is all they know.
 
 **If they have nothing written**, ask these one at a time and let them talk. Voice dictation is fine.
@@ -45,10 +45,11 @@ Customer:
 
 Offer:
 7. What do you sell? Its name and what it is.
+   ("Who it is for" in the offer guide comes from the customer guide. If the offer is for a narrower group, ask who.)
 8. What do they get?
 9. What is it built to get them?
 10. Do you have real results you are allowed to share? Whose?
-11. Where do they go to buy or book? Do you say the price in your content?
+11. Where do they go to buy or book? Do you say the price in your content? If they do not, write "not said in content" under Price.
 
 Write each answer under its heading in the two guides, in their words.
 
@@ -67,18 +68,18 @@ Write each answer under its heading in the two guides, in their words.
 1. Their Instagram, TikTok and YouTube handles. Skip any they do not use.
 2. Accounts in their niche whose videos do well. Five to ten is ideal; fewer is fine.
 
-Save both in `reference/config.md`. Do not connect anything: the Researcher adds these to Sandcastles in its own lesson.
+Save both in `reference/config.md`. For a handle they do not use, write `none`. Do not connect anything: the Researcher adds these to Sandcastles in its own lesson.
 
 ## Step 5: Link their Notion
 
-Ask: "Have you duplicated the Content & Ads OS template into your Notion yet?" The link to the template is in the setup lesson.
+Ask: "Have you duplicated the Content & Ads OS template into your Notion yet?" The link to the template is in `apps/notion.md`.
 
 - **Yes:** follow "Linking Notion" in `.claude/agents/content-agent.md`.
 - **No, or you cannot reach Notion:** leave `Linked: no` and carry on. Say: "Your agents will save their work in this folder for now. When you have the template, type: link my Notion."
 
 ## Step 6: Check the team and finish
 
-1. Check the seven teammates from step 1. Start any that were held back. Write `Team started` in `reference/config.md` as the Content Agent file says.
+1. Check the seven teammates from step 1. Start any that were held back. (One-agent app: nothing to check; in the summary below say "I do all seven jobs" in place of the team list.) Write `Team started` in `reference/config.md` as the Content Agent file says.
 2. Write `Setup done: yes` in `reference/config.md`.
 3. Give them this, in plain words:
    - who is on their team, by name, and that idle means waiting

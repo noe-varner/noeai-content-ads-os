@@ -13,7 +13,7 @@ Your AI app never sees your password. You sign in on the app's own page.
 ## How the agent checks it
 It lists your connected Instagram account and your existing flows. It builds and switches on nothing.
 
-If the check fails, the agent says so in one line and says what still works without Boosend.
+If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: the lead magnet and the full flow written out, for you to build in Boosend by hand.
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `Boosend (DM flows): yes`.

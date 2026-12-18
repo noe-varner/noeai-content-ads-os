@@ -13,7 +13,7 @@ Your AI app never sees your password. You sign in on the app's own page.
 ## How the agent checks it
 It asks ChatCut for your project list. An answer means it is connected. If the connection is closed, open ChatCut and sign in, then try again.
 
-If the check fails, the agent says so in one line and says what still works without ChatCut.
+If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: a cut plan (what to keep, what to cut, where overlays go) that you follow in any editor.
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `ChatCut (editing): yes`.

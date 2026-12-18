@@ -13,7 +13,7 @@ Your AI app never sees your password. You sign in on the app's own page.
 ## How the agent checks it
 It lists your connected channels and shows them to you by name. It posts nothing.
 
-If the check fails, the agent says so in one line and says what still works without Zernio.
+If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: captions and a posting plan (day, time, caption per channel) that you post by hand.
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `Zernio (posting): yes`.

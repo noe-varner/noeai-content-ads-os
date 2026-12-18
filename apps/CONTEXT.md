@@ -11,4 +11,6 @@ One app per lesson. Nothing here is needed on day one. When the person types "co
 | Zernio | posts and schedules to your channels | Poster, Trial Reels | Posting | `zernio.md` |
 | Boosend | sends the DM when someone comments a keyword | DM Flow | DM flows | `boosend.md` |
 
+**Words used here.** A *connector* is how your AI app talks to another app; you add one in your AI app's settings and sign in once. A *routine* is a saved instruction Claude runs on a schedule.
+
 Every file has the same four parts: what it is for, what you do, how the agent checks it, what gets written down.

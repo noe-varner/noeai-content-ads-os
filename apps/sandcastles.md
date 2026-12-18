@@ -13,7 +13,7 @@ Your AI app never sees your password. You sign in on the app's own page.
 ## How the agent checks it
 It calls Sandcastles' connection check, which also says which plan you are on, then lists your watchlist and compares it with the competitors in `reference/config.md`. It tells you about any that are missing and asks before adding one.
 
-If the check fails, the agent says so in one line and says what still works without Sandcastles.
+If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: research from video links you paste, with their views and date.
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `Sandcastles (research): yes`.

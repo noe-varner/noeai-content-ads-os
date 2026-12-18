@@ -12,7 +12,7 @@ Your AI app never sees your password. You sign in on the app's own page.
 ## How the agent checks it
 It follows the Edits check in the `noeai-shortform-editor` skill, `references/setup-and-style.md`. If your AI app cannot reach Edits, you add the text hook and music by hand; the steps are in `references/finish-in-edits.md`.
 
-If the check fails, the agent says so in one line and says what still works without Edits.
+If the check fails, the agent says so in one line, writes `no` in `reference/config.md`, and tells you what still works without it: everything except the text hook and music, which you add by hand in Edits.
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `Edits (text hooks and music): yes`.
