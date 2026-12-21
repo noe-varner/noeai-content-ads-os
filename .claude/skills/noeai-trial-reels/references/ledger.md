@@ -16,8 +16,8 @@ One row per version sent out, trial or dip.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 - **Body:** the video folder's name, or the link of the original post for an old reel. Every version of one body carries the same value here; that is how they are found again.
-- **Kind:** new hook, double dip, triple dip or infinite dip.
-- **Changes made:** what gate 2 was passed with, for example "trim end 1s, scale 104%". Write "mirrored" when it was, because mirroring works once per body.
+- **Kind:** new version (a different-looking copy of a winner), new hook, double dip, triple dip or infinite dip.
+- **Changes made:** what gate 2 was passed with, for example "text hook white on accent, mirrored, zoom in 0.05, new song". Write every change, so the read the next day shows which changes were on a version that did well and on one that got no views. Write "mirrored" when it was.
 - **Gates:** "all passed", or "posted on your call, failed <gate>".
 - **Link:** the trial's link, and the Zernio post id if there is one.
 - **Verdict:** winner, no clear winner, lost, or caught (under about 50 views).
@@ -26,7 +26,7 @@ When the original post of a body is known, add it as the first row for that body
 
 ### Part 2: Account sort
 
-Replaced each time the account is sorted. Holds the date, the baseline, how many reels it came from, the median skip rate, and the three lists (buried, leaky, outlier) with views, skip rate, length and link for each reel. Numbers the person typed in by hand are kept here so they do not have to type them again. Add a column for bio link taps when they give them.
+Replaced each time the list is built. Holds the date, the window (the last 90 days), the baseline, how many reels it came from, the median skip rate, and the groups (run again, worth a new hook, leaky) with views, skip rate, length and link for each reel. Numbers the person typed in by hand are kept here so they do not have to type them again. Add a column for bio link taps when they give them.
 
 ## In Notion
 

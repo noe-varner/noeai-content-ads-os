@@ -102,6 +102,13 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "add a lower third", "put my name on screen" | pass it to the Editor Agent (`noeai-motion-graphics`) |
 | A raw plus a second video or link, any wording ("I want it to look like this") | same as "edit it like this" |
 | "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
+| **/noeai-trial-reels** with nothing else, "what trial reels can we run?", "which videos should I run again", "analyze my content and determine what to run as trial reels" | pass it to the Trial Reels Agent (`noeai-trial-reels`): it reads their recent videos and shows the list straight away, each video with its numbers, the reason, and whether its raw file or Edits project is on file. No questions first |
+| "number 2", "let's do that one", after that list | Trial Reels Agent: it proposes the changes for a new version of that video |
+| "open it in Edits with the raw" | pass it to the Editor Agent: it opens the video's Edits project, or with only the raw, edits it again inside Edits |
+| "make a new version", "duplicate this and change the text hook, mirror it, zoom in by 0.05", "more versions" | pass it to the Editor Agent (`references/trial-reel-version.md` in its skill): a copy of the video's Edits project with a different look. The original and the raw are never changed. Each version is different from the others |
+| "test these", "schedule these as trials" | Trial Reels Agent: it checks the versions, shows the plan, and sends them as trial reels only after a yes to that plan |
+| "read yesterday's trials", "which version won" | Trial Reels Agent: it reads the numbers a day later and says which version won, or that none did |
+| "post the winner" | Trial Reels Agent, which hands the winning file to the Poster Agent. The Poster shows its plan and schedules only after a yes |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
 | "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of" | pass it to the Content Analyst Agent (`noeai-content-analyst`): it reads their content database (the My Content list in Notion) and says what is working, what to stop and what to make more of. A read changes nothing |
 | "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily" | pass it to the Content Analyst Agent: it sets up the own-content routine (one cloud routine named "own content", every day at 7 in the morning), following `routines/CONTEXT.md` |

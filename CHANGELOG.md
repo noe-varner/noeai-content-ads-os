@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 (2026-12-21)
+
+- Fixed: `/noeai-trial-reels` now goes straight to a list of your videos worth running again as trial reels, with the numbers and the reason for each. "what trial reels can we run?" does the same.
+- New first job: a new version of a video that already worked. Pick one and you get a set of changes (text hook, mirror, zoom, speed, music, a filter). Your Editor builds the copy in the Edits app, and makes more versions if you ask. New hooks for reels that got buried is still there as the second job.
+- Each video in the list says whether its raw file or Edits project is on hand. A video downloaded from Instagram has its text burned in and cannot be changed.
+- It looks at your last 90 days, with the last 7 days as their own block, when you ask.
+- The trial reels playbook now carries the date it was last updated.
+
 ## 0.14.0 (2026-12-21)
 
 - Fixed: breaking a video down did not save its script (the words said) on your My Content list. It does now, and every save is checked. If your rows are missing the script, tell your Content Analyst "fill in my missing scripts".

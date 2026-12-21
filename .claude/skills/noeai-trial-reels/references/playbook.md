@@ -1,6 +1,39 @@
 # The trial reels playbook
 
-The rules behind the skill, and the reason for each. Framework: Devin Jatho, Nexus Creator ("Trial Reels System"). The steps the agent follows are in `SKILL.md`; this file is the why and the detail.
+Last updated: 2026-12-21
+
+The rules behind the skill, and the reason for each. The hook-testing framework is Devin Jatho's, Nexus Creator ("Trial Reels System"). The steps the agent follows are in `SKILL.md`; this file is the why and the detail.
+
+Instagram changes how trial reels work without notice. A newer playbook arrives with an update to this system: the person types **check for updates**. When the date above is more than 30 days old, the agent says so in one line at the start of a run. It does not search the web each time it runs.
+
+## A new version of a winner
+
+The first thing to do with trial reels, because it needs no filming: take a video that already worked and run a copy that looks different.
+
+**How to tell a video worked.** Two of the person's own numbers, read together:
+
+- **Skip rate**, the share of viewers who swiped away in the first seconds. Under 50% means the hook held. 50% or more means the opening lost people, and the video needs a new hook, not a new look.
+- **Outlier score**, the video's views against their usual. 2.0 or more is a winner here.
+
+Both are readings of the person's own videos. They say nothing about how the same video would do on another account.
+
+**Why it needs the raw or the Edits project.** A video downloaded from Instagram has the text hook and the captions burned into the picture. Nothing on it can be moved, reworded or recoloured. The raw recording, or the project in Edits where the text and music are still separate pieces, is what makes a different-looking copy possible. So: keep every raw in its video's folder, and never delete an Edits project of a video that did well.
+
+**The changes people use**, alone or together:
+
+| Change | Detail |
+|---|---|
+| Text hook | New words, a new colour pair, a new font |
+| Other words on screen | Another colour, for example the numbers in a list |
+| Mirror | The picture flipped left to right, on the camera only so the words stay readable |
+| Zoom | In by 0.05, or out by 0.05 when the picture was already zoomed in |
+| Speed | 0.05 faster or slower |
+| Music | A different song from Instagram's library inside Edits |
+| Filter | A light one over the picture |
+
+One video can become many versions, because each combination is a different-looking video. Each version carries new text hook words and at least two other changes, and differs from every other version of the same video.
+
+**What is not known.** Instagram does not publish how its duplicate check works. These are the changes people use, and the gates in `checks.md` come from one account's batches. Nobody can promise a set of changes gets through. The read the next day is the test: a version under about 50 views was probably read as a repeat, and the ledger shows which changes it had.
 
 ## Why hooks and nothing else
 
@@ -67,7 +100,7 @@ Instagram compares the whole video, not just the opening, with everything the ac
 
 - A file already on the feed, sent out again as a trial unchanged, gets a tiny fraction of its first run.
 - A version that repeats an earlier version's text hook and has no other change gets close to nothing.
-- A version with a new hook and two more changes is treated as new.
+- A version with a new text hook and two more changes was treated as new in the batches this comes from. That is one account's experience, not a rule Instagram has published.
 - Getting caught costs that one post its reach. Nothing else happens to the account.
 
 This is why every version passes the gates in `checks.md` before it goes out.
@@ -77,7 +110,7 @@ This is why every version passes the gates in `checks.md` before it goes out.
 | Dip | For | How |
 |---|---|---|
 | **Double** | Every reel | Trial first. 16 to 24 hours later, a new main feed post from a fresh upload, through the Poster. Never the feed first and then a trial of the same file: that is exactly what the detector catches |
-| **Triple** | An outlier (2 times baseline or more) | Back to trials with three changes: the picture mirrored, about 5% faster, and the end trimmed |
+| **Triple** | A winner (2 times baseline or more) | Back to trials as a new version: new text hook words and at least two more changes, for example the picture mirrored, 0.05 faster, and the end trimmed |
 | **Infinite** | Only a reel that brings buyers | Post it again and again with a stack of small changes each time: zoom in up to 25%, light and dark swapped, up to 10% faster, a new text hook, new text colours, and above all a new background. A new background needs a green screen recording |
 
 **Mirroring rules** (the Editor does the edit):
@@ -87,7 +120,7 @@ This is why every version passes the gates in `checks.md` before it goes out.
 - Screen recordings: do not mirror. Swap light mode and dark mode instead.
 - Reaction or stitch reels where the other person's clip has words burned into it: never mirror. Use a new text hook, a speed change, a trim, the picture scaled to about 104%, and your own small picture moved to another corner.
 
-Keep the editing project of every reel for at least 14 days, so a triple dip is possible. Tell the person this when a batch goes out.
+Keep the raw and the editing project of every reel. A new version can only be made from one of them. Tell the person this when a batch goes out.
 
 Going from trial to feed, use a new post, not Instagram's "share to everyone" button. *Why: the button keeps the trial's original date, so the post lands lower on the profile and tends to get less reach.* If the person prefers the button, that is their call; the agent never presses it.
 
