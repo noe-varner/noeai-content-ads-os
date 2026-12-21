@@ -134,7 +134,8 @@ That is all for this step. Do not ask for competitors or other accounts in their
      | Editing lesson | ChatCut and Edits | connect ChatCut |
      | Posting lesson | Zernio | connect Zernio |
      | DM flow lesson | Boosend | connect Boosend |
-     | Data lesson, after they have posted | the two data routines | set up my data |
+     | End of the research lesson | the daily competitor routine | set up my competitor routine |
+     | Data lesson, after they have posted | the own-content routine | set up my data |
      | Ads lessons | Meta Ads, then KIE.ai | connect Meta Ads, then connect KIE |
 
    - the one thing to do next: paste a video that did well in their niche and type **script this**

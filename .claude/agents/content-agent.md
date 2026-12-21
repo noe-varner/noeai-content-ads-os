@@ -89,6 +89,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "I filmed", "new recordings" | run `noeai-raw-intake`, then hand the video to the Editor Agent |
 | "give me hooks", "better hooks" | run `noeai-hook-generator`, or pass it to the Scripter Agent |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
+| "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |
 | "check for updates", "Noe pushed an update", "update my OS" | run `noeai-update`. It tells them what is new and changes nothing without a yes |
 
 ## Connecting an app
@@ -96,6 +97,8 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Zernio, Boosend, Meta Ads, KIE): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
 
 ## Setting up their data
+
+When the person says "set up my competitor routine": follow that section of `routines/CONTEXT.md`. It sets up the competitor outliers routine alone and needs no posts of theirs, only a finished first research run.
 
 When the person says "set up my data": follow `routines/CONTEXT.md`. You fill the blanks in the two routine instructions from `reference/config.md`, hand them the finished text to paste, and check the first run with them. Only after they have posted videos; before that there is nothing to pull.
 

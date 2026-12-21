@@ -21,7 +21,7 @@ Once a day, early morning. A video needs a day or two to show its real numbers, 
 
 ## The instruction
 
-Copy everything in the box into a new Claude routine. Fill in the six blanks marked `<<< >>>` first. If you type "set up my data", your agent fills them for you from `reference/config.md`.
+Copy everything in the box into a new Claude routine. Fill in the six blanks marked `<<< >>>` first. If you type "set up my competitor routine", your agent fills them for you from `reference/config.md`. You do not need to have posted anything for this one.
 
 ```
 You keep my "Competitor Outliers" list in Notion up to date with my competitors' best short videos. Work alone and do not ask me questions.
@@ -30,7 +30,7 @@ MY DETAILS
 - Competitor Outliers list id (inside my "Content & Ads OS" database in Notion): <<< PASTE YOUR COMPETITOR OUTLIERS LIST ID HERE >>>
 - My Content list id (same database; read it only to count today's breakdowns, never write to it): <<< PASTE YOUR MY CONTENT LIST ID HERE >>>
 - My competitors, one handle per line: <<< PASTE YOUR COMPETITOR HANDLES HERE >>>
-- My own handles, so my videos are left out: <<< PASTE YOUR OWN HANDLES HERE >>>
+- My own handles, so my videos are left out (write none if I have not posted yet): <<< PASTE YOUR OWN HANDLES HERE >>>
 - Break videos down automatically: <<< yes OR no >>>
 - Most videos a day: <<< A NUMBER, FOR EXAMPLE 10 >>>
 
@@ -47,7 +47,7 @@ Call list_watchlist_channels. Keep the accounts whose handle is in my competitor
 For each kept account, one at a time, call search_my_videos with channel_uuids set to that one account's id, min_outlier_score 3, min_views 25000, min_engagement 0.02, lookback_days 7, sort view_count, limit 10.
 Go one account at a time. If a call times out or is refused, wait two seconds and try the same account again, up to three times. Keep a list of accounts that never answered.
 An account with no results had nothing over the bar. That is normal.
-Skip any video from one of my own handles.
+Skip any video from one of my own handles. If my own handles say none, skip nothing.
 
 STEP 3. WRITE TO NOTION, WITHOUT DUPLICATES
 The video link is the key. For each video, first search the Competitor Outliers list for a row whose URL equals the video's platform_url.

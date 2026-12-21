@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 (2026-12-21)
+
+- The daily competitor routine can now be set up right after your first research run, before you have posted anything. Type "set up my competitor routine". Your Researcher offers it at the end of its first run.
+
 ## 0.7.0 (2026-12-18)
 
 - New skill `noeai-update`: say "check for updates" and your agent tells you what is new and what it would change for you. Nothing changes without your yes, and your own files are never touched.

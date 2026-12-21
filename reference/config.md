@@ -23,6 +23,7 @@ Set by your Researcher when you connect Apify.
 - Team started: no
 
 ## Data
+- Competitor routine: off
 - Data routines: off
 
 ## Ads
