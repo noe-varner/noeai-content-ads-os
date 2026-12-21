@@ -32,7 +32,7 @@ Read `CLAUDE.md` in the workspace, then:
 - `reference/customer.md`: who the videos are for and the problem they have.
 - `reference/offer.md`: what the person sells. Every idea should lead a viewer one step toward it.
 - `reference/voice.md`: so anything you write to them sounds like a person.
-- `reference/config.md`: the Notion ids for the lists (Content Pipeline, My Content, Competitor Outliers). The Ad Pipeline is not yours to write to.
+- `reference/config.md`: the Notion ids for the lists (Content Pipeline, My Content, Competitor Outliers). The Ad Pipeline is not yours to write to; you only read it, in step 1.
 - `references/card.md` in this skill: how a card and its folder are laid out.
 
 If `customer.md` or `offer.md` is blank, say so first. Ideas made without them are generic, and the person should know why.
@@ -45,6 +45,31 @@ If `customer.md` or `offer.md` is blank, say so first. Ideas made without them a
 
 *Why: an idea with proof behind it beats a guess.*
 
+**First, their ads, if they run any.** *Why: an ad is the one place people vote with money. An angle that buys results cheaply as an ad is an idea people already want, so it is the strongest proof you can have. An **angle** is the idea an ad is built on: the one reason it gives someone to care.*
+
+Read the **Ad Pipeline** list in Notion. Use only rows that are the person's own: skip every row whose title starts with "EXAMPLE:", and skip rows with no `Spend`. Look at the last 30 days (`Last Updated`, or the launch date if that is all there is).
+
+- **No Notion, no rows of their own, or no ad has spent anything:** say one line and move on. Never stop here and never ask them to set ads up.
+  > "You are not running ads yet, so this week's ideas start from what is working for your competitors."
+- **They have ad results:** group the ads by `Angle` (it is a sentence, not a dropdown, so two ads that give the same reason in different words are one angle; name it in three or four plain words) and compare the angles **with each other**, by `Cost Per Result`, lowest first. An angle counts only if its ads have at least 3 results between them; with fewer, call it "too early to tell" and do not rank it. Then tell them, in this shape:
+  > "Your ads, last 30 days:
+  > 1. **<angle>**: <N> results at <cost> each
+  > 2. **<angle>**: <N> results at <cost> each
+  > Too early to tell: <angle>, <angle>
+  >
+  > Your cheapest results came from **<angle>**. Ideas built on it go to the top of your list."
+- **The numbers look old** (the newest `Last Updated` is more than seven days back) and Meta Ads is connected: ask once, then do what they say.
+  > "Your ad numbers were last updated on <date>. Want me to ask your Ad Analyst for fresh ones first, or go with these?"
+  Fresh numbers are the Ad Analyst's job. Ask it; never pull from Meta yourself.
+- **Ads have run but have no `Angle` written on them:** say so and carry on without this step: "Your ads have no angle written on their cards, so I cannot tell which idea is winning. Your Ad Analyst can add them."
+
+Rules for this step:
+- Compare their ads only with their own ads. There is no outside number an ad "should" cost, and you never give one.
+- A cheap result is a fact about the past. Never tell the person, and never write into an idea, that a video on that angle will get results or earn anything.
+- If an ad's words promise the viewer money or a guaranteed result, use its angle but never its promise.
+
+Then the rest, which works from day one with no ads at all:
+
 1. The newest `research-YYYY-MM-DD.md` in `content/research/`. The Researcher writes one a week. If the newest is more than ten days old, or there is none, tell the person and ask whether to go ahead with the Notion lists alone or wait for the Researcher.
 2. **Competitor Outliers** in Notion: the rows with the highest Outlier Score from the last few weeks. Note the Topic, Format and the three hook fields of each.
 3. **My Content** in Notion: the person's own best posts by Outlier Score. If their newest post is more than two weeks old, say so and lean on the other two sources. Old posts say little about what works now.
@@ -56,8 +81,9 @@ Do not run paid searches or add competitors. That is the Researcher's job. If th
 *Why: the person chooses faster from a short, proven list than from a blank page.*
 
 - Their own ideas come first, in their words. Ask "anything you already want to film?" before showing yours.
+- **If step 1 found a winning ad angle,** the ideas built on it come first, under a heading with the angle's name. Two to four of them. Each should work as an ad as well as a video: one clear reason to care, for the customer in `customer.md`. Their proof is the ad: its name, its results and its cost per result.
 - Then about ten to fifteen ideas, grouped by the problem in `customer.md` they speak to. Add two or three that are outside the usual topics, marked as wildcards.
-- One plain sentence per idea. Next to it, the proof: the video it came from, with its link, views and outlier score.
+- One plain sentence per idea. Next to it, the proof: the video it came from, with its link, views and outlier score (or, for an idea from an ad angle, the ad).
 - Each idea is one thing doing one job. "Five tools I use" is weaker than "the one tool that writes my follow-ups".
 - Drop any idea that has nothing to do with what they sell.
 
