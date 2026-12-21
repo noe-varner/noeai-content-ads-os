@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 (2026-12-21)
+
+- "Edit this in the Edits app." Give your Editor a raw recording and type that. It does the whole edit inside Instagram's Edits app on your Mac: cuts the dead space and retakes, adds zooms, captions, your text hook and music. No ChatCut step.
+- Connecting Edits is now a paste. In Edits: your name, Automation, Enable automation server, Claude Code, Connect, Copy. Paste it into your Editor's chat and it sets itself up. Then ask "Are you connected to Edits?"
+- The review page works on an Edits edit too. Same words: "notes are in" and "approved".
+- HyperFrames graphics can be placed on the Edits timeline.
+
 ## 0.9.0 (2026-12-21)
 
 - Review page. Every cut now goes on one private page in your own Claude: the video, a strip of thumbnails, and notes you pin to the exact second. Type **notes are in** and your Editor reads them, fixes them, and puts the next version on the same link. Type **approved** when it is right. If your Claude cannot make the page, you get the review file as before.

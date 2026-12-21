@@ -89,6 +89,8 @@ On later graphics, if `reference/config.md` says `HyperFrames: yes`, skip this s
 
 **Step 5. Make and place the HyperFrames graphic.** Follow `references/hyperframes.md`: pick the starter, render it with the person's words, colours and font into the video's `graphics/` folder (`content/shortform/5-editing/<video>/graphics/`), then place it on the track above the camera in ChatCut.
 
+**A video being edited inside Edits** (the Editor's `edit-in-edits.md` path) has no ChatCut, so the built-in graphics are not available: HyperFrames is the only way there. Render with `--format mov` and place it with `references/hyperframes.md`, "Put it on the video in Edits". A `.webm` file does not work in Edits.
+
 If the render fails, read the last lines it printed, try once more, and if it fails again say so in one line and make the graphic with the built-in graphics instead. *Why: the person asked for a graphic, not for a tool.*
 
 **Step 6. Check before they see it.** Whichever way you used: `preview_timeline` with viewer frames before, during and after the graphic. Look for: the video showing around the graphic, the text readable and inside the safe area, eyes and captions clear, the graphic on its word. Fix what you find, then hand back to the Editor's review step. One version until it is approved.

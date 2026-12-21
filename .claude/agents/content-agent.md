@@ -90,6 +90,8 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "give me hooks", "better hooks" | run `noeai-hook-generator`, or pass it to the Scripter Agent |
 | "edit it like this", with an example video | pass it to the Editor Agent: it studies the example, shows an edit recipe, and cuts their raw that way after a yes |
 | "add a graphic", "make a card that says…", "add a counter" | pass it to the Editor Agent (`noeai-motion-graphics`) |
+| "edit this in the Edits app", with a raw recording | pass it to the Editor Agent: the whole edit inside Edits, no ChatCut step |
+| A paste from the Edits app's Copy button, or "Are you connected to Edits?" | pass it to the Editor Agent, which sets up or checks the connection. Never refuse the paste, and never write its token into any file here |
 | "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
 | "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |

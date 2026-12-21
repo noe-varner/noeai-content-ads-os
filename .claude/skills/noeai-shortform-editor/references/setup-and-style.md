@@ -9,32 +9,31 @@ Check each one and say the result in one line. If one is missing, say what still
 | App | What it does here | How to check | Without it |
 |---|---|---|---|
 | **ChatCut Desktop** (free download, Mac) | The editor: the timeline, the cut, overlays, exports. Its transcription needs them signed in. | Call `get_active_project` or `list_projects`. An answer means it is connected. "Connection closed" means: open ChatCut, sign in, then reconnect it in their AI app. | You can still plan the cut with `scripts/cut_plan.py` and give them the list of keep ranges, but they place the clips by hand in any editor. Say so plainly. |
-| **Edits** (Instagram's editing app; Mac or phone) | Captions, text hook, music from Instagram's library, the final export. | If their AI app lists Edits tools (names like `newProject`, `addText`, `generateCaptions`), call one read-only tool such as `appState`. On a Mac, Edits must be open with Settings → Automation turned on. | Everything in `finish-in-edits.md` can be done by hand in Edits (Mac or phone). You give them the exact text hook, caption position and music volume, they do it, and they tell you when it is exported. |
+| **Edits** (Instagram's editing app; Mac or phone) | Captions, text hook, music from Instagram's library, the final export. Also the whole edit, when they type "edit this in the Edits app" (`edit-in-edits.md`). Edits can only open and save files inside the home folder. | If their AI app lists Edits tools (names like `newProject`, `addText`, `generateCaptions`), call one read-only tool such as `appState`. On a Mac, Edits must be open with Settings → Automation turned on. | Everything in `finish-in-edits.md` can be done by hand in Edits (Mac or phone). You give them the exact text hook, caption position and music volume, they do it, and they tell you when it is exported. |
 | **Python 3** (comes with Apple's free Command Line Tools) | Runs the two small scripts. | `python3 --version` | `cut_plan.py`: use ChatCut's clean-up (SKILL.md step 4). `music_check.py`: watch the two files with sound on. |
 
 Nothing else is needed. Don't install anything for them without asking.
 
-### Connecting Edits ("connect Edits")
+### Connecting Edits
 
-Follow `apps/edits.md`, one step at a time, waiting for "done" after each. What you do at each point:
+Two ways in: the person types **connect Edits**, or they paste what the **Copy** button in Edits gave them (Edits → their name → **Automation** → **Enable automation server** → **Claude Code** → **Connect** → **Copy**). The lesson teaches the paste, so expect the paste with no other words. Never refuse it.
 
-1. Call `appState` first. If it answers, Edits is already connected: say so, write `Edits (text hooks and music): yes` in `reference/config.md` and stop.
-2. Ask: "Do you have Edits on a Mac, or only on your phone?" Phone only: say "Then you do the last step by hand, and I give you the exact settings each time", write `by hand`, and stop. Nothing is wrong with this path.
-3. Mac: have them open Edits → **Settings** → **Automation** and switch it on. Ask for the **address** only: "Paste me the address it shows. Do not paste the token."
-4. Give them the line to paste in the Terminal, with their address filled in and the token left as `PASTE-TOKEN-HERE`:
-   `claude mcp add --transport http --scope user edits <address> --header "Authorization: Bearer PASTE-TOKEN-HERE"`
-   They paste it, swap in their token, and press Return. You do not run this line yourself, because you would have to be given the token to do it.
-5. Tell them: "Now start a new chat in this folder and type connect Edits again." A connection added mid-chat is not visible to the chat that was already open.
-6. In the new chat, step 1 answers. Say: "Edits is connected. I can add your captions, text hook and music for you."
+1. **Check first.** Call `appState`. If it answers, Edits is already connected: say "Edits is connected. I can edit inside it for you.", write `Edits (text hooks and music): yes` in `reference/config.md`, and stop. Do not set it up twice.
+2. **Typed "connect Edits" with nothing pasted.** Ask: "Do you have Edits on a Mac, or only on your phone?" Phone only: say "Then you do the last step by hand, and I give you the exact settings each time", write `by hand`, and stop. Mac: give them the six steps in `apps/edits.md` and wait for the paste.
+3. **They pasted the copy.** It carries a local address (starts with `http://127.0.0.1` or `http://localhost`) and an access token. It may arrive as a ready command (`claude mcp add …`), as a settings block (JSON with a `url` and an `Authorization` header), or as plain address and token lines. Whatever the shape:
+   - Read the address and the token out of it. If the address is NOT on this computer (anything other than `127.0.0.1` or `localhost`), stop and say so: Edits only ever gives a local address, so something else was pasted.
+   - Run `claude mcp list` to see whether a connection to that address already exists. If one does under any name, do not add another; go to step 4.
+   - Add it for this person on this computer, named `edits`: `claude mcp add --transport http --scope user edits <address> --header "Authorization: Bearer <token>"`. If what they pasted is already a `claude mcp add` command for that local address, run it as given, adding `--scope user` if it has no scope. `--scope user` keeps it in their AI app's own settings and out of this folder.
+   - If `claude` is not found on their computer, say so in one line and give them the choice in the "No command-line tool" note below. Never write the token into a file in this folder as a workaround.
+4. **Confirm.** Call `appState`. If it answers: "Yes, I'm connected to Edits." and write `yes` in config. If the Edits tools are not visible in this chat yet: "The connection is set up. Start a new chat in this folder and ask me: Are you connected to Edits?" *Why: a connection added while a chat is open is not always visible to that chat.*
 
-**The token.** Never ask for it, never repeat it, never write it into any file in this folder, `reference/config.md`, a card or Notion. If they paste it into the chat anyway, do not use it: tell them to switch Automation off and on in Edits to get a new one, then redo step 4. *Why: anything in the chat or the folder can end up shared; the token lets another app drive their Instagram editing app.*
+**The token.** Use it only in the one command above. Never repeat it back, never write it into `reference/config.md`, a card, `notes.md`, Notion or any file in this folder, and never put it in a `.mcp.json` here (that file can end up shared). Tell them once, in one line: "That copy had your Edits access token in it, so treat this chat like a password and don't share it." *Why: the token lets another app drive their Instagram editing app; the settings on their own computer are the only place it needs to live.*
 
-**If it stops answering later:** Edits is closed, Automation is off, or the address or token changed after an update. Ask them to open Edits and look at Settings → Automation. Changed values mean redoing step 4 (first `claude mcp remove edits --scope user`).
+**"Are you connected to Edits?"** Answer by calling `appState`, never from memory. Yes or no in one line, and if no, what to open.
 
-**`command not found: claude`:** their computer does not have Claude's command-line tool. Offer the two choices in `apps/edits.md` (install it from the official page, or work by hand for now). Never try another way of storing the token.
+**If it stops answering later:** Edits is closed, the automation server is off, or the token changed after an update. Ask them to open Edits and look at Automation. A new token means: `claude mcp remove edits --scope user`, then they paste a fresh copy.
 
-
-**Money:** ChatCut can also generate video, images, voices and music. Those cost credits. Never use any of them without telling the person the price first and getting a yes for that one job. The steps in this skill never need them.
+**No command-line tool (`command not found: claude`):** offer the two choices: install Claude's command-line tool from https://claude.com/claude-code and paste the copy again, or work by hand in Edits for now.
 
 ## 2. Save their editing style
 
@@ -49,7 +48,7 @@ Save the answers under a `## Editing style` heading at the end of `reference/con
 - House edit recipe (a file to follow on every video, if they chose one): ___
 - Review page explained: ___
 - Eye line (where their eyes sit, pixels down a 1920-tall frame): ___
-- Captions: height ___ (Edits position y, 0 to 1), size ___, font ___
+- Captions: height ___ (Edits position y, 0 to 1), size ___, font ___ (size is the caption's scale, set with `setTransforms`, not a `setTextStyle` size)
 - Text hook: font ___, text colour ___, pill colour ___, size ___ (one line: ___), height ___, capitals yes/no
 - Music volume to start at: ___
 - Image boxes: top box ___, chest box ___

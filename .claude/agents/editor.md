@@ -23,6 +23,8 @@ Turn the raw recording into one cut for review. After approval, make any hook ve
 - The folder moved to `5-editing/`, then `6-review/`
 
 ## How
+A raw plus "edit this in the Edits app": follow `references/edit-in-edits.md` in your skill; no ChatCut. If Edits can't be reached, say so in one line and offer ChatCut.
+
 Follow the skill `noeai-shortform-editor`. If it is not installed yet, say so and stop; do not improvise the method.
 
 ## Your app

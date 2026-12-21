@@ -7,7 +7,7 @@ The person reviews each cut on one private web page instead of a bare file. The 
 - **Review page:** the artifact for one video. One video, one page, one link, for as long as the video is in review.
 - **Pinned note:** a note the person saves on the page. Each one is a row in the page's own database, in the collection `notes`, with the fields `t` (seconds into the video), `text`, `done`, `fixed` (the version that fixed it, 0 if none), `video` (the version it was written on) and `created`.
 - **Beats:** one label per visual change, shown under the strip (`[[0,"Hook"],[3.8,"Screenshot"],[9,"Step 1"]]`), so they can see where each part sits without scrubbing.
-- **Review copy:** the plain file `vN-review.mp4` in the video's `export/` folder. It is always exported first. The page is built from it, and it is what the person watches if the page can't be made.
+- **Review copy:** the plain file `vN-review.mp4` in the video's `export/` folder, exported from ChatCut or, on the whole-edit-in-Edits path, from Edits. The page works the same on either. It is always exported first. The page is built from it, and it is what the person watches if the page can't be made.
 
 ## 0. Can this chat make the page?
 
@@ -33,7 +33,7 @@ python3 .claude/skills/noeai-shortform-editor/scripts/review_page.py \
 ```
 
 - `--out` stays inside the video's folder. *Why: the publishing tool can refuse files from outside the folder you are working in.*
-- `--beats`: seconds on the finished cut, one per visual change. Read them off the timeline: start frame ÷ the timeline's frames per second. No overlays means just `[[0,"Hook"],[<body start>,"Body"]]`.
+- `--beats`: seconds on the finished cut, one per visual change. Read them off the timeline: start frame ÷ the timeline's frames per second (in Edits, `elements` gives each start in seconds already). No overlays means just `[[0,"Hook"],[<body start>,"Body"]]`.
 - `--config`: the script reads the accent colour, the text colour on it and the font from `## Editing style`. If those are empty the page is plain grey with a blue button. Only the button, the pins and the note edge take their colour; the page itself stays neutral so it reads in light and dark.
 - It writes `index.html`, `video-vN.mp4` (a smaller copy; the review copy is never changed) and, when ffmpeg is on the computer, `thumbs-vN.jpg`. Without ffmpeg it uses the Mac's own converter and the page draws the strip from the video. It deletes its own copies of earlier versions from `--out`. It prints the file list and the size.
 
@@ -58,7 +58,7 @@ You can't open the page yourself: it only opens for the person, signed in to the
    > Your notes: **0:07.3** "Cut the pause here" · **0:16.2** "Make the text bigger". Fixing these now.
    If one is unclear, ask about that one and start on the rest.
 3. Write the same notes under the card's **Editing** heading, newest round first, with their timestamps.
-4. Make the changes on the same timeline, check it (SKILL.md step 6), export `vN-review.mp4`, and run the script with the next `--version`.
+4. Make the changes on the same timeline, or for a cut made inside Edits in the same Edits project (`edit-in-edits.md` section 8), check it (SKILL.md step 6, or `edit-in-edits.md` section 7), export `vN-review.mp4`, and run the script with the next `--version`.
 5. `get_artifact` with the slug for the live `version`, then `publish_files` with `slug`, `base_version`, the new files, and `mode` "replace". *Why: "replace" takes every older file off the page, so it shows only the version under review. Older cuts stay in `export/`, off the page.* (If "replace" is refused, pass `remove` with the script's `remove_on_republish` list instead.) If the answer's `read` value is anything other than `owner`, the person has shared the page: pass that word as `shared_live` on this and every later call, and change nothing about who can see it.
 6. Mark what you handled: one `db_write` with, for each note you fixed, `{"op":"update","path":"notes/<id>","ifVersion":<that note's version from db_list>,"data":{"done":true,"fixed":N}}`. The page then shows "Fixed in version N" on it. Leave a note you did not fix open, and say why in chat.
 7. Update `page_version` and `video_version` in `review.json`, and tell the person (section 4).
@@ -91,6 +91,6 @@ The page has no approve button. The person types **approved** in chat. Then:
 
 1. `db_list` the notes once more. If any are still open, name them and ask whether "approved" covers them. Don't guess.
 2. `db_write` with `{"op":"set","path":"status/review","data":{"approved":true,"video":"<key>-vN","version":N}}` (read `status` with `db_list` first; if `review` exists, add its `ifVersion`). The page then shows **Approved**.
-3. Set `"approved": true` in `review.json` and go on to SKILL.md step 8.
+3. Set `"approved": true` in `review.json` and go on to SKILL.md step 8 (a cut made inside Edits: `edit-in-edits.md` section 9).
 
 Hook versions (SKILL.md step 9) go on the same page, one at a time, with `--key <video folder name>-hook2` and `--version 1`, updated the same way as section 3, step 5. Never delete the page, and never delete a note yourself: the person can, on the page.

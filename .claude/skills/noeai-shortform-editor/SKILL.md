@@ -1,6 +1,6 @@
 ---
 name: noeai-shortform-editor
-description: Edits a raw recording into a finished short-form video in ChatCut, then adds captions, the text hook and music in Instagram's Edits app. Every video gets the dead-space cut, one version for review until it is approved, and three saved files (final, no-music, raw) linked at the top of its Notion card. Formats: phone take, selfie with proof on screen, list video, talking head on a still camera. Also cuts shorts out of long recordings (podcasts, calls, workshops). Use when a raw recording is in a video's folder, or the person says "edit this", "cut this", "make a short from this call", "clip this podcast".
+description: Edits a raw recording into a finished short-form video in ChatCut, then adds captions, the text hook and music in Instagram's Edits app. Or, when the person says "edit this in the Edits app", does the whole edit inside Edits with no ChatCut step. Every video gets the dead-space cut, one version for review until it is approved, and three saved files (final, no-music, raw) linked at the top of its Notion card. Formats: phone take, selfie with proof on screen, list video, talking head on a still camera. Also cuts shorts out of long recordings (podcasts, calls, workshops). Use when a raw recording is in a video's folder, or the person says "edit this", "edit this in the Edits app", "cut this", "make a short from this call", "clip this podcast".
 ---
 
 # Short-form editor
@@ -23,6 +23,16 @@ Read `references/setup-and-style.md` and do it. It checks the two apps (ChatCut 
 
 Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every word on screen must match `reference/voice.md` and never promise the viewer an income or show a made-up result.
 
+## Which path
+
+| The person gives you… | Do |
+|---|---|
+| A raw and "edit this" | The steps below: the cut in ChatCut, then Edits last |
+| A raw and **"edit this in the Edits app"** | The whole edit inside Edits, no ChatCut: `references/edit-in-edits.md`. Same rules, same review page, same words (**notes are in**, **approved**) |
+| **"finish it in Edits"** | Step 8 only: captions, text hook and music on a cut they already approved |
+
+Edits not connected, or they only have it on a phone, and they asked for the whole edit in Edits: say so in one line and offer the ChatCut path (the line is in `edit-in-edits.md` section 0). Never switch paths without telling them.
+
 ## The rules every video follows
 
 1. **Never touch the raw.** Copy it, work on the copy. *Why: the raw is the only thing that can't be remade.*
@@ -33,7 +43,7 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 6. **Never cover their eyes.** Images go in the two image boxes saved in their style (`setup-and-style.md`), never over the eye line or the captions.
 7. **One version until it is approved.** Show the person one cut. Only after they approve it do you build the other hook versions. *Why: every change to the body would otherwise have to be made two or three times.*
 8. **Storyboard before you build graphics.** For any video that gets overlays, list the visuals in order (one line each: the word it lands on, what it shows) and get a yes. Expect them to cut most of it. *Why: a list costs a minute; a built overlay costs much longer.*
-9. **No text hook, captions or music in ChatCut.** They go on last, in Edits (`references/finish-in-edits.md`). *Why: Edits text reads as native Instagram, and its music library is licensed for organic posts.*
+9. **No text hook, captions or music in ChatCut.** (On the whole-edit-in-Edits path there is no ChatCut, so this rule has nothing to say.) They go on last, in Edits (`references/finish-in-edits.md`). *Why: Edits text reads as native Instagram, and its music library is licensed for organic posts.*
 10. **Nothing is posted, scheduled or sent.** You hand the finished files on. The Poster does posting, only on the person's yes.
 
 ## The steps
@@ -80,7 +90,7 @@ None fits: use the Phone take steps (cut, then Edits) and ask before inventing a
 
 Then put the cut on the video's **review page**: a private web page in the person's own Claude, with the video, a strip of thumbnails, and notes they pin to an exact second. Follow `references/review-page.md`: build the files with `scripts/review_page.py`, make the page (or update the same page, same link, for version 2 and up), save its link in `review.json` in the video's folder and on the card, and send them the link. *Why: a note pinned at 0:14.2 can't be misread; "the bit in the middle" can.*
 
-Each round: read their pinned notes back from the page, list them to the person in time order with their timestamps, write them under the card's **Editing** heading (newest round first), make the changes on the same timeline, export `v2-review.mp4`, update the page, and mark the notes you fixed. Repeat until they type **approved**. Only the newest version is on the page.
+Each round: read their pinned notes back from the page, list them to the person in time order with their timestamps, write them under the card's **Editing** heading (newest round first), make the changes on the same timeline (a cut made inside Edits: in the same Edits project, `edit-in-edits.md` section 8), export `v2-review.mp4`, update the page, and mark the notes you fixed. Repeat until they type **approved**. Only the newest version is on the page.
 
 **If this chat can't make the page** (no artifact tools, or making it is refused), don't stop: say so in one line, tell them where `vN-review.mp4` is, and take their notes in chat, as `references/review-page.md` section 0 says.
 

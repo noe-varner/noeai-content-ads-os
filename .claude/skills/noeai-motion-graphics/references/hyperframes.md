@@ -66,6 +66,17 @@ These are the same ChatCut tools the Editor uses. Pass the video's `projectId` o
 
 Keep the rendered file in the video's `graphics/` folder for as long as the project is in use. *Why: ChatCut points at the file where it is; it showed the original path back, not a copy. Whether a moved file still plays was not tested.*
 
+## 3b. Put it on the video in Edits
+
+Only when the Editor is doing the whole edit inside Instagram's Edits app (`noeai-shortform-editor`, `references/edit-in-edits.md`). These are Edits' own tools.
+
+1. **Render a `.mov`:** add `--format mov` to the render in section 2. *Why: Edits took the `.webm` into its media list but could not read it (no length, no picture) and refused to place it. The `.mov` is bigger, about 12,000 KB for 3 seconds.*
+2. **Place it:** `addOverlay` with `path` = the full path of the `.mov`, `startSeconds` = the second of the word it lands on, `x` 0.5, `y` 0.5, `scale` 1. It lands on its own layer above the video, full frame, for its own length. The file must be in a folder inside the person's home folder; Edits refuses a temporary folder.
+3. **Check it:** `frameSheet` with `id` `""`, `path` `""`, `times` = one second before, one in the middle, one after, `columns` 3, `cellWidth` 270. You must see the person's video all around the graphic in the middle frame. If it is black or a flat colour around the graphic, remove it and say so.
+4. Its sound comes with it, at full volume; lower it with `setVolume` on the graphic if it is louder than their voice.
+
+A graphic placed this way slides along with the video when a cut before it is made longer or shorter.
+
 ## 4. Something the three starters can't do
 
 If the person wants a graphic that is none of the three (a chart, a comparison, their own layout), two honest choices:
@@ -85,13 +96,17 @@ If the person wants a graphic that is none of the three (a chart, a comparison, 
 - Rendering with the person's own Google Chrome.
 - The script's check, its settings, `--seconds`, and the font swap.
 
+- In Edits (Instagram's editing app, Mac), the pop-card as a `.mov` placed with `addOverlay` over a video: the video showed through all around the card in the app's own frames and in a finished 1080 × 1920 export, and the card's sound was in the export.
+
 **Tested and NOT working**
+- A `.webm` graphic in Edits. It could not be read or placed. Use `.mov` there.
 - Giving ChatCut a HyperFrames page directly as one of its own motion graphics. ChatCut refused it ("HTML entry must contain one `<script type="module">`"). The two tools use different page formats. Always render to a video file first.
 
 **Not tested: do not promise these**
 - Windows, and any Mac without Apple silicon.
 - A computer that has never run HyperFrames before (the first download was already on the test computer).
 - A PNG image sequence in ChatCut.
+- The counter and the list item in Edits (only the pop-card was placed there; all three render the same kind of `.mov`).
 - Rendering with no internet.
 - Moving or renaming the rendered file after it is placed.
 - Graphics made with the official HyperFrames skills (section 4, choice 2) placed in ChatCut. The file kinds are the same, so it should behave the same, but it was not done.
