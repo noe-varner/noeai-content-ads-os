@@ -20,7 +20,8 @@ Use whatever Notion connection the person's AI app has. Before the first write o
 5. **Never overwrite a finished breakdown.** A row with a date in Analyzed is finished. Its breakdown fields change only when the person asks for that video to be redone.
 6. **Empty means empty.** No zero, no "n/a", no guess.
 7. **Read one row back** after the first write of a session to prove it landed.
-8. A text field holds about 2,000 characters in one piece. A long transcript goes in as several pieces in the same field.
+8. A text field holds about 2,000 characters in one piece. A long script goes in as several pieces of up to 2,000 characters each, in the same field.
+9. **The full words said go in the field named Script on My Content and Transcript on Competitor Outliers.** Use whichever of Script or Transcript the list has. If it has neither, do not drop the words: put them in the row's page body under a heading "Script" and say so in Analysis Note. After writing, read the row back; if the script field is empty while a transcript existed, write it again once, and if it is still empty say so in the report and in Analysis Note.
 
 ## My Content (the person's own videos)
 
@@ -31,7 +32,7 @@ Use whatever Notion connection the person's AI app has. Before the first write o
 | Platform | choice | Instagram, TikTok or YouTube (see below) | Researcher |
 | Date Posted | date | `published_at`, the date only | Researcher |
 | Views | number | `view_count` | Researcher |
-| Outlier Score | number | `outlier_score`, one decimal | Researcher |
+| Outlier Score | number | `outlier_score`, one decimal. Once the own-content routine is on, it works this out itself: the video's views against the person's typical video over their last 30 on that platform | Researcher, then the own-content routine |
 | Likes | number | `like_count` from `get_video_details` | Researcher |
 | Comments | number | `comment_count` from `get_video_details` | Researcher |
 | Shares, Saves, Reach | number | Not in Sandcastles. From Zernio if connected, or typed by the person | analyze-content or the person |
@@ -39,7 +40,7 @@ Use whatever Notion connection the person's AI app has. Before the first write o
 | Hook Rate % | number | 100 minus Skip Rate %. Empty when Skip Rate % is empty | analyze-content |
 | Avg Watch Time (s) | number | Seconds, one decimal. From Zernio if connected | analyze-content or the person |
 | Engagement Rate % | number | From Zernio if connected | analyze-content or the person |
-| Follows | number | Only from the person; no connected app has it | the person |
+| Follows | number | Only from the person. Instagram gives follows, profile visits and bio link taps to no connected app, Zernio included. Never a zero | the person |
 | Trial Reel | checkbox | Do not touch. The Trial Reels agent ticks it | Trial Reels |
 | The breakdown fields | | See "The breakdown fields" below | analyze-content |
 
@@ -64,7 +65,7 @@ Engagement has no field in Competitor Outliers. It goes in the weekly research f
 
 ## The breakdown fields (on both lists)
 
-Text Hook, Spoken Hook, Hook Framework, Hook Type, Visual Hook, Format, Topic, Seed, CTA Type, CTA Keyword, Transcript, Caption, Duration (s), Analysis Note, Analyzed.
+Text Hook, Spoken Hook, Hook Framework, Hook Type, Visual Hook, Format, Topic, Seed, CTA Type, CTA Keyword, Caption, Duration (s), Analysis Note, Analyzed, and the full script. The script field is the one field whose name differs: **Script** on My Content, **Transcript** on Competitor Outliers (write rule 9).
 
 What goes in each, and the choices for Hook Type, Format and CTA Type, are in the `noeai-analyze-content` skill, `references/fields.md`. That file is the one place they are defined; do not keep a second copy here.
 

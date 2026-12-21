@@ -18,13 +18,28 @@ Field names below are the exact names in the person's Notion lists.
 | **Seed** | The one-line premise: what the viewer should do or understand after watching, in one sentence | Transcript |
 | **CTA Type** | One choice from the CTA list below. A CTA (call to action) is what the video asks the viewer to do next | The end of the transcript and the caption |
 | **CTA Keyword** | The word viewers are told to comment, in capitals. Only when CTA Type is Comment Keyword | Transcript and caption |
-| **Transcript** | Everything said, word for word | Apify, the `noeai-transcribe` skill, or pasted by the person |
+| **Script** (on My Content) / **Transcript** (on Competitor Outliers) | Everything said, word for word and in full. One field, two names: see "Where the full script goes" below | Apify, the `noeai-transcribe` skill, or pasted by the person |
 | **Caption** | The post's caption, in full | Apify or pasted |
 | **Duration (s)** | Length in seconds | Apify. Empty if unknown |
-| **Analysis Note** | Anything a reader needs to trust the row: whose words the hook is when it is not the account owner's, which fields are empty and why, any close call between two choices, where the transcript came from if not Apify | You |
+| **Analysis Note** | Anything a reader needs to trust the row: whose words the hook is when it is not the account owner's, which fields are empty and why, any close call between two choices, where the transcript came from if not Apify. A row with no script starts with the reason: "No script: the reel has no speech" or "No script: Apify could not read it on <date>" | You |
 | **Analyzed** | Today's date. Set it only when the breakdown is finished. An empty Analyzed means "not broken down yet" | You |
 
 For a competitor's video, **Why It Worked** takes one or two sentences drawn only from the breakdown and the numbers ("score of 6 on a how-to with the result shown in the first second"). Start it with "income claim: do not copy the promise" when the hook promises the viewer money. Never write a guess about the creator's intent.
+
+## Where the full script goes
+
+The full words said in a video go in one text field. It has a different name on each list:
+
+| List | The field is named |
+|---|---|
+| My Content | **Script** |
+| Competitor Outliers | **Transcript** |
+
+1. Before the first write of a session, read the list's fields. Use whichever of Script or Transcript the list has. *Why: a person's copy of the template may have either name, and Notion does not warn you when you write to a field that is not there.*
+2. If the list has neither, do not drop the words: put them in the row's page body under a heading "Script" and say so in Analysis Note.
+3. A text field holds about 2,000 characters in one piece. A long script goes into the same field as several pieces of up to 2,000 characters each. Never cut it short.
+4. After writing a row, read it back. If there was a transcript and the script field is empty, write it again once. If it is still empty, say so in your report and in Analysis Note.
+5. A row with no script says why at the start of Analysis Note.
 
 ## Hook Framework rules
 
@@ -103,11 +118,12 @@ These are fields on **My Content**. Fill what a source gives and leave the rest 
 
 | Field | Source |
 |---|---|
-| Views, Likes, Comments, Outlier Score | The Researcher fills these from Sandcastles. Do not change them here unless the person gives you newer numbers |
+| Views, Likes, Comments | The own-content routine fills these from Zernio (the Researcher from Sandcastles, before the routine is on). Do not change them here unless the person gives you newer numbers |
+| Outlier Score | The video's views against the person's normal over their last 30 videos on that platform. 1.0 is a normal video for them; 3.0 or more is a strong video. The own-content routine works it out (step 3b of `routines/own-content.md`). Leave it empty here; never guess it |
 | Reach, Shares, Saves, Engagement Rate %, Avg Watch Time (s) | Zernio, if it is connected and returns them. Otherwise what the person reads out from the app's insights screen |
 | Skip Rate % | The share of viewers who swiped away in the first seconds. Zernio returned it for reels on its older version and may not now; if it is missing, the person can read it from the reel's insights in the Instagram app |
 | Hook Rate % | 100 minus Skip Rate %. Empty when Skip Rate % is empty. Never work it out from anything else |
-| Follows | Only from the person. It is not available to any connected app |
+| Follows, and profile visits or bio link taps if the list has fields for them | Only from the person. Instagram shows these inside its own app and gives them to no connected app, Zernio included. Never fill one, and never write a zero |
 | Trial Reel | Do not touch. The Trial Reels agent ticks it |
 
 Reading Zernio: use the tool that returns one post's numbers and read that tool's own description first, because Zernio has changed field names between versions (see `noeai-shortform-poster`, `references/zernio.md`). Match a Zernio post to a row by the post's link. If a watch time comes back in milliseconds, divide by 1,000.

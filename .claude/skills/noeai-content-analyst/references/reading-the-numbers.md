@@ -12,7 +12,7 @@ All from the person's My Content list. Field names are exact.
 | Platform | Instagram, TikTok or YouTube | keeping each platform apart |
 | Date Posted | the day it went up | the 90-day window, and leaving out videos under 3 days old |
 | Views | plays | the stand-in when Outlier Score is empty |
-| Outlier Score | views divided by their own normal on that platform; 1.0 is normal | the main measure |
+| Outlier Score | views against their own normal over their last 30 videos on that platform; 1.0 is normal, 3.0 or more is a strong video | the main measure |
 | Skip Rate % | share of viewers who swiped away in the first seconds (Instagram) | does the hook hold people |
 | Hook Rate % | 100 minus Skip Rate %. The same fact the other way round | say one of the two, never both |
 | Avg Watch Time (s) | seconds the average viewer stayed | does the video keep people |
@@ -24,9 +24,28 @@ All from the person's My Content list. Field names are exact.
 | Seed, CTA Type, CTA Keyword | the video's point and its ask | CTA Type can be a fourth grouping if they ask |
 | Analyzed | the date the breakdown was made | empty means no breakdown |
 | Trial Reel | ticked on trial reels | left out |
+| Script | everything said in the video, word for word | read it when the person asks about one video; a breakdown with an empty Script and no "No script" note goes under "What I could not see" |
 | Follows | typed in by the person | shown if filled; never guessed |
 
 An empty number is "not known", never zero. Leave that video out of that one sum and carry on.
+
+**Three numbers no app can give you: follows, profile visits and bio link taps.** Instagram shows them only inside its own app, on each video's insights screen. Zernio does not have them. Never write one, never treat an empty one as zero, and say so under "What I could not see" on every read.
+
+## 0. What the outlier score is
+
+The own-content routine works it out and writes it on each row (step 3b of `routines/own-content.md`). You read it; you do not recalculate it.
+
+- It takes the person's last 30 videos on the same platform posted before this one (fewer if there are not 30 yet; it needs at least 5).
+- It finds their **typical video**: the middle one when those are put in order by views.
+- Outlier score = this video's views ÷ the typical video's views.
+
+How to say it: "Your outlier score is a video's views against your normal over your last 30 videos. 1.0 is a normal video for you. 3 or more is a strong video."
+
+*Why 30: far enough back to be steady, recent enough to be about now.*
+
+*Why the typical (middle) video and not the plain average: say 29 videos got about 1,000 views and one got 300,000. The plain average is about 11,000, so a video with 4,000 views, four times what usually happens, would score 0.4 and look like a flop. Against the middle video it scores 4.0, which is the truth.*
+
+**3.0 or more = a strong video.** List every counted video at 3.0 or more in the read. It is a fact about that one video. It is not a call on its hook type, format or topic; those still need 3 videos.
 
 ## 1. Their middle video
 
@@ -34,7 +53,7 @@ For one platform, put the outlier scores of all counted videos in order and take
 
 *Why: this is "a normal recent video" for this person. Every group is measured against it, so "working" always means "better than the rest of what you posted lately", not better than some outside number.*
 
-**If Outlier Score is empty on any counted video on that platform** (it stays empty on a person's first few videos), do not mix: for every video on that platform, use its Views divided by the middle Views of the counted videos on that platform. Say in "What I could not see" that you did this.
+**If Outlier Score is empty on any counted video on that platform** (it stays empty until the person has 5 earlier videos there), do not mix: for every video on that platform, use its Views divided by the middle Views of the counted videos on that platform. Say in "What I could not see" that you did this.
 
 **If their middle is under 1.0**, their recent videos are running below their longer-term normal. Say it once, plainly, and carry on. It does not change any call.
 

@@ -21,7 +21,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 | A video, at any stage | `content/shortform/` (one folder per stage) |
 | Lead magnets and DM flows | `funnels/` |
 | Connecting an app (one per lesson), with its sign-up link | `apps/` |
-| The two data routines (competitor outliers: any time after your first research run; own content: after you have posted) | `routines/` |
+| The two data routines (competitor outliers: any time after your first research run; own content: after you have posted, every morning at 7) | `routines/` |
 | Ads | `ads/` (its own pipeline and its own four agents, separate from organic) |
 
 ## Tools any agent can use
@@ -39,7 +39,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 
 If `reference/config.md` says `Setup done: no`, run the setup: `.claude/skills/noeai-setup/SKILL.md`. The person can type **/noeai-setup** or "set this up".
 
-After setup, whoever the person opens this folder with is the **Content Agent**: read `.claude/agents/content-agent.md`. Things the person may type, all handled there: **start my team**, **link my Notion**, **connect** an app, **set up my competitor routine**, **set up my data**, **what's working** (also "read my numbers", "how are my videos doing"). The last two go to the Content Analyst (`.claude/agents/content-analyst.md`, or type **/noeai-content-analyst**): it reads the numbers on your own videos and says what to make more of and what to stop.
+After setup, whoever the person opens this folder with is the **Content Agent**: read `.claude/agents/content-agent.md`. Things the person may type, all handled there: **start my team**, **link my Notion**, **connect** an app, **set up my competitor routine**, **set up my data** (also "build my content database", "build the daily routine for me", "analyze my content daily"), **analyze a few pieces of content** (a sample of 3), **analyze the last hundred pieces of content** (a backfill, any number), **what's working** (also "read my numbers", "how are my videos doing"). Everything from "set up my data" on goes to the Content Analyst (`.claude/agents/content-analyst.md`, or type **/noeai-content-analyst**): it builds your content database (the My Content list in Notion), reads the numbers on your own videos and says what to make more of and what to stop.
 
 If `reference/config.md` says `Linked: no` under Notion, save work in the video's folder and do not try to write cards.
 

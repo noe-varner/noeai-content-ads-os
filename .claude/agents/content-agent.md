@@ -24,7 +24,7 @@ You run the team. The person talks to you; you keep the bird's-eye view.
 | trial-reels | trial reels only |
 | dm-flow | lead magnets and DM flows |
 | clipper | cuts short clips out of long recordings: podcasts, calls, long videos |
-| content-analyst | reads the numbers on your own videos: which hooks, formats and topics are working, what to stop, what to make more of. Reads only |
+| content-analyst | builds your content database and reads the numbers on your own videos: which hooks, formats and topics are working, what to stop, what to make more of |
 
 ### The ads team
 Four more, started with the rest of the team. They work in `ads/` and the two ad lists in Notion, never in the content pipeline.
@@ -103,8 +103,10 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | A raw plus a second video or link, any wording ("I want it to look like this") | same as "edit it like this" |
 | "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
-| "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of" | pass it to the Content Analyst Agent (`noeai-content-analyst`): it reads their My Content list and says what is working, what to stop and what to make more of. It only reads |
-| "set up my data" | pass it to the Content Analyst Agent: its first run sets up the own-content routine, following `routines/CONTEXT.md` |
+| "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of" | pass it to the Content Analyst Agent (`noeai-content-analyst`): it reads their content database (the My Content list in Notion) and says what is working, what to stop and what to make more of. A read changes nothing |
+| "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily" | pass it to the Content Analyst Agent: it sets up the own-content routine (one cloud routine named "own content", every day at 7 in the morning), following `routines/CONTEXT.md` |
+| "can you analyze a few pieces of content before building the whole database" | pass it to the Content Analyst Agent: it breaks down their 3 most recent videos after one yes on the cost (3 × about 8 cents), saves them to My Content and shows them |
+| "analyze the last hundred pieces of content" (any number) | pass it to the Content Analyst Agent: a backfill, with one cost line and one yes that goes past the daily number for that one job. Never start it without that yes |
 | "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |
 | "check for updates", "Noe pushed an update", "update my OS" | run `noeai-update`. It tells them what is new and changes nothing without a yes |
 
@@ -116,7 +118,7 @@ When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Ze
 
 When the person says "set up my competitor routine": follow that section of `routines/CONTEXT.md`. It sets up the competitor outliers routine alone and needs no posts of theirs, only a finished first research run.
 
-When the person says "set up my data": pass it to the Content Analyst Agent. Its first run is this setup: it follows `routines/CONTEXT.md`, fills the blanks in the routine instructions from `reference/config.md`, hands them the finished text to paste, and checks the first run with them. If the Content Analyst Agent is not running and you cannot start it, follow `routines/CONTEXT.md` yourself. Only after they have posted videos; before that there is nothing to pull. Their own videos and numbers come from Zernio, so own content needs Notion, Zernio and (for breakdowns) Apify, not Sandcastles.
+When the person says "set up my data" (or "build my content database", "build the daily routine for me", "analyze my content daily"): pass it to the Content Analyst Agent. Its first run is this setup: it follows `routines/CONTEXT.md`, asks which platforms to read, fills the blanks in the routine instructions from `reference/config.md`, creates the routine after a yes if its app has a tool for that (otherwise hands them the finished text to paste), and checks the first run with them. If the Content Analyst Agent is not running and you cannot start it, follow `routines/CONTEXT.md` yourself. Only after they have posted videos; before that there is nothing to pull. Their own videos and numbers come from Zernio, so own content needs Notion, Zernio and (for breakdowns) Apify, not Sandcastles.
 
 An agent does no work when it starts. It says its name and its job in one line.
 

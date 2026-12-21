@@ -9,7 +9,7 @@ Everything in angle brackets is filled from the person's own rows. The titles an
 ```
 # Content read, <YYYY-MM-DD>
 
-Read by your Content Analyst from your My Content list. Your own videos only, compared with each other.
+Read by your Content Analyst from your content database (the My Content list in Notion). Your own videos only, compared with each other.
 
 ## What I read
 - Counted: <23> videos (<Instagram 17, TikTok 6>), posted <2026-01-04> to <2026-03-20>
@@ -53,6 +53,11 @@ Videos in each topic with 3 or more:
 - Best: <title> (<link>), <views> views, outlier score <2.4>. <One line on what the numbers show.>
 - Weakest: <title> (<link>), <views> views, outlier score <0.3>. <One line.>
 
+### Strong videos (outlier score 3.0 or more)
+3.0 or more = a strong video: it got at least three times your normal over your last 30 videos.
+- <title> (<link>), <views> views, outlier score <3.4>
+Or: No video reached 3.0 in this period.
+
 ## TikTok (<6> videos): too early
 This is 6 videos. I need 8 on TikTok before I can say what is working, so 2 more.
 - Best so far: <title>, <views> views
@@ -71,6 +76,7 @@ This is 6 videos. I need 8 on TikTok before I can say what is working, so 2 more
 <4> videos have numbers but no hook, format or topic, so they are in your middle video and in no group. Say "break down my last 4 videos" to get them read.
 
 ## What I could not see
+- Follows, profile visits and bio link taps do not come through Zernio. Instagram only shows them inside its own app, on each video's insights screen. <Follows is filled on <N> rows, typed in by you.>
 - <Skip rate, saves and watch time are not given by TikTok.>
 - <Newest video counted: 2026-03-20.>
 ```

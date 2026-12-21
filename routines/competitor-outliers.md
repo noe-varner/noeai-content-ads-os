@@ -39,7 +39,8 @@ If any blank above still shows the <<< >>> marks, stop and say "The routine has 
 STEP 1. CHECK
 Check the Sandcastles connection (check_connection). If Sandcastles or Notion cannot be reached, stop and say which one.
 Read the fields of the Competitor Outliers list. It must have these fields with these exact names: Title, URL, Creator, Platform, Date Posted, Views, Outlier Score. If one is missing or renamed, stop and name it.
-If "Break videos down automatically" says yes, it must also have: Text Hook, Spoken Hook, Hook Framework, Hook Type, Visual Hook, Format, Topic, Seed, CTA Type, CTA Keyword, Transcript, Caption, Duration (s), Analysis Note, Analyzed, Why It Worked. If one of these is missing, skip step 4 and name the missing field in the report.
+If "Break videos down automatically" says yes, it must also have: Text Hook, Spoken Hook, Hook Framework, Hook Type, Visual Hook, Format, Topic, Seed, CTA Type, CTA Keyword, Caption, Duration (s), Analysis Note, Analyzed, Why It Worked. If one of these is missing, skip step 4 and name the missing field in the report.
+THE SCRIPT FIELD. The full words said in a video go in one text field. In the Competitor Outliers list it is named Transcript. Some lists name it Script. Use whichever of Script or Transcript the list has (if it has both, use Transcript). The steps below call it "the script field". If the list has neither, do not skip step 4 and do not drop the words: put them in the row's page body under a heading "Script" and say so in Analysis Note.
 Never add, rename or delete a field or a dropdown choice.
 
 STEP 2. READ FROM SANDCASTLES (free lookups only)
@@ -75,7 +76,7 @@ If no Apify tool is available to you, skip this step and write "Apify is not con
 Count the rows in Competitor Outliers and in My Content whose Analyzed date is today. Take that away from "Most videos a day". The result is how many I may do in this run. If it is zero or less, skip the rest of this step and say so in the report.
 
 4b. Which videos.
-From Competitor Outliers, take rows where Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, and Analysis Note does not start with "Not read". Highest Views first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
+From Competitor Outliers, take rows where Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, and Analysis Note does not start with "No script" or "Not read". Highest Views first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
 
 4c. Read them, in ONE Apify run.
 Start the actor afanasenko/instagram-reel-script-extractor (the Apify tool is call-actor) with:
@@ -90,7 +91,7 @@ Match each result to its row by the reel's shortcode (the code in the link after
 If you are able to download a result's videoUrl and look at still pictures from 0.3, 1.2 and 2.5 seconds in, do it and delete them afterwards. If you are not able to, do not guess: leave Visual Hook empty and add "opening frames not seen" to Analysis Note.
 
 4e. Fill these fields on the row, only from the transcript, the caption, the on-screen text and the frames. A field with no evidence stays empty and the reason goes in Analysis Note.
-- Transcript = spokenTranscript, word for word. A text field holds about 2,000 characters in one piece; put a longer transcript in the same field as several pieces.
+- The script field (Transcript, or Script, as found in step 1) = spokenTranscript, word for word, all of it. A text field holds about 2,000 characters in one piece; put a longer script in the same field as several pieces of up to 2,000 characters each. Never cut it short.
 - Caption = caption. Duration (s) = durationSeconds.
 - Spoken Hook = the opening line or lines said, word for word, in the original language. Everything said before the video starts delivering on its promise, usually one to three sentences.
 - Text Hook = the title or hook words on screen at the start, exactly as written. Start from hookOnScreen. Leave it empty if it only repeats the spoken words, or if the frames show it belongs to someone else's clip. If you did not see the frames, add "text hook not checked against frames" to Analysis Note.
@@ -105,7 +106,10 @@ If you are able to download a result's videoUrl and look at still pictures from 
 - Analysis Note = whose words the hook is if not the account owner's, which fields are empty and why, and the blanks' original words.
 - Analyzed = today's date. Set it only when there was a transcript and the fields were filled from it.
 
-A reel that comes back with no transcript was not read and was not charged. Leave its fields empty, do not set Analyzed, and write "Not read on (today's date): (reason)" in Analysis Note so it is not tried again every day.
+A reel that comes back with no transcript was not read and was not charged. Leave its fields empty, do not set Analyzed, and start Analysis Note with why there is no script, so the row explains itself and is not tried again every day: "No script: the reel has no speech" when the result came back but nobody speaks in it, or "No script: Apify could not read it on (today's date)" with the reason when it failed or did not come back.
+
+4f. Save check, for every row written in 4e.
+Read the row back from Notion. If spokenTranscript had words and the script field is empty (or the page body, when the list has no script field), write the script again, once, and read the row back again. If it is still empty: leave the rest of the row as it is, add "Script did not save on (today's date)" to Analysis Note, and name the video in the report.
 
 HOOK TYPE choices (the hook...):
 Contrarian = says the opposite of what most people in the niche believe
@@ -148,7 +152,7 @@ Hook Type, Format and CTA Type are dropdowns. Write only a choice that already e
 On a row that already has something in one of these fields, leave that field as it is. Never change a row that already has an Analyzed date.
 
 STEP 5. REPORT
-End with: rows added, rows updated, competitors not on my watchlist, accounts that never answered, videos broken down today, videos not read and why, videos still waiting for a breakdown, and what was spent: the number of reels read, at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
+End with: rows added, rows updated, competitors not on my watchlist, accounts that never answered, videos broken down today, videos not read and why, videos whose script did not save, videos still waiting for a breakdown, and what was spent: the number of reels read, at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
 
 RULES
 - Never spend Sandcastles credits. Never call analyze_video. Never create or change an automation rule. From Sandcastles, free lookups only.
@@ -166,7 +170,7 @@ Do this once, the first time it runs.
 
 1. Open **Competitor Outliers** in Notion. If there are new rows, open three: the link opens the right video, the creator is one of your competitors, and Views is over 25,000.
 2. No new rows can be correct. It means nobody cleared the bar this week. Read the routine's report: it lists competitors that are not on your watchlist and accounts that never answered.
-3. If breakdowns are on, open one row that has an Analyzed date. Play the video and compare: the Spoken Hook is what is actually said first, word for word, and the Text Hook is what is actually on screen. If either is wrong, stop the routine and tell your Researcher.
+3. If breakdowns are on, open one row that has an Analyzed date. Play the video and compare: the Spoken Hook is what is actually said first, word for word, and the Text Hook is what is actually on screen. The **Transcript** field holds everything said, start to finish. If the hooks are wrong, or Transcript is empty and Analysis Note does not say why, stop the routine and tell your Researcher.
 4. Check the spend. The report says how many videos were read. Open Apify and look at your usage for today: it should be about 8 cents for each video read, and never more videos than your daily number.
 5. Run the routine a second time. The number of rows must not grow, and no video is read twice. If either happens, stop the routine and tell your Researcher.
 6. Open Sandcastles and check your credits did not move.

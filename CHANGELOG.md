@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 (2026-12-21)
+
+- Fixed: breaking a video down did not save its script (the words said) on your My Content list. It does now, and every save is checked. If your rows are missing the script, tell your Content Analyst "fill in my missing scripts".
+- Your daily routine is now set for 7 in the morning and asks which platforms to read (Instagram, TikTok, YouTube, any mix). Say "build the daily routine for me" and your Content Analyst sets it up, and creates it for you where the app allows.
+- New: "analyze a few pieces of content" breaks down your 3 latest videos first so you can see what you get. "analyze my last 100 videos" fills in your older ones, after one clear cost line and your yes.
+- Outlier score now compares a video with your normal over your last 30 videos. 3 or more is a strong video.
+- Your Content Analyst now says plainly that follows, profile visits and bio link taps do not come through Zernio.
+- To get the new routine, ask your Content Analyst for the updated text and replace the routine's instruction with it.
+
 ## 0.13.0 (2026-12-21)
 
 - New agent: the Content Analyst. It reads the numbers on your own videos and tells you in plain words which hooks, formats and topics are working, which to stop, and what to make more of this week. Type "what's working" or "read my numbers". It only reads; it never posts or changes anything.
