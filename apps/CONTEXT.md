@@ -9,7 +9,7 @@ One app per lesson, except Research and Ads, which have two each. Nothing here i
 | Apify | reads each winning video so it can be broken down (hook, format, topic), and pulls competitors' ads from the Meta Ad Library | Researcher, Ad Researcher | Research | `apify.md` |
 | ChatCut | the video editor | Editor | Editing | `chatcut.md` |
 | Edits | text hooks and music, from Instagram | Editor | Editing | `edits.md` |
-| Zernio | posts and schedules to your channels | Poster, Trial Reels | Posting | `zernio.md` |
+| Zernio | posts and schedules to your channels, and gives the data routine your own videos and their numbers | Poster, Trial Reels, the own-content routine | Posting | `zernio.md` |
 | Boosend | sends the DM when someone comments a keyword | DM Flow | DM flows | `boosend.md` |
 | Meta Ads | Meta's own connector: searches the Ad Library, launches ads, reads results | Ad Researcher, Ad Launcher, Ad Analyst | Ads | `meta-ads.md` |
 | KIE.ai | makes the ad images, with whichever image model you pick | Ad Creator | Ads | `kie.md` |

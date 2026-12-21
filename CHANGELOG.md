@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 (2026-12-21)
+
+- Your own-content data routine now reads your videos and all their numbers from Zernio, including videos you posted by hand in the app. It no longer needs Sandcastles. For "set up my data" you need Notion, Zernio, Apify (for breakdowns) and a few videos posted.
+- Outlier Score on your own videos is now worked out from your own views: a video's views divided by the middle value of your 20 videos before it on the same platform. It stays empty until you have 5 earlier videos.
+- If you already created the own-content routine, type "set up my data" again and replace the routine's text with the new one.
+
 ## 0.11.0 (2026-12-21)
 
 - Posting: connect Zernio through Composio or your own connector, either works. Ask "is my Zernio connection live?" any time.

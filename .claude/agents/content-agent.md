@@ -113,7 +113,7 @@ When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Ze
 
 When the person says "set up my competitor routine": follow that section of `routines/CONTEXT.md`. It sets up the competitor outliers routine alone and needs no posts of theirs, only a finished first research run.
 
-When the person says "set up my data": follow `routines/CONTEXT.md`. You fill the blanks in the two routine instructions from `reference/config.md`, hand them the finished text to paste, and check the first run with them. Only after they have posted videos; before that there is nothing to pull.
+When the person says "set up my data": follow `routines/CONTEXT.md`. You fill the blanks in the two routine instructions from `reference/config.md`, hand them the finished text to paste, and check the first run with them. Only after they have posted videos; before that there is nothing to pull. Their own videos and numbers come from Zernio, so own content needs Notion, Zernio and (for breakdowns) Apify, not Sandcastles.
 
 A agent does no work when it starts. It says its name and its job in one line.
 

@@ -1,6 +1,6 @@
 # Data routines
 
-A routine is a saved instruction Claude runs by itself on a schedule. There are two. Both look things up and save rows in Notion. Neither posts, messages anyone or spends Sandcastles credits.
+A routine is a saved instruction Claude runs by itself on a schedule. There are two. Both look things up and save rows in Notion. Neither posts, messages anyone or spends Sandcastles credits. The own-content routine reads your videos and numbers from Zernio; the competitor routine reads from Sandcastles.
 
 | Routine | What it does | File |
 |---|---|---|
@@ -36,7 +36,7 @@ A routine runs in Claude's cloud, not on your computer, so it keeps running with
 4. **Instructions:** paste the whole text your agent gave you. Nothing else goes in this box.
 5. **Trigger:** choose **Schedule**, every day, early morning.
 6. **Repository:** leave it empty. This routine needs no code.
-7. Open **Advanced settings** and look at **Connectors**. **Notion** and **Sandcastles** must be in the list and switched on. **Apify** too, if you said yes to automatic breakdowns. Switch off the ones it does not need.
+7. Open **Advanced settings** and look at **Connectors**. For the competitor routine, **Notion** and **Sandcastles** must be in the list and switched on; for the own-content routine, **Notion** and **Zernio**. **Apify** too, if you said yes to automatic breakdowns. Switch off the ones it does not need.
    - A connector that is missing from the list has not been added to your Claude account yet. Add it at https://claude.ai/customize/connectors, then come back. A connector you only added inside the desktop app does not count here: it has to be on that page.
 8. Click **Create**.
 9. Open the routine and click **Run now**. When it finishes, open the run under **History** to read what it did, then look at your Competitor Outliers list in Notion.
@@ -50,11 +50,11 @@ If you can create the routine for them, ask first and name exactly what will be 
 This is the data lesson: both routines. If the competitor routine is already on (`Competitor routine: on`), only add own content.
 
 1. Ask whether they have posted at least a few videos. If not, say the own-content routine has nothing to pull yet. Offer the competitor routine alone ("set up my competitor routine") if it is not on, and stop there.
-2. Check `reference/config.md`: Notion is linked, Sandcastles is connected, and their handles and competitors are filled in. If one is missing, say which and stop. An empty competitor list means the Researcher has not had its first run; that comes first.
+2. Check `reference/config.md`. The own-content routine needs: Notion linked, Zernio connected, their handles filled in. It does not need Sandcastles. If Zernio is not connected, follow `apps/zernio.md` first; do not stop the person for Sandcastles. The competitor routine (only if it is not on yet) needs Sandcastles and the competitor list; if those are missing, set up own content now and say the competitor routine waits for the Research lesson.
 3. Read the two lines under "Research" in `reference/config.md`: `Analyse outliers automatically` and `Most videos a day`. If they are blank and Apify is connected, ask the one cost question from the `noeai-analyze-content` skill ("Ask once, then stop asking") and save the answers. If Apify is not connected, use `no` and `0` in the routines and tell the person breakdowns will stay off until they connect it (`apps/apify.md`).
 4. Open each routine file that is not on yet. Fill every blank marked `<<< >>>` from `reference/config.md`: the list ids, the handles, the competitors, and the two Research answers ("Break videos down automatically" takes the yes or no; "Most videos a day" takes the number). Do not change anything else in the instruction.
 5. Save the finished instructions as `routines/ready/own-content.txt` (make the folder) and `routines/ready/competitor-outliers.txt`, and show them to the person.
-6. They create each routine themselves: "Creating the routine in Claude" above. The own-content routine also uses Zernio if they want their private numbers filled.
+6. They create each routine themselves: "Creating the routine in Claude" above. In the Connectors step the own-content routine needs **Notion** and **Zernio** (or the connector hub they reach Zernio through), plus **Apify** if breakdowns are on. It does not need Sandcastles.
 7. Run each once by hand with them and go through "Check the first run by hand" in each file. Then write `Data routines: on` in `reference/config.md`.
 
 If the person later changes their daily number, their competitors, or turns breakdowns on or off, the routines do not know. Fill the blanks again, save new files in `routines/ready/`, and have them replace the text in each routine.
