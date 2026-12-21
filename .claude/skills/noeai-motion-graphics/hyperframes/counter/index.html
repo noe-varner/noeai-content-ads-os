@@ -11,6 +11,8 @@
     label           the words under the number
     bg, accent, ink the card colour, the number's colour, the label's colour
     top             how far down the frame the card starts, in pixels (0 is the top, 1920 the bottom)
+    style         which of three looks: 1, 2 or 3. Same words and colours, different layout and movement.
+                  Used to show the person three options of one graphic (see SKILL.md, "Three options").
   THE FONT is the one line marked FONT in the styles below. Use a family HyperFrames ships with
   (Inter, Montserrat, Poppins, Oswald, Roboto, Lato, Open Sans, Nunito, Outfit, Playfair Display).
   To change how long it stays up, change the number in data-duration="3" (it appears twice; keep them the same).
@@ -27,6 +29,7 @@
     {"id":"bg","type":"color","label":"Card colour","default":"#111111"},
     {"id":"accent","type":"color","label":"Number colour","default":"#ffffff"},
     {"id":"ink","type":"color","label":"Label colour","default":"#cccccc"},
+    {"id":"style","type":"string","label":"Look (1, 2 or 3)","default":"1"},
     {"id":"top","type":"number","label":"Distance from the top (px)","default":1150}
   ]'
 >
@@ -84,6 +87,41 @@
         line-height: 1.2;
         font-weight: 400;
       }
+      /* LOOK 2: the label sits above the number, everything on the left, an accent stripe down the edge. */
+      [data-style="2"] #card {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+        padding-left: 84px;
+      }
+      [data-style="2"] #card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 100%;
+        background: var(--accent);
+      }
+      [data-style="2"] #label {
+        margin: 0 0 14px;
+        font-weight: 700;
+      }
+      /* LOOK 3: the number and the label side by side. */
+      [data-style="3"] #card {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        text-align: left;
+      }
+      [data-style="3"] #label {
+        margin: 0;
+        font-size: 46px;
+        font-weight: 700;
+      }
     </style>
   </head>
   <body>
@@ -133,21 +171,35 @@
         numberEl.textContent = before + text + after;
       };
       document.getElementById("slot").style.top = (Number(vars.top) || 1150) + "px";
-      // Shrink the number if it is too long for the card (the card's inside is 700 px wide).
+      const style = ["1", "2", "3"].includes(String(vars.style)) ? String(vars.style) : "1";
+      document.getElementById("root").dataset.style = style;
+      // Shrink the number if it is too long for its room (700 px in looks 1, 640 in look 2, 380 beside the label in look 3).
       show(end);
-      const fit = Math.min(1, 700 / Math.max(1, numberEl.scrollWidth));
+      const room = style === "3" ? 380 : style === "2" ? 640 : 700;
+      const fit = Math.min(1, room / Math.max(1, numberEl.scrollWidth));
       numberEl.style.fontSize = Math.floor(150 * fit) + "px";
 
       const count = { v: from };
       show(from);
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#card",
-        { opacity: 0, scale: 0.8, y: 70, filter: "blur(8px)" },
-        { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
-        0,
-      );
-      tl.fromTo("#label", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.25);
+      if (style === "2") {
+        // Look 2: slides in from the right.
+        tl.fromTo("#card", { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0);
+        tl.fromTo("#label", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.22);
+      } else if (style === "3") {
+        // Look 3: drops in from above.
+        tl.fromTo("#card", { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, 0);
+        tl.fromTo("#label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.3);
+      } else {
+        // Look 1: pops in.
+        tl.fromTo(
+          "#card",
+          { opacity: 0, scale: 0.8, y: 70, filter: "blur(8px)" },
+          { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
+          0,
+        );
+        tl.fromTo("#label", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.25);
+      }
       // The count: fast at first, slowing into the final number. It lands exactly on "to".
       tl.fromTo(
         count,

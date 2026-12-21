@@ -14,6 +14,25 @@ Plain Python 3, nothing else to install.
       Add --seconds 4 to change how long it stays up.
       Add --format mov for a much bigger file with slightly crisper colour edges.
 
+  python3 graphics.py options pop-card --out "<the video's folder>/graphics/options" \
+      --set title="..." --set bg=#101010 ...
+      Renders the same graphic in its three looks (option-1, option-2, option-3)
+      and one picture, options.jpg, with the three side by side, numbered.
+
+  python3 graphics.py sheet --out "<folder>" one.png two.png three.png
+      Only the side-by-side picture, from any three stills or clips (used for
+      options built inside ChatCut).
+
+  python3 graphics.py save --name my-name-bar --source lower-third \
+      --file "<the rendered or exported file>" --about "one line in their words" \
+      --set name="..." --set bg=#101010 ...
+      Copies a graphic the person liked into THEIR bank, reference/editing/graphics/,
+      which an update never replaces. --source is a starter's name, a folder with an
+      index.html, or one ChatCut .jsx file.
+
+"render" and "options" also take a folder instead of a starter's name: a saved
+graphic from the bank, or a copy of a starter you changed.
+
 The first render downloads the HyperFrames tool (about 110 MB) through npx,
 so the person must have said yes to that before you run it.
 """
@@ -93,6 +112,31 @@ def look():
     return found
 
 
+def tool_downloaded():
+    """The HyperFrames version already on this computer, or None. Looks, downloads nothing."""
+    if shutil.which("hyperframes"):
+        return "installed"
+    caches = [os.environ.get("npm_config_cache") or "", os.path.expanduser("~/.npm"),
+              os.path.join(os.environ.get("LOCALAPPDATA", ""), "npm-cache")]
+    wanted = HYPERFRAMES.split("@")[1]
+    seen = None
+    for cache in caches:
+        base = os.path.join(cache, "_npx") if cache else ""
+        if not base or not os.path.isdir(base):
+            continue
+        for entry in os.listdir(base):
+            pkg = os.path.join(base, entry, "node_modules", "hyperframes", "package.json")
+            try:
+                with open(pkg, encoding="utf-8") as fh:
+                    version = json.load(fh).get("version")
+            except (OSError, ValueError):
+                continue
+            if version == wanted:
+                return version
+            seen = seen or version
+    return ("%s (an older copy; the tested one, %s, would be downloaded)" % (seen, wanted)) if seen else None
+
+
 WHAT = {
     "node": (
         "Node",
@@ -123,10 +167,27 @@ def cmd_check(_args):
         else:
             all_ok = False
             print("NO   %s (%s): %s. Get it from %s" % (name, what, detail, link))
+    tool = tool_downloaded()
+    have_tool = bool(tool) and "older copy" not in tool
+    if have_tool:
+        print("YES  The HyperFrames tool itself: on this computer (%s)" % tool)
+    else:
+        print("NO   The HyperFrames tool itself: %s. It is free and about 110 MB; "
+              "the first render downloads it, after the person says yes" % (tool or "not downloaded yet"))
+    missing = [WHAT[k][0] for k in ("node", "chrome", "ffmpeg") if not found[k][0]]
     if all_ok:
         print("RESULT: ready. All three are here.")
     else:
         print("RESULT: not ready. Use ChatCut's built-in graphics instead, or install what is missing.")
+    # The one line to give the person when they ask "do you have HyperFrames?"
+    if all_ok and have_tool:
+        print("ANSWER: Yes. HyperFrames is ready on this computer.")
+    elif all_ok:
+        print("ANSWER: Almost. The three programs it needs are here; the HyperFrames tool itself has not "
+              "been downloaded yet (free, about 110 MB). Missing: the HyperFrames download.")
+    else:
+        print("ANSWER: Not yet. Missing: %s%s." % (", ".join(missing),
+              "" if have_tool else ", and the HyperFrames download (free, about 110 MB)"))
     return 0 if all_ok else 1
 
 
@@ -152,11 +213,25 @@ def probe(path):
     return see_through, sound
 
 
+def find_source(name):
+    """A starter's folder, or any folder with an index.html (a saved graphic, a changed copy). None if neither."""
+    as_folder = os.path.abspath(os.path.expanduser(name))
+    if os.path.isfile(os.path.join(as_folder, "index.html")):
+        return as_folder
+    starter = os.path.normpath(os.path.join(STARTERS_DIR, name))
+    if os.path.isfile(os.path.join(starter, "index.html")):
+        return starter
+    return None
+
+
+def starter_names():
+    return sorted(d for d in os.listdir(STARTERS_DIR) if os.path.isdir(os.path.join(STARTERS_DIR, d)))
+
+
 def cmd_render(args):
-    starter = os.path.normpath(os.path.join(STARTERS_DIR, args.starter))
-    if not os.path.isfile(os.path.join(starter, "index.html")):
-        names = sorted(d for d in os.listdir(STARTERS_DIR) if os.path.isdir(os.path.join(STARTERS_DIR, d)))
-        print("No starter called '%s'. The starters are: %s" % (args.starter, ", ".join(names)))
+    starter = find_source(args.starter)
+    if not starter:
+        print("No starter or folder called '%s'. The starters are: %s" % (args.starter, ", ".join(starter_names())))
         return 2
 
     found = look()
@@ -185,12 +260,12 @@ def cmd_render(args):
 
     out_dir = os.path.abspath(os.path.expanduser(args.out))
     os.makedirs(out_dir, exist_ok=True)
-    out_file = os.path.join(out_dir, "%s.%s" % (args.name or args.starter, args.format))
+    out_file = os.path.join(out_dir, "%s.%s" % (args.name or os.path.basename(starter), args.format))
 
     work = tempfile.mkdtemp(prefix="noeai-graphic-")
     try:
-        project = os.path.join(work, args.starter)
-        shutil.copytree(starter, project)
+        project = os.path.join(work, os.path.basename(starter))
+        shutil.copytree(starter, project, ignore=shutil.ignore_patterns("about.md", "still.jpg"))
         page = os.path.join(project, "index.html")
         with open(page, encoding="utf-8") as fh:
             html = fh.read()
@@ -259,6 +334,250 @@ def cmd_render(args):
     return 0
 
 
+# ---------- the side-by-side picture of the options ----------
+
+SHEET_BG = "0x2b2e33"   # a neutral grey behind see-through graphics, so light and dark ones both show
+SEGMENTS = {            # which strokes of a 7-stroke digit are lit: top, top-left, top-right, middle, bottom-left, bottom-right, bottom
+    "1": "..R..R.", "2": "T.RML.B", "3": "T.RM.RB", "4": ".LRM.R.", "5": "TL.M.RB",
+}
+
+
+def digit_boxes(digit, x, y):
+    """ffmpeg drawbox filters that draw one digit, 36 wide and 60 tall, at x, y. (No font needed.)"""
+    lit = SEGMENTS[digit]
+    strokes = [(0, 0, 36, 8), (0, 0, 8, 30), (28, 0, 8, 30), (0, 26, 36, 8), (0, 30, 8, 30), (28, 30, 8, 30), (0, 52, 36, 8)]
+    return ["drawbox=x=%d:y=%d:w=%d:h=%d:color=white:t=fill" % (x + sx, y + sy, w, h)
+            for on, (sx, sy, w, h) in zip(lit, strokes) if on != "."]
+
+
+def length_of(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True)
+    try:
+        return float(out.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def read_args(path, at=None):
+    """How ffmpeg should open a clip or a still, at its middle unless told otherwise."""
+    is_clip = os.path.splitext(path)[1].lower() in (".webm", ".mov", ".mp4", ".m4v")
+    if is_clip and at is None:
+        at = max(0.0, length_of(path) * 0.5)
+    # libvpx reads the see-through layer of a .webm; ffmpeg's own VP9 reader drops it.
+    decoder = ["-c:v", "libvpx-vp9"] if path.lower().endswith(".webm") else []
+    return decoder + (["-ss", "%.3f" % at] if is_clip else []) + ["-i", path]
+
+
+def still_from(path, dest, at=None, over=None):
+    """One flat picture of a clip or a still, on a plain grey (or on the picture `over`). True if it was made."""
+    if over:
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", over, *read_args(path, at), "-filter_complex",
+               "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[b];"
+               "[1:v]scale=1080:-2[g];[b][g]overlay=0:0:format=auto", "-frames:v", "1", "-q:v", "3", dest]
+    else:
+        # The grey is painted from the graphic's own frame, so the two always line up in time and size.
+        cmd = ["ffmpeg", "-v", "error", "-y", *read_args(path, at), "-filter_complex",
+               "[0:v]format=rgba,split[a][g];[a]drawbox=c=%s:t=fill:replace=1,format=rgb24[b];"
+               "[b][g]overlay=0:0:format=auto" % SHEET_BG, "-frames:v", "1", "-q:v", "3", dest]
+    run = subprocess.run(cmd, capture_output=True, text=True)
+    return run.returncode == 0 and os.path.isfile(dest)
+
+
+def bounds(files):
+    """The top and bottom rows that hold the graphic in see-through files, so the sheet shows it large.
+    None when any file has no see-through layer (then the whole frame is shown)."""
+    top, bottom = None, None
+    for f in files:
+        run = subprocess.run(["ffmpeg", "-v", "info", *read_args(f), "-vf",
+                              "alphaextract,cropdetect=limit=16:round=2", "-frames:v", "2", "-f", "null", "-"],
+                             capture_output=True, text=True)
+        found = re.findall(r"y1:(\d+) y2:(\d+)", run.stderr)
+        if run.returncode != 0 or not found:
+            return None
+        y1, y2 = int(found[-1][0]), int(found[-1][1])
+        top = y1 if top is None else min(top, y1)
+        bottom = y2 if bottom is None else max(bottom, y2)
+    return top, bottom
+
+
+def make_sheet(files, out_dir, over=None, name="options.jpg"):
+    """Side by side, numbered 1 to N. Returns the sheet's path, or None."""
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        print("No FFmpeg here, so no side-by-side picture. Show the files one by one instead.")
+        return None
+    if not 2 <= len(files) <= 5:
+        print("The side-by-side picture takes 2 to 5 files.")
+        return None
+    work = tempfile.mkdtemp(prefix="noeai-sheet-")
+    try:
+        stills = []
+        for i, f in enumerate(files, 1):
+            dest = os.path.join(work, "s%d.png" % i)
+            if not still_from(f, dest, over=over):
+                print("Could not read %s for the side-by-side picture." % f)
+                return None
+            stills.append(dest)
+        crop = ""
+        if not over:
+            b = bounds(files)
+            if b and b[1] - b[0] > 40:
+                y1, y2 = max(0, b[0] - 90), b[1] + 90
+                crop = "crop=iw:min(ih-%d\\,%d):0:%d," % (y1, y2 - y1, y1)
+        cell = 540
+        parts, labels = [], []
+        for i in range(len(stills)):
+            parts.append("[%d:v]%sscale=%d:-2,pad=%d:ih+96:6:90:color=%s[c%d]" % (i, crop, cell - 12, cell, SHEET_BG, i))
+            labels.append("[c%d]" % i)
+        graph = ";".join(parts) + ";" + "".join(labels) + "hstack=inputs=%d[row]" % len(stills)
+        draws = []
+        for i in range(len(stills)):
+            x = i * cell + 18
+            draws.append("drawbox=x=%d:y=10:w=64:h=76:color=black:t=fill" % x)
+            draws += digit_boxes(str(i + 1), x + 14, 18)
+        graph += ";[row]" + ",".join(draws)
+        dest = os.path.join(out_dir, name)
+        cmd = ["ffmpeg", "-v", "error", "-y"]
+        for s in stills:
+            cmd += ["-i", s]
+        cmd += ["-filter_complex", graph, "-frames:v", "1", "-q:v", "3", dest]
+        run = subprocess.run(cmd, capture_output=True, text=True)
+        if run.returncode != 0 or not os.path.isfile(dest):
+            print("Could not make the side-by-side picture:\n%s" % run.stderr[-600:])
+            return None
+        return dest
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def cmd_sheet(args):
+    out_dir = os.path.abspath(os.path.expanduser(args.out))
+    os.makedirs(out_dir, exist_ok=True)
+    files = [os.path.abspath(os.path.expanduser(f)) for f in args.files]
+    missing = [f for f in files if not os.path.isfile(f)]
+    if missing:
+        print("Missing: %s" % ", ".join(missing))
+        return 2
+    over = os.path.abspath(os.path.expanduser(args.over)) if args.over else None
+    sheet = make_sheet(files, out_dir, over=over)
+    if not sheet:
+        return 1
+    print("SHEET: %s (left to right: option 1 to %d)" % (sheet, len(files)))
+    return 0
+
+
+def cmd_options(args):
+    """The same graphic in its three looks, plus the side-by-side picture."""
+    source = find_source(args.starter)
+    if not source:
+        print("No starter or folder called '%s'. The starters are: %s" % (args.starter, ", ".join(starter_names())))
+        return 2
+    with open(os.path.join(source, "index.html"), encoding="utf-8") as fh:
+        if "style" not in declared(fh.read()):
+            print("'%s' has one look only. Make three by hand: copy its folder three times, change the layout "
+                  "or the movement in each copy, render each with 'render <folder>', then run 'sheet'." % args.starter)
+            return 2
+    if any(pair.split("=", 1)[0].strip() == "style" for pair in args.set or []):
+        print("Leave style out: 'options' renders looks 1, 2 and 3 for you.")
+        return 2
+    out_dir = os.path.abspath(os.path.expanduser(args.out))
+    files = []
+    for look in ("1", "2", "3"):
+        one = argparse.Namespace(starter=args.starter, out=out_dir, name="option-%s" % look,
+                                 set=list(args.set or []) + ["style=%s" % look], seconds=args.seconds, format=args.format)
+        code = cmd_render(one)
+        if code != 0:
+            print("Option %s did not render, so there are no options to show yet." % look)
+            return code
+        files.append(os.path.join(out_dir, "option-%s.%s" % (look, args.format)))
+    over = os.path.abspath(os.path.expanduser(args.over)) if args.over else None
+    sheet = make_sheet(files, out_dir, over=over)
+    print("OPTIONS: %s" % ", ".join(os.path.basename(f) for f in files))
+    if sheet:
+        print("SHEET: %s (left to right: option 1, 2, 3)" % sheet)
+    return 0
+
+
+# ---------- the person's own bank of saved graphics ----------
+
+WORKSPACE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+
+
+def cmd_save(args):
+    """Copy a graphic the person liked into reference/editing/graphics/<name>/ (theirs; an update never replaces it)."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", args.name):
+        print("--name is a short name in small letters, digits and dashes, such as my-name-bar.")
+        return 2
+    about = " ".join(args.about.split())
+    if not about:
+        print("--about needs one line saying what the graphic is and when to use it.")
+        return 2
+    workspace = os.path.abspath(os.path.expanduser(args.workspace)) if args.workspace else WORKSPACE
+    bank = os.path.join(workspace, "reference", "editing", "graphics")
+    dest = os.path.join(bank, args.name)
+    if os.path.exists(dest) and not args.replace:
+        print("There is already a saved graphic called '%s'. Pick another name, or add --replace if the person "
+              "wants this one to take its place." % args.name)
+        return 2
+
+    src = os.path.abspath(os.path.expanduser(args.source))
+    folder = find_source(args.source)
+    if folder:
+        kind, made_from = "HyperFrames", os.path.basename(folder)
+    elif os.path.isfile(src) and src.lower().endswith((".jsx", ".tsx")):
+        kind, made_from = "ChatCut built-in", os.path.basename(src)
+    else:
+        print("--source is a starter's name, a folder with an index.html, or one ChatCut .jsx file. Got: %s" % args.source)
+        return 2
+    shown = os.path.abspath(os.path.expanduser(args.file)) if args.file else None
+    if shown and not os.path.isfile(shown):
+        print("Missing: %s" % shown)
+        return 2
+
+    if os.path.exists(dest):
+        shutil.rmtree(dest)
+    os.makedirs(bank, exist_ok=True)
+    if folder:
+        shutil.copytree(folder, dest, ignore=shutil.ignore_patterns("about.md", "still.jpg"))
+    else:
+        os.makedirs(dest)
+        shutil.copy2(src, os.path.join(dest, os.path.basename(src)))
+        if args.properties:
+            shutil.copy2(os.path.abspath(os.path.expanduser(args.properties)), os.path.join(dest, "properties.json"))
+
+    have_still = False
+    if shown and shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        have_still = still_from(shown, os.path.join(dest, "still.jpg"))
+    elif shown and shown.lower().endswith((".jpg", ".jpeg")):
+        shutil.copy2(shown, os.path.join(dest, "still.jpg"))
+        have_still = True
+
+    settings = []
+    for pair in args.set or []:
+        if "=" in pair:
+            key, value = pair.split("=", 1)
+            settings.append("- %s: %s" % (key.strip(), value.strip()))
+    import datetime
+    lines = ["# %s" % args.name, "", about, "",
+             "- Kind: %s" % kind, "- Made from: %s" % made_from,
+             "- Saved: %s" % datetime.date.today().isoformat(),
+             "- Picture: %s" % ("still.jpg" if have_still else "none (no FFmpeg, or no file given)"), ""]
+    if settings:
+        lines += ["## Settings it was saved with", "The words are examples from the video it came from: always "
+                  "replace them with the words of the video you are editing.", ""] + settings + [""]
+    lines += ["## Use it again", ""]
+    if folder:
+        lines += ["`python3 .claude/skills/noeai-motion-graphics/scripts/graphics.py render reference/editing/graphics/%s "
+                  "--out \"<the video's folder>/graphics\" --name <name> --set ...`" % args.name, ""]
+    else:
+        lines += ["Copy the `.jsx` file into the ChatCut project's `graphics` folder and add it as "
+                  "`references/chatcut-graphics.md` step 2 says%s." % (", with `properties.json` here as its list" if args.properties else ""), ""]
+    with open(os.path.join(dest, "about.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines))
+    print("SAVED: reference/editing/graphics/%s (%s%s)" % (args.name, kind, ", with a picture" if have_still else ", no picture"))
+    return 0
+
+
 def declared(html):
     """The ids of the settings a starter declares at its top."""
     match = re.search(r"data-composition-variables='(.*?)'", html, re.S)
@@ -275,14 +594,39 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="say whether Node, Google Chrome and FFmpeg are here")
     render = sub.add_parser("render", help="render one starter to a see-through video")
-    render.add_argument("starter", help="pop-card, counter or list-item")
+    render.add_argument("starter", help="a starter's name (pop-card, counter, list-item, lower-third) or a folder with an index.html")
     render.add_argument("--out", required=True, help="the folder to save into (the video's graphics folder)")
     render.add_argument("--name", help="file name without its ending (default: the starter's name)")
     render.add_argument("--set", action="append", metavar="name=value", help="one setting; repeat for each")
     render.add_argument("--seconds", type=float, help="how long the graphic lasts (1.5 to 10)")
     render.add_argument("--format", choices=["webm", "mov"], default="webm", help="webm (small, default) or mov (large)")
+
+    options = sub.add_parser("options", help="render one graphic in its three looks, plus a side-by-side picture")
+    options.add_argument("starter", help="a starter's name, or a folder with an index.html that has a style setting")
+    options.add_argument("--out", required=True, help="the folder to save into (the video's graphics/options folder)")
+    options.add_argument("--set", action="append", metavar="name=value", help="one setting; repeat for each (not style)")
+    options.add_argument("--seconds", type=float, help="how long the graphic lasts (1.5 to 10)")
+    options.add_argument("--format", choices=["webm", "mov"], default="webm")
+    options.add_argument("--over", help="a still of the person's video with no graphic on it, to show the options on")
+
+    sheet = sub.add_parser("sheet", help="one side-by-side picture from 2 to 5 stills or clips")
+    sheet.add_argument("files", nargs="+")
+    sheet.add_argument("--out", required=True, help="the folder to save options.jpg into")
+    sheet.add_argument("--over", help="a still of the person's video with no graphic on it")
+
+    save = sub.add_parser("save", help="copy a graphic the person liked into their own bank")
+    save.add_argument("--name", required=True, help="a short name, small letters and dashes")
+    save.add_argument("--source", required=True, help="a starter's name, a folder with an index.html, or a ChatCut .jsx file")
+    save.add_argument("--about", required=True, help="one line: what it is and when to use it")
+    save.add_argument("--file", help="the rendered file or a still, for the bank's picture")
+    save.add_argument("--properties", help="for a ChatCut graphic: a JSON file with its properties list")
+    save.add_argument("--set", action="append", metavar="name=value", help="a setting it was made with; repeat for each")
+    save.add_argument("--replace", action="store_true", help="take the place of a saved graphic with the same name")
+    save.add_argument("--workspace", help="the workspace folder (default: the one this skill is in)")
+
     args = parser.parse_args()
-    return cmd_check(args) if args.command == "check" else cmd_render(args)
+    return {"check": cmd_check, "render": cmd_render, "options": cmd_options,
+            "sheet": cmd_sheet, "save": cmd_save}[args.command](args)
 
 
 if __name__ == "__main__":

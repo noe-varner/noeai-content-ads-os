@@ -3,6 +3,8 @@ import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig, interpolate, spring
 
 // COUNTER: a number that counts up (or down) on a card, with a label under it.
 // Canvas 700 x 300. The card is 620 x 240 in the middle.
+// Three looks (the "style" property): 1 = number over label, pops in; 2 = label over number, on the left, rises in;
+// 3 = number and label side by side, slides in from the right.
 // THE NUMBER MUST BE REAL. It is a number the person gave you or that is on their card. Never make one up,
 // and never use it to promise the viewer money or any result.
 
@@ -12,6 +14,7 @@ const LOOK = {
   textColor: "#FFFFFF",   // the number
   mutedColor: "#C4C4C4",  // the label
   font: "Inter",
+  style: "1",
 };
 // ===== THE WORDS AND THE NUMBER: the person's own =====
 const TEXT = {
@@ -44,6 +47,7 @@ export default function Counter({ item }) {
   const suffix = props.suffix === undefined ? TEXT.suffix : props.suffix;
   const label = props.label === undefined ? TEXT.label : props.label;
   const font = or(props.font, LOOK.font);
+  const style = String(or(props.style, LOOK.style));
 
   const pop = spring({ frame: frame - appearAt * fps, fps, config: { damping: 13, stiffness: 180, mass: 0.7 } });
   const fadeIn = interpolate(time, [appearAt, appearAt + 0.1], [0, 1], CLAMP);
@@ -54,11 +58,15 @@ export default function Counter({ item }) {
   const card = {
     position: "absolute", left: 40, top: 30, width: 620, height: 240, boxSizing: "border-box",
     borderRadius: 40, backgroundColor: or(props.cardColor, LOOK.cardColor), boxShadow: "0 16px 44px rgba(0,0,0,0.45)",
-    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, padding: "0 30px",
-    opacity: fadeIn * fadeOut, transform: "scale(" + interpolate(pop, [0, 1], [0.8, 1]) + ")",
+    display: "flex", flexDirection: style === "2" ? "column-reverse" : style === "3" ? "row" : "column",
+    alignItems: style === "2" ? "flex-start" : "center", justifyContent: "center", gap: style === "3" ? 26 : 6, padding: style === "2" ? "0 44px" : "0 30px",
+    opacity: fadeIn * fadeOut,
+    transform: style === "2" ? "translateY(" + interpolate(pop, [0, 1], [70, 0]) + "px)"
+      : style === "3" ? "translateX(" + interpolate(pop, [0, 1], [180, 0]) + "px)"
+      : "scale(" + interpolate(pop, [0, 1], [0.8, 1]) + ")",
   };
-  const numStyle = { fontFamily: font, fontWeight: 900, fontSize: 112, lineHeight: 1.1, letterSpacing: -3, color: or(props.textColor, LOOK.textColor), whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" };
-  const labelStyle = { fontFamily: font, fontWeight: 600, fontSize: 36, lineHeight: 1.15, color: or(props.mutedColor, LOOK.mutedColor), textAlign: "center", overflowWrap: "break-word" };
+  const numStyle = { fontFamily: font, fontWeight: 900, fontSize: style === "3" ? 96 : 112, lineHeight: 1.1, letterSpacing: -3, color: or(props.textColor, LOOK.textColor), whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" };
+  const labelStyle = { fontFamily: font, fontWeight: 600, fontSize: 36, lineHeight: 1.15, color: or(props.mutedColor, LOOK.mutedColor), textAlign: style === "1" ? "center" : "left", overflowWrap: "break-word", minWidth: 0 };
   const labelNode = label ? <div style={labelStyle}>{label}</div> : null;
 
   return (

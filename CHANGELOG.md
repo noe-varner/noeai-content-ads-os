@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 (2026-12-21)
+
+- Posting: connect Zernio through Composio or your own connector, either works. Ask "is my Zernio connection live?" any time.
+- Posting: drop a finished video into the chat and say when ("schedule this for Friday at 11 a.m."). Your Poster makes the card, writes a caption per platform, moves it to the next free day if that one is taken, shows you the plan, and schedules only after your yes.
+- Editing: "give me three options" makes three looks of one graphic for you to pick from, on your review page.
+- Editing: "save this to the skill" keeps an edit rule, an edit recipe or a graphic you like in `reference/editing/`. It is yours; updates never replace it.
+- Editing: "do you have access to HyperFrames?" runs a real check. A lower third (name bar) is now one of the graphics.
+- Editing: you no longer need the exact words "edit it like this". Give a raw and an example and say you want that look.
+
 ## 0.10.0 (2026-12-21)
 
 - "Edit this in the Edits app." Give your Editor a raw recording and type that. It does the whole edit inside Instagram's Edits app on your Mac: cuts the dead space and retakes, adds zooms, captions, your text hook and music. No ChatCut step.

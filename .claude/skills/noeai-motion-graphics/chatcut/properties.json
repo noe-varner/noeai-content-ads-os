@@ -1,5 +1,5 @@
 {
- "_read_me": "One entry per template: the canvas size, a starting length, and the list to pass as `properties` to push_asset. Replace the colour and font defaultValues with the person's own from reference/config.md before you pass them. Text defaults here are placeholders: always replace them with the person's words. Times are seconds from the start of the graphic.",
+ "_read_me": "One entry per template: the canvas size, a starting length, and the list to pass as `properties` to push_asset. Replace the colour and font defaultValues with the person's own from reference/config.md before you pass them. Text defaults here are placeholders: always replace them with the person's words. Times are seconds from the start of the graphic. A `style` property picks one of three looks of the same graphic (same words and colours, different layout and movement): it is how the three options are made (SKILL.md, 'Three options').",
  "pop-card.jsx": {
   "width": 800,
   "height": 240,
@@ -25,6 +25,26 @@
     "min": 0,
     "max": 60,
     "step": 0.05
+   },
+   {
+    "key": "style",
+    "label": "Look (1, 2 or 3)",
+    "type": "select",
+    "defaultValue": "1",
+    "options": [
+     {
+      "label": "Look 1",
+      "value": "1"
+     },
+     {
+      "label": "Look 2",
+      "value": "2"
+     },
+     {
+      "label": "Look 3",
+      "value": "3"
+     }
+    ]
    },
    {
     "key": "cardColor",
@@ -121,6 +141,26 @@
     "step": 0.05
    },
    {
+    "key": "style",
+    "label": "Look (1, 2 or 3)",
+    "type": "select",
+    "defaultValue": "1",
+    "options": [
+     {
+      "label": "Look 1",
+      "value": "1"
+     },
+     {
+      "label": "Look 2",
+      "value": "2"
+     },
+     {
+      "label": "Look 3",
+      "value": "3"
+     }
+    ]
+   },
+   {
     "key": "cardColor",
     "label": "Card colour",
     "type": "color",
@@ -204,6 +244,26 @@
     "min": 0,
     "max": 60,
     "step": 0.05
+   },
+   {
+    "key": "style",
+    "label": "Look (1, 2 or 3)",
+    "type": "select",
+    "defaultValue": "1",
+    "options": [
+     {
+      "label": "Look 1",
+      "value": "1"
+     },
+     {
+      "label": "Look 2",
+      "value": "2"
+     },
+     {
+      "label": "Look 3",
+      "value": "3"
+     }
+    ]
    },
    {
     "key": "cardColor",
@@ -420,6 +480,90 @@
    {
     "key": "cardColor",
     "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "mutedColor",
+    "label": "Second line colour",
+    "type": "color",
+    "defaultValue": "#C4C4C4"
+   },
+   {
+    "key": "accentColor",
+    "label": "Accent colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "onAccentColor",
+    "label": "Text on the accent",
+    "type": "color",
+    "defaultValue": "#111111"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "lower-third.jsx": {
+  "width": 800,
+  "height": 220,
+  "durationSeconds": 3.5,
+  "properties": [
+   {
+    "key": "name",
+    "label": "Name",
+    "type": "text",
+    "defaultValue": "Your name"
+   },
+   {
+    "key": "title",
+    "label": "Line under the name",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "appearAt",
+    "label": "Appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "style",
+    "label": "Look (1, 2 or 3)",
+    "type": "select",
+    "defaultValue": "1",
+    "options": [
+     {
+      "label": "Look 1",
+      "value": "1"
+     },
+     {
+      "label": "Look 2",
+      "value": "2"
+     },
+     {
+      "label": "Look 3",
+      "value": "3"
+     }
+    ]
+   },
+   {
+    "key": "cardColor",
+    "label": "Bar colour",
     "type": "color",
     "defaultValue": "#1A1A1A"
    },

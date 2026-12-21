@@ -59,6 +59,16 @@ button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-ac
 .tag{display:block;font-size:13px;color:var(--mute)}
 .tag.ok{color:var(--ok);font-weight:700}
 h2{font-size:17px;margin:4px 0 10px}
+.opts{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px;margin-bottom:16px}
+.opts h2{margin:0 0 2px}
+.opts .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:8px;align-content:start}
+.opt.picked{border-color:var(--ok)}
+.opt video,.opt img{width:100%;height:auto;display:block;border-radius:8px;background:#2b2e33;cursor:pointer}
+.opt b{font-size:15px}
+.opt button{width:100%}
+.opt.picked button{background:var(--ok);border-color:var(--ok);color:#fff}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.player{position:static}video#v{max-height:62vh;width:auto;max-width:100%;margin:0 auto}}
 </style>
 </head>
@@ -74,6 +84,12 @@ h2{font-size:17px;margin:4px 0 10px}
     <div class="beats" id="beats"></div>
   </section>
   <section>
+    <div class="opts" id="opts" hidden>
+      <h2 id="optsTitle">Pick one</h2>
+      <p class="hint" id="optsHint">Same words, same colours, three looks. Tap one to hear it. Pick the one you like; only that one goes in your video.</p>
+      <div class="optgrid" id="optgrid"></div>
+      <p class="status" id="optsMsg"></p>
+    </div>
     <div class="add">
       <label for="tx">Note at <span id="at">0:00.0</span></label>
       <textarea id="tx" placeholder="What should change here?"></textarea>
@@ -89,6 +105,7 @@ h2{font-size:17px;margin:4px 0 10px}
 const DUR = {{DUR}};
 const BEATS = {{BEATS}};
 const KEY = {{VIDEO_KEY}};
+const OPTIONS = {{OPTIONS}};   // options of one graphic to pick from: {id, label, items:[{n, src, kind}]}, or null
 const THUMBS = {{THUMBS}};     // a strip picture made by the script, or "" to draw the strip from the video here
 let FRAMES = {{FRAMES}};       // how many pictures are in the strip
 const v = document.getElementById('v'), strip = document.getElementById('strip'), ph = document.getElementById('ph');
@@ -203,6 +220,33 @@ document.getElementById('save').onclick = () => {
   tx.value = ''; tx.dispatchEvent(new Event('input', { bubbles: true }));
   saveNote({ id, t: Math.round(t * 10) / 10, text, done: false, fixed: 0, created: new Date().toISOString() });
 };
+// Options of one graphic: shown side by side; the pick is saved for the Editor to read.
+let picked = 0;
+const optsMsg = document.getElementById('optsMsg');
+function drawOptions(){
+  if (!OPTIONS || !OPTIONS.items || !OPTIONS.items.length) return;
+  document.getElementById('opts').hidden = false;
+  document.getElementById('optsTitle').textContent = 'Pick one: ' + OPTIONS.label;
+  document.getElementById('optgrid').replaceChildren(...OPTIONS.items.map(o => {
+    const box = document.createElement('div'); box.className = 'opt' + (picked === o.n ? ' picked' : '');
+    const name = document.createElement('b'); name.textContent = 'Option ' + o.n;
+    let media;
+    if (o.kind === 'clip') { media = document.createElement('video'); media.src = o.src; media.muted = true; media.loop = true; media.autoplay = true; media.playsInline = true; media.preload = 'auto'; media.title = 'Tap to play it once with its sound'; media.onclick = () => { media.muted = false; media.loop = false; media.currentTime = 0; media.play(); media.onended = () => { media.muted = true; media.loop = true; media.play(); }; }; }
+    else { media = document.createElement('img'); media.src = o.src; media.alt = 'Option ' + o.n; }
+    const b = document.createElement('button'); b.className = 'pri'; b.textContent = picked === o.n ? 'Picked' : 'Pick option ' + o.n; b.onclick = () => pick(o.n);
+    box.append(name, media, b); return box;
+  }));
+}
+async function pick(n){
+  picked = n; drawOptions();
+  const say = 'Then tell your Editor in chat: option ' + n + '.';
+  if (!db) { optsMsg.textContent = 'Option ' + n + ' is picked on this screen only. ' + say; return; }
+  try {
+    await db.doc('picks/' + OPTIONS.id).set({ option: n, label: OPTIONS.label, video: KEY, created: new Date().toISOString() });
+    optsMsg.textContent = 'Option ' + n + ' saved. Go back to the chat and type: notes are in.';
+  } catch (e) { optsMsg.textContent = 'Could not save the pick. ' + say; }
+}
+drawOptions();
 tick(); render();
 (async () => {
   try {
@@ -217,6 +261,11 @@ tick(); render();
       render();
       syncAll();   // first load sends anything typed while loading; later loads retry anything that failed
     }, () => { clearTimeout(timer); msg.textContent = 'Could not load saved notes. New notes may not save: type them to your Editor in chat.'; });
+    if (OPTIONS) db.collection('picks').onSnapshot(snap => {
+      const d = snap.docs.find(x => x.id === OPTIONS.id), x = d ? d.data() : null;
+      const n = x ? Number(x.option) || 0 : 0;
+      if (n && n !== picked) { picked = n; drawOptions(); optsMsg.textContent = 'Option ' + n + ' is your pick. Change it any time before your Editor places it.'; }
+    }, () => {});
     // The Editor writes status/review when the person says "approved" in chat.
     db.collection('status').onSnapshot(snap => {
       const d = snap.docs.find(x => x.id === 'review'), x = d ? d.data() : null;

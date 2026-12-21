@@ -15,6 +15,14 @@ Writes into --out (made if missing):
   thumbs-vN.jpg    the strip of pictures under the player (only when ffmpeg is on this Mac;
                    without it the page draws the strip from the video itself)
 
+  opt-vN-1.mp4 …   only with --options: the options of one graphic for the person to pick from
+                   (clips become small .mp4 files, stills are copied as they are)
+
+Options (the person asked for "three options" of one graphic):
+      --options "<video folder>/graphics/options/option-1.webm" ".../option-2.webm" ".../option-3.webm" \
+      --options-label "The title card at 0:12"
+  The page then shows them side by side, numbered, each with a "Pick option N" button.
+
 Publish those files with the publish_files tool (see references/review-page.md).
 It never changes the input video. It runs on plain Python 3 on a Mac: it uses ffmpeg when it is
 installed, and the Mac's own avconvert when it is not.
@@ -132,6 +140,77 @@ def readable_on(hex_colour):
     return "#000000" if lum > 0.4 else "#ffffff"
 
 
+OPTION_BG = "0x2b2e33"   # a neutral grey behind see-through graphics
+CLIPS = (".webm", ".mov", ".mp4", ".m4v")
+STILLS = (".png", ".jpg", ".jpeg")
+
+
+def option_input(src):
+    # libvpx reads the see-through layer of a .webm; ffmpeg's own VP9 reader drops it
+    return (["-c:v", "libvpx-vp9"] if src.suffix.lower() == ".webm" else []) + ["-i", str(src)]
+
+
+def option_rows(srcs, ffmpeg):
+    """The rows that hold the graphic across see-through clips, so the page shows it large instead of
+    as a small bar in a tall empty frame. None when any clip has no see-through layer."""
+    top = bottom = None
+    for src in srcs:
+        r = subprocess.run([ffmpeg, "-v", "info", *option_input(src), "-vf", "alphaextract,cropdetect=limit=16:round=2:reset=0",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        found = re.findall(r"y1:(\d+) y2:(\d+)", r.stderr)
+        if r.returncode != 0 or not found:
+            return None
+        y1, y2 = int(found[-1][0]), int(found[-1][1])
+        top = y1 if top is None else min(top, y1)
+        bottom = y2 if bottom is None else max(bottom, y2)
+    return (top, bottom) if top is not None and bottom - top > 40 else None
+
+
+def build_options(paths, out, v, ffmpeg):
+    """Copy or convert each option into --out. Returns the page's list of {n, src, kind}."""
+    srcs = [Path(p).expanduser().resolve() for p in paths]
+    if not 2 <= len(srcs) <= 5:
+        sys.exit("--options takes 2 to 5 files")
+    for src in srcs:
+        if not src.exists():
+            sys.exit(f"missing option file {src}")
+        if src.suffix.lower() not in CLIPS + STILLS:
+            sys.exit(f"an option must be a clip ({', '.join(CLIPS)}) or a still ({', '.join(STILLS)}): {src.name}")
+    clips = [s for s in srcs if s.suffix.lower() in CLIPS]
+    see_through = [s for s in clips if s.suffix.lower() in (".webm", ".mov")]
+    if see_through and not ffmpeg:
+        sys.exit("see-through clips need ffmpeg to go on the page; give a still of each option instead, "
+                 "or show the options as files (graphics.py sheet)")
+    rows = option_rows(clips, ffmpeg) if ffmpeg and clips and len(see_through) == len(clips) else None
+    items = []
+    for i, src in enumerate(srcs, 1):
+        ext = src.suffix.lower()
+        if ext in STILLS:
+            name = f"opt-v{v}-{i}{ext}"
+            shutil.copyfile(src, out / name)
+            items.append({"n": i, "src": name, "kind": "still"})
+            continue
+        name = f"opt-v{v}-{i}.mp4"
+        if not ffmpeg:
+            if ext != ".mp4":
+                sys.exit(f"no ffmpeg on this computer, so {src.name} cannot go on the page; give an .mp4 or a still")
+            shutil.copyfile(src, out / name)
+        else:
+            crop = ""
+            if rows:
+                y1 = max(0, rows[0] - 110)
+                crop = f"crop=iw:min(ih-{y1}\\,{rows[1] + 110 - y1}):0:{y1},"
+            graph = (f"[0:v]format=rgba,split[a][g];[a]drawbox=c={OPTION_BG}:t=fill:replace=1,format=rgb24[b];"
+                     f"[b][g]overlay=0:0:format=auto,{crop}scale=540:-2,format=yuv420p[v]")
+            run([ffmpeg, "-v", "error", "-y", *option_input(src), "-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
+                 "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-c:a", "aac", "-b:a", "96k",
+                 "-movflags", "+faststart", str(out / name)])
+        if size_mb(out / name) > MAX_MB:
+            sys.exit(f"option {i} is over the size limit; make the clip shorter")
+        items.append({"n": i, "src": name, "kind": "clip"})
+    return items
+
+
 def size_mb(p):
     return p.stat().st_size / 1e6
 
@@ -172,6 +251,9 @@ def main():
     ap.add_argument("--version", required=True, type=int)
     ap.add_argument("--beats", default="[]", help='JSON list of [seconds, "label"], one per visual change')
     ap.add_argument("--config", default="", help="path to reference/config.md, for the person's colours and font")
+    ap.add_argument("--options", nargs="+", default=[], metavar="FILE",
+                    help="2 to 5 options of ONE graphic for the person to pick from (clips or stills), in order 1, 2, 3")
+    ap.add_argument("--options-label", default="", help='what the options are, e.g. "The title card at 0:12"')
     a = ap.parse_args()
 
     src = Path(a.video).expanduser().resolve()
@@ -207,7 +289,8 @@ def main():
     v = a.version
     video, thumbs = f"video-v{v}.mp4", f"thumbs-v{v}.jpg"
     # copies this script made for earlier versions: off the page and off the disk (the review exports themselves stay)
-    old = sorted(p.name for p in out.iterdir() if re.fullmatch(r"(video-v\d+\.mp4|thumbs-v\d+\.jpg)", p.name))
+    old = sorted(p.name for p in out.iterdir()
+                 if re.fullmatch(r"(video-v\d+\.mp4|thumbs-v\d+\.jpg|opt-v\d+-\d+\.(mp4|png|jpe?g))", p.name))
     for name in old:
         (out / name).unlink()
 
@@ -221,6 +304,16 @@ def main():
         have_thumbs = ok is not None and (out / thumbs).exists()
     if not have_thumbs:
         frames = 0     # the page works the number out and draws the strip from the video
+
+    options = None
+    if a.options:
+        label = " ".join(a.options_label.split())
+        if not label:
+            sys.exit('--options needs --options-label, e.g. "The title card at 0:12"')
+        items = build_options(a.options, out, v, ffmpeg)
+        # the id names this set of options in the page's database; a new set (new label or version) is a new pick
+        set_id = re.sub(r"[^a-z0-9]+", "-", f"v{v}-{label}".lower()).strip("-")[:60]
+        options = {"id": set_id, "label": label, "items": items}
 
     accent, on_accent, font = editing_style(a.config)
     accent = accent or DEFAULT_ACCENT
@@ -241,6 +334,7 @@ def main():
         # JSON is a valid JS literal; every "<" becomes \u003c so no value can close the script tag
         "{{THUMBS}}": js(thumbs if have_thumbs else ""),
         "{{BEATS}}": js(beats),
+        "{{OPTIONS}}": js(options),
         "{{VIDEO_KEY}}": js(f"{a.key}-v{v}"),
         "{{ACCENT}}": accent,
         "{{ON_ACCENT}}": on_accent,
@@ -254,14 +348,16 @@ def main():
     page = re.sub(r"\{\{[A-Z0-9_]+\}\}", lambda m: fill[m.group(0)], page)
     (out / "index.html").write_text(page)
 
-    files = ["index.html", video] + ([thumbs] if have_thumbs else [])
+    files = ["index.html", video] + ([thumbs] if have_thumbs else []) + [i["src"] for i in (options or {}).get("items", [])]
     print(json.dumps({
         "out": str(out), "files": files, "duration": round(dur, 2), "video_mb": round(size_mb(out / video), 1),
         "made_with": how, "strip": "picture" if have_thumbs else "drawn by the page",
         "colours": "theirs" if accent != DEFAULT_ACCENT else "plain", "font": font or "plain",
         "video_key": f"{a.key}-v{v}",
+        "options": {"id": options["id"], "count": len(options["items"])} if options else None,
         # every earlier version's files that could still be on the published page
-        "remove_on_republish": [n for i in range(1, v) for n in (f"video-v{i}.mp4", f"thumbs-v{i}.jpg")],
+        "remove_on_republish": sorted(set([n for i in range(1, v) for n in (f"video-v{i}.mp4", f"thumbs-v{i}.jpg")]
+                                          + [n for n in old if n not in files])),
     }))
 
 

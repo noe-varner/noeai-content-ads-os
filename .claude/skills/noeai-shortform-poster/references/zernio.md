@@ -2,13 +2,37 @@
 
 Zernio posts one video to several channels at once. The person connects their channels inside Zernio, then connects Zernio to their AI app. You never see their passwords.
 
-**Read the tool's own description before each kind of call.** Zernio has changed field names between versions. What is below was true when this was written; where a tool's schema disagrees, the schema wins. Lines marked *(docs)* come from Zernio's documentation and were not run for this course. Lines marked *(run)* were used for real posts, on Zernio's older version 1.
+**Read the tool's own description before each kind of call.** Zernio has changed field names between versions. What is below was true when this was written; where a tool's schema disagrees, the schema wins. Lines marked *(docs)* come from Zernio's documentation and were not run for this course. Lines marked *(run)* were used for real posts, on Zernio's older version 1. Lines marked *(read)* were run read-only through Composio when this page was written: nothing was created. Lines marked *(schema)* come from a tool's own description and were not run.
 
-## Connecting *(docs)*
+## Two ways to reach Zernio
 
-Zernio has a hosted connector at `https://mcp.zernio.com/v2/mcp`. The person adds it in their AI app's connector settings and approves it in the browser. In Claude Code that is `claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp`, then approve it. Exact clicks are in the lesson.
+The person connects one of these (steps for them are in `apps/zernio.md`). Use the one `reference/config.md` names. If it names none, look at your tools: use whichever is there, and if both are, ask the person which they set up. Never switch ways in the middle of a post.
 
-## The five things you do
+**Direct** *(docs)*: Zernio's hosted connector at `https://mcp.zernio.com/v2/mcp`. The person adds it in their AI app's connector settings and approves it in the browser. In Claude Code that is `claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp`, then approve it. You then have tools with `zernio` in their names and call them yourself.
+
+**Through Composio:** Composio is a connector hub, one connector that reaches many apps. You have no tools with Zernio's name. Instead Composio gives you three of its own:
+
+- a **search** tool: describe the job in plain words with the app's name in it ("list connected social accounts in Zernio") and it answers with the Zernio tools that do it, each with a name and a list of fields, and says whether Zernio is connected;
+- a **run** tool: runs a tool the search gave you. Never make up a tool name; only run what the search returned;
+- a **proxy** tool: sends a request straight to Zernio using the person's connection, for jobs the named tools cannot do.
+
+If the search says Zernio has no active connection, the check has failed: tell the person to connect Zernio inside Composio (`apps/zernio.md`, Way A). Do not start a connection for them unless they ask.
+
+## The check (both ways)
+
+List the connected accounts. Through Composio the answer looks like this *(read)*:
+
+```
+Found 4 connected account(s):
+- instagram: yourhandle (ID: ...)
+- tiktok: yourhandle (ID: ...)
+- youtube: yourchannel (ID: ...)
+- linkedin: Your Name (ID: ...)
+```
+
+Platform, then handle, then the account id. Show the person platform and handle; keep the id for the post. A platform can appear twice (two channels), and an ad account can be in the list. The direct connector's answer was not run for this page: read what comes back and show the same two things.
+
+## The five things you do, direct
 
 | Need | Tool *(docs)* | Notes |
 |---|---|---|
@@ -20,13 +44,36 @@ Zernio has a hosted connector at `https://mcp.zernio.com/v2/mcp`. The person add
 
 If a tool you need is not in the list, use `search_operations` to find it.
 
+## The same five, through Composio
+
+Tool names below are what Composio's search returned when this page was written. Search again each time and use the names it gives you.
+
+| Need | What the search returns | Notes |
+|---|---|---|
+| See connected channels | an accounts list tool *(read)* | Platform, handle, account id |
+| See what is scheduled | a posts list tool with a `status` filter *(read)* | It lists 10 unless you raise `limit`. Each row is the caption's start, the channels and the post id. **No times.** |
+| Read one post | a posts get tool *(read)* | Gives status, channels, caption and `Scheduled for` in UTC, like `2027-01-14 19:00:00+00:00`. To see which days are taken, read each scheduled post |
+| Upload the video | an upload link tool, then an upload status tool *(schema)* | It makes a link. The person opens it in their browser and drops the file there. Then the status tool gives back the file's public link |
+| Create the post | a create tool and a cross-post tool *(schema)* | See the limits below |
+
+**Limits of the named create tools** *(schema)*: the create tool takes one channel per call and a delay in minutes from now, not a date and time. The cross-post tool sends the same text to every channel, one hour from now. Neither makes the post this skill needs: one post, every channel on it, each with its own caption, at an exact time.
+
+**So through Composio, build the post with the proxy tool.** This is how the course's own posts are scheduled; it was not re-run for this page. The proxy sends each request below to Zernio for the person.
+
+1. **Get an upload address:** `POST /api/v1/media/presign` with `{"filename": "<name>.mp4", "contentType": "video/mp4"}`. The answer has `uploadUrl` (good for one hour) and `publicUrl`.
+2. **Send the file** from the folder's `export/` to `uploadUrl`, with content type `video/mp4`. Then check that the size at `publicUrl` equals the file's size. *Why: a cut-off upload schedules fine and fails when it is time to post.*
+3. **Create:** `POST /api/v1/posts` with the fields under "The post" below, and a header `x-request-id` set to a random id you write in the folder's `notes.md` first. *Why: if you ever have to send the same request again, the same id stops a second post.*
+4. **Read back:** `GET /api/v1/posts?status=scheduled`, or the posts get tool with the new post's id.
+
+If you cannot send the file from this computer, use the upload link tool: give the person the link, wait for them to say it is uploaded, read the status tool, and use the public link it returns.
+
 ## The post
 
 One post carries every channel. Fields *(run on v1; v2 names in brackets from docs)*:
 
 - `content`: the Instagram caption. Always set it, or the Zernio dashboard shows the post as empty.
 - `mediaItems`: `[{ "url": "<the uploaded link>", "type": "video" }]`
-- `scheduledFor`: the time in UTC, like `2027-01-14T19:00:00.000Z`, with `timezone` set to `UTC`. Convert from the person's time zone and say both times when you show the plan.
+- `scheduledFor`: the time in UTC, like `2027-01-14T19:00:00.000Z`, with `timezone` set to `UTC`. Convert from the person's time zone (`Time zone:` in `reference/config.md`), or from the zone they named, and say both times when you show the plan. Work the difference out for that date: 11:00 AM US Eastern is 16:00 UTC in winter and 15:00 UTC in summer.
 - `isDraft`: `false`. *Why: a scheduled time plus draft makes a post that never goes out.*
 - `platforms`: one entry per channel with `platform`, `accountId`, and `customContent` (that channel's caption). Channel options go in `platformSpecificData` on v1 [`platformOptions` on v2]:
   - Instagram: `shareToFeed: true` for a main-feed reel.

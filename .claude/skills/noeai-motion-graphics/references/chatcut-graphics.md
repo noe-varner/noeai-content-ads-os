@@ -1,6 +1,6 @@
 # Graphics built inside ChatCut (the default path, nothing to install)
 
-ChatCut can draw animated graphics itself. This skill ships six ready-made ones in `chatcut/`. You fill in the person's words and colours, add the graphic to their project, and place it over the video on the word it belongs to. It needs ChatCut Desktop and nothing else, so use this path unless the person asked for something these six cannot do.
+ChatCut can draw animated graphics itself. This skill ships seven ready-made ones in `chatcut/`. You fill in the person's words and colours, add the graphic to their project, and place it over the video on the word it belongs to. It needs ChatCut Desktop and nothing else, so use this path unless the person asked for something these seven cannot do.
 
 **Words used here**
 - **Motion graphic**: a small animated graphic (a card, a counter, a list) drawn by code, laid over the video.
@@ -9,7 +9,7 @@ ChatCut can draw animated graphics itself. This skill ships six ready-made ones 
 - **Frame**: one still picture of the video. Read the project's frames per second with `manage_timelines` action `list`; at 30, one second is 30 frames.
 - **Safe area**: the part of the screen Instagram does not cover with its own buttons and text.
 
-## The six templates
+## The seven templates
 
 | File | What it shows | Canvas (wide x tall) | Where it goes |
 |---|---|---|---|
@@ -18,9 +18,14 @@ ChatCut can draw animated graphics itself. This skill ships six ready-made ones 
 | `list-rows.jsx` | Up to three numbered rows, each arriving on its own moment | 600 x 400 | Chest box |
 | `rating-row.jsx` | Three cards side by side, each with a verdict stamped under it | 800 x 320 | Top of the frame (it is taller than the top box: see "Place it") |
 | `follow-card.jsx` | Their handle and a Follow button that gets tapped | 800 x 240 | Top box |
+| `lower-third.jsx` | Their name with one line under it (what they do), in a bar. Once, near the start | 800 x 220 | Near the bottom, inside the safe area (see "Place it") |
 | `backdrop.jsx` | A plain full-screen background, with optional dots | 1080 x 1920 | A track under the other graphics |
 
 Each file starts with three short blocks: **THE LOOK** (colours and font), **THE WORDS** and **TIMING**. Those are the only parts that change. `chatcut/properties.json` holds, for each template, its canvas size and the exact `properties` list ChatCut needs.
+
+**Three looks.** `pop-card.jsx`, `counter.jsx`, `list-rows.jsx` and `lower-third.jsx` have a `style` property: `"1"`, `"2"` or `"3"`. Each is the same words and colours with a different layout and movement (the top of each file says what the three are). Use look 1 unless the person picked another. The looks are how three options of one graphic are made (SKILL.md, "Three options").
+
+**Their saved graphics come first.** If `reference/editing/graphics/` holds a saved graphic that fits (SKILL.md step 2b), use its `.jsx` and its saved settings in place of a template here.
 
 ## The rules
 
@@ -95,6 +100,7 @@ Starting points that fit the usual boxes (top box x 160 to 920, y 220 to 420; ch
 | `follow-card.jsx` | 140 | 195 | 800 | Keep the line under the handle to about 18 letters |
 | `counter.jsx` | 252 | 1160 | 576 | Scaled to fit the chest box |
 | `list-rows.jsx` | 257 | 1140 | 566 | Three short rows. More than three items: place it again for the next three, with `startNumber` 4 |
+| `lower-third.jsx` | 140 | 1270 | 800 | The bar lands at about y 1300 to 1460, the bottom of the safe area. If their captions sit there, put it in the chest box above them, or show it before the captions start. Their name and their line are theirs: never a title they did not give you |
 | `rating-row.jsx` | 140 | 210 | 800 | Reaches down to about y 490, below the top box. Use it only when their eyes sit lower than that and no text hook is on screen |
 | `backdrop.jsx` | 0 | 0 | 1080 | Full screen |
 
@@ -138,6 +144,6 @@ Fix what you find before showing anyone.
 - **Different words, colours or timing:** `edit_item` updates with the item's `id` and the full `propertyOverrides`.
 - **A different shape:** edit the copy in the project's `graphics` folder (never the shipped template). ChatCut reads the file again and every placement of it changes. Then look at the frames again.
 
-## What these six do not do
+## What these seven do not do
 
 No charts, no maps, no animated diagrams, no kinetic lettering, nothing that draws a person or a product. For those, use this skill's other path, or say plainly that it is outside what the built-in graphics can do. Do not stretch a template into something it was not made for.

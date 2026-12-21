@@ -10,6 +10,8 @@
     accent        the small bar above the title
     ink           the text colour
     top           how far down the frame the card starts, in pixels (0 is the top, 1920 the bottom)
+    style         which of three looks: 1, 2 or 3. Same words and colours, different layout and movement.
+                  Used to show the person three options of one graphic (see SKILL.md, "Three options").
   THE FONT is the one line marked FONT in the styles below. Use a family HyperFrames ships with
   (Inter, Montserrat, Poppins, Oswald, Roboto, Lato, Open Sans, Nunito, Outfit, Playfair Display).
   To change how long it stays up, change the number in data-duration="3" (it appears twice; keep them the same).
@@ -23,6 +25,7 @@
     {"id":"bg","type":"color","label":"Card colour","default":"#111111"},
     {"id":"accent","type":"color","label":"Accent colour","default":"#888888"},
     {"id":"ink","type":"color","label":"Text colour","default":"#ffffff"},
+    {"id":"style","type":"string","label":"Look (1, 2 or 3)","default":"1"},
     {"id":"top","type":"number","label":"Distance from the top (px)","default":1150}
   ]'
 >
@@ -84,6 +87,39 @@
         font-weight: 400;
         opacity: 0.86;
       }
+      /* LOOK 2: everything centred, the accent bar becomes a line under the title. */
+      [data-style="2"] #card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      [data-style="2"] #bar {
+        order: 2;
+        width: 160px;
+        margin: 24px 0 0;
+      }
+      [data-style="2"] #line {
+        order: 3;
+      }
+      /* LOOK 3: the accent is a stripe down the left edge, the title is bigger. */
+      [data-style="3"] #card {
+        position: relative;
+        overflow: hidden;
+        padding-left: 84px;
+      }
+      [data-style="3"] #bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 100%;
+        border-radius: 0;
+        margin: 0;
+      }
+      [data-style="3"] #title {
+        font-size: 76px;
+      }
     </style>
   </head>
   <body>
@@ -116,18 +152,39 @@
       const total = parseFloat(document.getElementById("root").dataset.duration);
       document.getElementById("slot").style.top = (Number(vars.top) || 1150) + "px";
 
+      const style = ["1", "2", "3"].includes(String(vars.style)) ? String(vars.style) : "1";
+      document.getElementById("root").dataset.style = style;
+
       const tl = gsap.timeline({ paused: true });
-      // Pop in: a little small, a little low and soft, then settles with a slight overshoot.
-      tl.fromTo(
-        "#card",
-        { opacity: 0, scale: 0.8, y: 70, filter: "blur(8px)" },
-        { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
-        0,
-      );
-      // The parts inside arrive one after the other.
-      tl.fromTo("#bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.16);
-      tl.fromTo("#title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
-      tl.fromTo("#line", { opacity: 0, y: 24 }, { opacity: 0.86, y: 0, duration: 0.3, ease: "power3.out" }, 0.32);
+      if (style === "2") {
+        // Look 2: drops in from above, the title settles from slightly big, the line under it draws from the middle.
+        tl.fromTo("#card", { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, 0);
+        tl.fromTo("#title", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0.18);
+        tl.fromTo("#bar", { scaleX: 0, transformOrigin: "center center" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.3);
+        tl.fromTo("#line", { opacity: 0 }, { opacity: 0.86, duration: 0.3, ease: "power2.out" }, 0.42);
+      } else if (style === "3") {
+        // Look 3: the card opens from the left like a wipe, then the words slide in behind it.
+        tl.fromTo(
+          "#card",
+          { opacity: 1, clipPath: "inset(-80px 100% -80px -80px)" },
+          { opacity: 1, clipPath: "inset(-80px -80px -80px -80px)", duration: 0.4, ease: "power3.out" },
+          0,
+        );
+        tl.fromTo("#title", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.16);
+        tl.fromTo("#line", { opacity: 0, x: -60 }, { opacity: 0.86, x: 0, duration: 0.32, ease: "power3.out" }, 0.26);
+      } else {
+        // Look 1. Pop in: a little small, a little low and soft, then settles with a slight overshoot.
+        tl.fromTo(
+          "#card",
+          { opacity: 0, scale: 0.8, y: 70, filter: "blur(8px)" },
+          { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
+          0,
+        );
+        // The parts inside arrive one after the other.
+        tl.fromTo("#bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.16);
+        tl.fromTo("#title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+        tl.fromTo("#line", { opacity: 0, y: 24 }, { opacity: 0.86, y: 0, duration: 0.3, ease: "power3.out" }, 0.32);
+      }
       // Out: a short fade just before the end.
       tl.to("#card", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, total - 0.3);
       window.__timelines["main"] = tl;

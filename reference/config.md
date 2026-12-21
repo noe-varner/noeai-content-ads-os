@@ -6,6 +6,7 @@ Written by setup. Agents read ids from here; nothing is hardcoded in a skill.
 - Instagram:
 - TikTok:
 - YouTube:
+- Time zone:
 
 ## Competitors
 Accounts in your niche whose videos do well. Your Researcher asks for these the first time it runs; 5 to 10 is ideal.

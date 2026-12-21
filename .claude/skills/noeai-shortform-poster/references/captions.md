@@ -59,6 +59,43 @@ Write it in the person's words from `reference/voice.md`, but plainer than they 
 
 If a brand paid for the video or gave the product for it, the caption has to say so where it is seen without tapping "more". Put `#ad` at the end of the first line. This is the one hashtag exception. The person also turns on the paid partnership label in the Instagram app; Zernio's docs list an `isPaidPartnership` option, not tested for this course. If the brand's agreement names a hashtag, a tag or a channel, follow the agreement and ask the person for it.
 
+## Showing captions to copy
+
+When the person asks to see each caption per platform, in code blocks, or so they can copy them: one code block per channel, the channel's name above it, only the caption inside, exactly as it will post (line breaks included). YouTube gets two blocks, title and description. Show only the channels this post goes to.
+
+Instagram
+```
+How to plan a week of content in ten minutes.
+
+Follow @yourhandle for more
+```
+
+TikTok
+```
+How to plan a week of content in ten minutes.
+
+Follow @yourhandle for more
+```
+
+YouTube title
+```
+How to plan a week of content in ten minutes
+```
+
+YouTube description
+```
+How to plan a week of content in ten minutes.
+
+Follow @yourhandle for more
+```
+
+LinkedIn
+```
+How to plan a week of content in ten minutes.
+```
+
+*Why code blocks: each has a copy button, so the caption can be pasted by hand into any app without picking up stray text.* This only shows the captions. It schedules nothing.
+
 ## When they rewrite your caption
 
 Use their version. Add one line under "Your changes" saying what they changed and the rule it implies, and follow it next time.

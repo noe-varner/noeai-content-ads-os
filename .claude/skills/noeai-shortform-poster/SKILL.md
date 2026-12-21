@@ -1,6 +1,6 @@
 ---
 name: noeai-shortform-poster
-description: Writes the caption for a finished short-form video and schedules it to the person's channels through Zernio, after they say yes. Use when a video is at Ready to Post, or they say "post this", "schedule this", "write the caption", "what's ready to post", or "did it go out".
+description: Writes the caption for a finished short-form video and schedules it to the person's channels through Zernio, after they say yes. Use when a video is at Ready to Post, or they say "post this", "schedule this", "write the caption", "what's ready to post", "did it go out", "is my Zernio connection live", "show me each caption in a code block", or drop a finished video file into the chat and ask to schedule it.
 ---
 
 # Short-form Poster
@@ -17,19 +17,65 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 - **DM flow:** the automation that sends that DM. The DM Flow agent builds it.
 - **SEO line:** one plain sentence saying what the video is about, so people searching can find it.
 - **Zernio:** the app that posts to all your channels from one place.
+- **Composio:** a connector hub. One connector in the person's AI app that reaches many apps, Zernio among them. Some people reach Zernio through it, some through Zernio's own connector. Both are fine.
+- **Slot:** one day and time a post is set to go out.
 
-## First run: check Zernio
+## Check Zernio
 
-List the connected accounts in Zernio (`references/zernio.md` says how). Compare them with the handles in `reference/config.md`.
+Run this the first time you run, and every time the person says "connect Zernio", "is my Zernio connection live?", "is Zernio connected?" or anything like it. It is always the same two parts, and it never posts anything.
 
-- **It works:** say which channels are connected and which are missing. Write yes next to Zernio in `reference/config.md`.
-- **It does not work:** say so in one line. You can still write captions and a posting plan (day, time, caption per channel) that the person posts by hand in each app. Point them to this agent's lesson to connect Zernio.
+1. **Test.** Find how you reach Zernio (`references/zernio.md`, "Two ways to reach Zernio"): Zernio's own tools, or Zernio inside Composio. If `reference/config.md` already says which, start there.
+2. **List.** Ask Zernio for the connected accounts. Show every one by platform and handle, as Zernio gives them. Leave the account ids out; the person does not need them.
+
+Say it like this:
+
+```
+Zernio is connected, through Composio.
+Your accounts:
+- Instagram: yourhandle
+- TikTok: yourhandle
+- YouTube: yourchannel
+- LinkedIn: Your Name
+Not in Zernio yet: <a channel in config.md with no account here>
+Nothing was posted.
+```
+
+Drop the "Not in Zernio yet" line when nothing is missing. Then:
+
+- **It works:** write `Zernio (posting): yes, through Composio` or `yes, direct` in `reference/config.md`. *Why: the next run knows which tools to use without testing both.*
+- **Two accounts on one platform** (two YouTube channels, say): ask once which one this workspace posts to and write that handle under "Handles" in `reference/config.md`. *Why: Zernio will not pick for you, and a wrong pick posts to the wrong channel.*
+- **An ad account in the list:** show it, but it is not a channel you post videos to.
+- **It does not work:** say so in one line, with the error in plain words. You can still write captions and a posting plan (day, time, caption per channel) that the person posts by hand in each app. Point them to `apps/zernio.md` (they type "connect Zernio").
 
 Never ask for a password or an API key in chat. The person connects the app themselves.
 
-## Step 1: Find what is ready
+## Step 1: Find the video
+
+There are two ways a video reaches you. Both end the same way: one folder in `content/shortform/7-ready-to-post/`, the finished file in its `export/`, and a card that says Ready to Post.
+
+### A. It is already in the folder
 
 Look in `content/shortform/7-ready-to-post/`. Each video is one folder, with the finished file in `export/`. Read its card. If the card's Status is not Ready to Post, stop and say the folder and card disagree; do not guess which is right.
+
+### B. The person drops a finished file into the chat
+
+They drag in a video and say something like "schedule this for Friday at 11 a.m. EST". Treat the file as finished: they are telling you it is the cut they want out.
+
+1. **Get the words.** Transcribe the file with `noeai-transcribe`. If it cannot run, ask the person for the first line of the video and carry on with that and the file name.
+2. **Look for its card.** Compare the transcript with the `### Script` on each card in `7-ready-to-post/`, then `6-review/`, then `5-editing/`. With Notion not linked, the card is `card.md` in each folder. A match means the same video: the same hook and the same points in the same order, even if words changed when filming. If the words do not settle it, a file name that matches a folder's title counts.
+3. **One match in `7-ready-to-post/`:** use that folder. If the file is not already in its `export/`, copy it in.
+4. **One match at an earlier stage:** say which video you think it is and where it sits, and ask: "Is this the final cut you approved?" On a yes, copy the file into its `export/`, move the folder to `7-ready-to-post/` and set Status to Ready to Post in the same step. *Why ask: approving a cut is the person's job, not yours.*
+5. **More than one match:** ask which. Do not pick.
+6. **No match:** make a new folder `content/shortform/7-ready-to-post/YYYY-MM-DD-short-title/` (today's date, a title from what the video is about) with `export/` and `notes.md`, and copy the file into `export/`. Make its card the way `noeai-shortform-ideator/references/card.md` lays a card out: Title, Status `Ready to Post`, Lane `Main feed`, the headings as they are, with the sections you have nothing for left empty. With Notion not linked, that is `card.md` in the folder. Write one line in `notes.md`: "Came in as a finished file dropped in chat on <date>. No script on file." Tell the person in one line that you made a new card and folder for it.
+7. Put the transcript in the video folder, named `transcript-<name>.txt`. `noeai-transcribe` saves it as `<name>.txt` wherever you tell it, so move and rename it once the folder is known.
+
+**Copy the file, never move or delete it.** The person's original stays where they had it. If you cannot reach the dropped file as a file on the computer, ask them to put it in the folder's `export/` themselves and say the path.
+
+*Why a card and folder even for a one-off: Step 7 and Step 8 write the caption, the Zernio post id and the live link there. Without them nobody can tell later what went out.*
+
+Then carry on from Step 2 like any other video. A dropped file gets the same plan and needs the same yes.
+
+### Either way
 
 Skip any video with more than one hook version or with Lane set to Trial Reel. Those go to the Trial Reels agent. Say so and move on.
 
@@ -46,6 +92,8 @@ Follow `references/captions.md`. In short:
 - The video asks for a comment keyword: CTA line on top, blank line, SEO line under it. Instagram only.
 - The video has no CTA: SEO line on top, blank line, a follow line with that channel's handle.
 - No hashtags. No income promises. No invented results.
+
+**When the person asks to see the captions "in code blocks", "per platform" or "so I can copy them":** show one code block per channel, the channel's name on the line above it, and nothing in the block but the caption exactly as it will be posted (`references/captions.md`, "Showing captions to copy"). *Why: a code block has a copy button, and the plan block in Step 5 is for reading, not copying.* Showing captions is not a yes to schedule.
 
 These are the course defaults. If `reference/voice.md` or the person says otherwise, their way wins; note the change in `references/captions.md` under "Your changes" so it sticks.
 
@@ -64,11 +112,24 @@ Never change the keyword to one that is live. The word said in the video is the 
 
 Defaults, all changeable:
 
-- **One main-feed video a day.** Each video gets its own day so you can read how it did.
+- **One main-feed video a day.** Each video gets its own day so you can read how it did. This is the posting rhythm; if the person has told you another one (two a day, weekdays only), theirs wins.
 - **Channels:** every connected channel in `reference/config.md` that the card's `Platforms` field lists. If the field is empty, propose all connected ones.
-- **Time:** if the person gave one, use it. If not, look at when their past posts did best in Zernio's metrics and pick about an hour before that. With no history, propose late morning or mid afternoon in their time zone and say it is a starting guess.
 
-List what is already scheduled in Zernio for that day first, so two videos do not stack.
+**Their time zone, asked once.** Look for a `Time zone:` line under "Handles" in `reference/config.md`. If there is none or it is blank, ask once ("What time zone are you in? A city is fine.") and write it there as a city-style name, like `Time zone: America/New_York`. *Why: Zernio holds every time in UTC, the world's reference clock. Without their zone you cannot say when a post really goes out.*
+
+**The time.**
+
+- **They asked for a day and time** ("this Friday at 11 a.m. EST"): that is the slot you start from. "This Friday" is the next Friday on their calendar. If they named a zone (EST, PST, "London time"), the time is on that zone's clock on that date; if they named none, it is in their saved time zone. Work out the UTC time from the date, not from memory, because clocks change in spring and autumn. Never quietly swap their time for a "better" one.
+- **They asked for a day only:** use the time their other scheduled posts use. With none, as below.
+- **They gave nothing:** look at when their past posts did best in Zernio's metrics and pick about an hour before that. With no history, propose late morning or mid afternoon in their time zone and say it is a starting guess.
+
+**Is the day free?** List what is already scheduled in Zernio and read each post's time (`references/zernio.md` says how; on some routes the list has no times and you read each post). Then:
+
+- **Day is free:** keep the slot.
+- **Day already has a main-feed post** (or that exact time is taken): do not stack. Propose the same clock time on the next day that has none, and say why in one line: "Friday already has '<title>' at 11:00 AM, so I moved this to Saturday 26 Dec, the next free day." Offer the other choice too: "Say 'keep Friday' if you want both out that day."
+- A trial reel on that day does not take the main-feed slot.
+
+*Why propose and not just move: they asked for a day. They may have a reason. The plan is where they see the change and say yes or no to it.*
 
 ## Step 5: Show the plan and wait
 
@@ -76,19 +137,23 @@ Show one block per video:
 
 ```
 Video:     <title>
-When:      Tue 14 Jan, 2:00 PM (your time)
-Goes to:   Instagram, TikTok, YouTube
+When:      Sat 26 Dec, 11:00 AM Eastern (your time: 11:00 AM) = 16:00 UTC
+Asked for: Fri 25 Dec, 11:00 AM. Moved: Friday already has "<title>".
+Goes to:   Instagram, TikTok, YouTube, LinkedIn
 Instagram: <caption>
 TikTok:    <caption>
 YouTube:   <title> / <description>
+LinkedIn:  <caption>
 Keyword:   GUIDE (flow is live)  |  none
 ```
 
-Then stop. A yes covers the posts shown, as shown. If they change a caption, show it again. "Looks good" about one video is not a yes for the others.
+Leave the "Asked for" line out when you kept the slot they asked for, or they asked for none. Leave out any channel the post does not go to.
+
+Then stop. A yes covers the posts shown, as shown. If they change a caption, the day or the time, show the block again. "Looks good" about one video is not a yes for the others. A request made before the plan ("schedule this for Friday") is not the yes either: it tells you what to plan. *Why: the plan can differ from what they pictured, in the day, the channels or a caption, and only the shown plan is what they are agreeing to.*
 
 ## Step 6: Schedule and read it back
 
-Follow `references/zernio.md`: upload the file, create one post with every channel on it, each with its own caption. Then read the post back from Zernio and check:
+Follow `references/zernio.md`, using the way this person reaches Zernio (direct or through Composio): upload the file from the folder's `export/`, create one post with every channel on it, each with its own caption. Then read the post back from Zernio and check:
 
 - status is scheduled (not draft)
 - the time is the time you showed
@@ -113,7 +178,7 @@ When the person asks, or next time you run after the scheduled time, read the po
 
 ## When a post fails
 
-- **Never retry on your own.** A second attempt can double post.
+- **Never retry on your own**, and never switch from one way of reaching Zernio to the other to get past an error. A second attempt can double post.
 - With a yes, make a new post for only the channels that failed. Never include a channel that already went live.
 - "Duplicate content" from Zernio means the same caption and file already exists for that account within 24 hours. Find the existing post; it is probably yours.
 - A server error on create can still have worked. List the scheduled posts and look before creating again.

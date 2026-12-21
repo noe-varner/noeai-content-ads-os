@@ -92,6 +92,14 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "add a graphic", "make a card that says…", "add a counter" | pass it to the Editor Agent (`noeai-motion-graphics`) |
 | "edit this in the Edits app", with a raw recording | pass it to the Editor Agent: the whole edit inside Edits, no ChatCut step |
 | A paste from the Edits app's Copy button, or "Are you connected to Edits?" | pass it to the Editor Agent, which sets up or checks the connection. Never refuse the paste, and never write its token into any file here |
+| "is my Zernio connection live?", "is Zernio connected?" | run the check in `apps/zernio.md`, same as "connect Zernio": test, then list their accounts by platform and handle |
+| A finished video file dropped in, with "schedule this", "post this" | pass it to the Poster Agent: it finds or makes the card and folder, shows the plan, schedules only after a yes |
+| "show me each caption per platform", "captions in code blocks" | pass it to the Poster Agent |
+| "do you have HyperFrames?", "can you use hyperframes" | pass it to the Editor Agent: it runs the check and answers yes or no with what is missing |
+| "give me three options", "show me a few versions of that graphic" | pass it to the Editor Agent: three looks of one graphic, only the picked one is placed |
+| "save this to the skill", "remember this edit", "save this graphic" | pass it to the Editor Agent: saved in `reference/editing/`, which an update never replaces |
+| "add a lower third", "put my name on screen" | pass it to the Editor Agent (`noeai-motion-graphics`) |
+| A raw plus a second video or link, any wording ("I want it to look like this") | same as "edit it like this" |
 | "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
 | "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |

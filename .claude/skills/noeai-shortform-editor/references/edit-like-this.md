@@ -2,7 +2,9 @@
 
 The person gives you two things: a **reference** (a finished video whose editing they like) and their own **raw** (their unedited recording). You study how the reference was edited, write that down as a short **edit recipe**, get a yes, and then edit their raw that way.
 
-Use this when they say "edit this like this video", "make mine look like this", "copy this editing style", or drop a second video next to their raw and call it an example.
+Use this any time a second video or a link is given as a look to copy, whatever the words. They do not have to say "edit it like this". All of these start it: "edit this like this video", "make mine look like this", "copy this editing style", "I want it to look like this type of edit", "download this example and study exactly how he's editing, then do the same with me", "get all the graphics and the playbook from this one", or a second video dropped next to their raw.
+
+If they have saved recipes in `reference/editing/recipes/` and name one ("edit it like my podcast one"), read that recipe and go straight to step 3's question with it: there is nothing new to study.
 
 **Words used here**
 - **Reference**: the example video. It is only ever studied. It never goes on the timeline.
@@ -114,6 +116,7 @@ Follow SKILL.md from step 4. The recipe replaces the format choice in step 2 and
 |---|---|
 | Pace | The dead-space cut first (SKILL.md step 4): it is what makes their take fast, and it never cuts inside a word. Then compare their average seconds per cut with the recipe. If theirs is slower, add punch-ins at sentence starts until something changes about as often as in the reference. Never remove words to hit a number. |
 | First 3 seconds | Rebuild the same order of events on their spoken hook: what is on screen from the first frame, when the first change lands. The words are theirs (the card's hook). The text hook itself still goes on in Edits; note its timing for that step. |
+| "Me in the lower third" | Two different things share this name; look at the example to see which. **(a) A name bar:** a bar near the bottom with their name and what they do. Build it with the `lower-third` graphic in `noeai-motion-graphics`, in their words and colours, once near the start. **(b) The speaker small, in the bottom part of the frame,** with a background and graphics filling the space above: put a `backdrop.jsx` graphic on a track under the camera's, then make the camera clip smaller and move it down (`edit_item` with `width`, `left`, `top`; read the clip with `inspect_item` first). Keep their eyes clear of the captions. If the example does not settle it, ask: "Do you mean a name bar at the bottom, or you shown smaller in the bottom of the frame with graphics above?" |
 | Framing | A punch-in is a cut: split the V1 clip at that frame (`split_item`) and make the next piece bigger, centred on the face (`edit_item`; read one item with `inspect_item` first to see its size and position fields). Stay at or under 120%: more than that goes soft on a phone recording. Check the frame before and after each one. |
 | Overlays | Build them with the graphics in `noeai-motion-graphics` (`references/chatcut-graphics.md` there), in their colours, each one starting on the word it shows. Put them in the two image boxes from their `## Editing style`, even if the reference put them somewhere else. List them first and get a yes (SKILL.md rule 8). |
 | Captions | Written down now, applied in Edits (`finish-in-edits.md` section 2): position, size, words at a time, highlight. Their saved caption font stays unless they ask to change it. |
@@ -132,6 +135,8 @@ After they approve the edit, ask once: **"Want me to edit every video this way f
 On yes:
 1. Copy the recipe to `reference/house-edit-recipe.md`. Remove anything that was only true of this one video (its length, its list of screenshots).
 2. In `reference/config.md`, under `## Editing style`, set the line `- House edit recipe: reference/house-edit-recipe.md`.
+
+If they would rather keep it as one recipe among several ("save this as my podcast look"), save it by name in `reference/editing/recipes/` instead (`save-to-skill.md`) and leave the house style line alone.
 
 From then on, when that line is filled in, read the recipe before every edit and apply it without asking again. A new "edit it like this" for one video wins for that video only. They can change or clear the house style any time by telling you.
 

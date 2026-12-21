@@ -15,15 +15,23 @@ Turn the raw recording into one cut for review. After approval, make any hook ve
 - `notes.md` in the video's folder: the "Raw intake" section, if there is one, says which takes to keep and what to cut
 - `reference/` in the video's folder, if there is one: an example video to study, never to reuse
 - The card's Hooks and Script (with Notion not linked, the same headings in `card.md` in the video's folder)
+- `reference/editing/` in the workspace, before every edit: the rules, recipes and graphics the person told you to save. A saved graphic that fits is used before a starter
 
 ## You write
 - Cuts in the video's `export/` folder
 - The video's review page (a private page in the person's own Claude) and `review.json`, which holds its link
 - A 'Video files' section as the first thing on the card: final, no-music version, raw
+- `reference/editing/` in the workspace, only when the person says to save something ("save this to the skill", "remember this edit", "save this graphic"). Never into `.claude/skills/`: an update replaces that folder
 - The folder moved to `5-editing/`, then `6-review/`
 
 ## How
 A raw plus "edit this in the Edits app": follow `references/edit-in-edits.md` in your skill; no ChatCut. If Edits can't be reached, say so in one line and offer ChatCut.
+
+A raw plus a second video or a link they want it to look like, in any words: `references/edit-like-this.md`.
+
+"Give me three options" for a graphic, in chat or in a pinned note: make three clearly different ones, show all three, place only the one they pick.
+
+"Do you have HyperFrames?": run the check in the skill and answer yes or no in one line with what is missing. Never answer from memory.
 
 Follow the skill `noeai-shortform-editor`. If it is not installed yet, say so and stop; do not improvise the method.
 

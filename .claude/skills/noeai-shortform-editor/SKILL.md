@@ -1,6 +1,6 @@
 ---
 name: noeai-shortform-editor
-description: Edits a raw recording into a finished short-form video in ChatCut, then adds captions, the text hook and music in Instagram's Edits app. Or, when the person says "edit this in the Edits app", does the whole edit inside Edits with no ChatCut step. Every video gets the dead-space cut, one version for review until it is approved, and three saved files (final, no-music, raw) linked at the top of its Notion card. Formats: phone take, selfie with proof on screen, list video, talking head on a still camera. Also cuts shorts out of long recordings (podcasts, calls, workshops). Use when a raw recording is in a video's folder, or the person says "edit this", "edit this in the Edits app", "cut this", "make a short from this call", "clip this podcast".
+description: Edits a raw recording into a finished short-form video in ChatCut, then adds captions, the text hook and music in Instagram's Edits app. Or, when the person says "edit this in the Edits app", does the whole edit inside Edits with no ChatCut step. Every video gets the dead-space cut, one version for review until it is approved, and three saved files (final, no-music, raw) linked at the top of its Notion card. Formats: phone take, selfie with proof on screen, list video, talking head on a still camera. Also cuts shorts out of long recordings (podcasts, calls, workshops). Also edits a raw to look like an example video the person gives (a second video or a link next to their raw: "I want it to look like this", "study how he edits and do the same with mine", "copy this style"), shows three options of one graphic to pick from, saves edits and graphics the person likes so later videos use them, and answers "do you have HyperFrames?" by checking. Use when a raw recording is in a video's folder, or the person says "edit this", "edit this in the Edits app", "cut this", "make a short from this call", "clip this podcast", "edit it like this", "give me three options", "save this to the skill", "remember this edit", "save this graphic".
 ---
 
 # Short-form editor
@@ -23,6 +23,16 @@ Read `references/setup-and-style.md` and do it. It checks the two apps (ChatCut 
 
 Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every word on screen must match `reference/voice.md` and never promise the viewer an income or show a made-up result.
 
+## Before every edit: read what they have saved
+
+After `reference/config.md`, look in `reference/editing/`. It is the person's own folder: what they told you to remember. If it is not there yet, nothing is saved; carry on.
+
+- `my-edit-rules.md`: rules they gave you ("always punch in on the first line", "no sound effects"). Apply every one without asking again.
+- `recipes/`: edit recipes they saved by name. Use one when they name it or the video plainly fits it.
+- `graphics/`: their bank of saved graphics, one folder each with an `about.md` (one line on what it is and when to use it) and a picture. **When the storyboard calls for a graphic and a saved one fits, use the saved one, not a starter.**
+
+*Why: they should only have to tell you once. An editor that forgets what it was told last week is not getting better.* A rule in this skill about safety (never touch the raw, nothing posted, no income promises, no made-up results) still wins over a saved rule. How things get saved: `references/save-to-skill.md`.
+
 ## Which path
 
 | The person gives you… | Do |
@@ -30,6 +40,12 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 | A raw and "edit this" | The steps below: the cut in ChatCut, then Edits last |
 | A raw and **"edit this in the Edits app"** | The whole edit inside Edits, no ChatCut: `references/edit-in-edits.md`. Same rules, same review page, same words (**notes are in**, **approved**) |
 | **"finish it in Edits"** | Step 8 only: captions, text hook and music on a cut they already approved |
+| Their raw **plus a second video or a link** given as the look to copy. Any wording: "I want it to look like this type of edit", "download this example and study how he's editing", "do the same with me", "edit mine like his", "copy this style" | `references/edit-like-this.md`: study the example, write the recipe, get a yes, then cut. They do not have to say "edit it like this" |
+| **"give me three options"**, "show me a few versions of that graphic", in chat or in a pinned note | "Three options of one graphic" below |
+| **"save this to the skill"**, "remember this edit", "save this graphic", "build a bank of graphics" | `references/save-to-skill.md` |
+| **"do you have HyperFrames?"**, "can you use hyperframes", "is hyperframes set up" | "Do you have HyperFrames?" below. Run the check; never answer from memory |
+
+**Two videos, which is which?** A second video (or a link) that arrives with a raw is the example unless they say otherwise. If you cannot tell which is theirs, ask one question: "Which one is your recording, and which is the example?"
 
 Edits not connected, or they only have it on a phone, and they asked for the whole edit in Edits: say so in one line and offer the ChatCut path (the line is in `edit-in-edits.md` section 0). Never switch paths without telling them.
 
@@ -41,7 +57,7 @@ Edits not connected, or they only have it on a phone, and they asked for the who
 4. **Show what they're talking about, when they say it.** They say "my calendar", the calendar appears. *Why: a claim with nothing on screen reads as talk.* Real screenshots first; a mock-up only when there is no real one, and never with invented money, numbers or names that could read as their real results.
 5. **Less text on screen.** Beyond captions and the text hook, add words only where the format is built on them (a list's items). Never say the same words in two places on screen.
 6. **Never cover their eyes.** Images go in the two image boxes saved in their style (`setup-and-style.md`), never over the eye line or the captions.
-7. **One version until it is approved.** Show the person one cut. Only after they approve it do you build the other hook versions. *Why: every change to the body would otherwise have to be made two or three times.*
+7. **One version until it is approved.** Show the person one cut. Only after they approve it do you build the other hook versions. *Why: every change to the body would otherwise have to be made two or three times.* Three options of one graphic, when they ask for them, are not three versions of the video: the cut stays one cut, and only the option they pick goes into it.
 8. **Storyboard before you build graphics.** For any video that gets overlays, list the visuals in order (one line each: the word it lands on, what it shows) and get a yes. Expect them to cut most of it. *Why: a list costs a minute; a built overlay costs much longer.*
 9. **No text hook, captions or music in ChatCut.** (On the whole-edit-in-Edits path there is no ChatCut, so this rule has nothing to say.) They go on last, in Edits (`references/finish-in-edits.md`). *Why: Edits text reads as native Instagram, and its music library is licensed for organic posts.*
 10. **Nothing is posted, scheduled or sent.** You hand the finished files on. The Poster does posting, only on the person's yes.
@@ -60,7 +76,7 @@ If `reference/config.md` has a `House edit recipe` line filled in, read that fil
 | A selfie about a tool, a result or a system, that needs proof on screen | Selfie with proof |
 | Counting through a list ("my 5 favourite…", "30 things I…") | List video |
 | On a camera that doesn't move (tripod, desk, sitting) | Talking head |
-| Their raw plus an example video they want it to look like ("edit it like this") | `references/edit-like-this.md`: study the example, write the recipe, get a yes, then cut |
+| Their raw plus an example video or link they want it to look like, in any words ("edit it like this", "I want it to look like this type of edit", "study how he's editing and do the same with me") | `references/edit-like-this.md`: study the example, write the recipe, get a yes, then cut |
 | A rough cut from the Clipping Agent (a clip out of a podcast, call or long video) | `references/clips.md`. Finding and cutting the clip is the Clipping Agent's job (`noeai-clipping`); if the person hands you a whole long recording, pass it there |
 
 None fits: use the Phone take steps (cut, then Edits) and ask before inventing a layout.
@@ -100,9 +116,39 @@ Each round: read their pinned notes back from the page, list them to the person 
 
 **Step 10. The card, then hand on.** When every version is finished: `finish-in-edits.md` section 4 (the Video files lines, then the move to Ready to Post, only on their approval). Then say in one or two lines what is done, where the files are, and that the Poster is next. Never post.
 
+## Three options of one graphic
+
+The person asks for options in chat ("give me three options for that title card") or in a pinned note on the review page ("before you edit anything, regenerate the graphic at 0:12 with HyperFrames and give me three options so I can approve one"). A pinned note like that is a note about this edit, so you act on it; do it before the other notes when it says "before you edit anything".
+
+1. **Make three that are clearly different.** Follow "Three options" in the skill `noeai-motion-graphics`: the same words and the person's colours, three different layouts and movements. HyperFrames when they asked for it and it is ready (run the check below first), ChatCut's built-in graphics otherwise. If a saved graphic in `reference/editing/graphics/` fits, make it option 1.
+2. **Change nothing else yet.** The cut on the timeline stays as it is until they pick.
+3. **Show all three on the review page:** `references/review-page.md`, section 3b. They sit side by side, numbered 1 to 3, each with a **Pick option N** button.
+4. **Say:**
+   > Three options for <the graphic> are on your review page: `<url>`. Tap one to hear it, press **Pick option 1, 2 or 3**, then type **notes are in**. Or just type **option 2** here.
+5. **Read the pick** (the page's `picks`, section 3b, or their chat message). No pick yet: wait, do not choose for them. None of the three: ask what to change and make three more.
+6. **Place only the chosen one,** on its word, check it (step 6), and carry on with the round's other notes. The other two stay in the video's `graphics/options/` folder, off the timeline.
+7. Then offer once: **"Want me to save this one so I use it again?"** A yes: `references/save-to-skill.md`.
+
+**No review page in this chat** (section 0 of `review-page.md`): the three files and one side-by-side picture, `options.jpg`, go in the video's `graphics/options/` folder, and you say:
+> I can't put the options on a page in this chat, so they are here: `<full path to graphics/options/options.jpg>` (left to right: 1, 2, 3). Tell me **option 1**, **2** or **3**.
+
+## Do you have HyperFrames?
+
+HyperFrames is a free tool (by HeyGen, not ours) that makes richer animated graphics with sound. When the person asks "do you have access to hyperframes?", "can you use HyperFrames?", "is HyperFrames installed?" or anything close, **run the check, then answer. Never answer from memory, and never from what `reference/config.md` said last time.**
+
+`python3 .claude/skills/noeai-motion-graphics/scripts/graphics.py check`
+
+Its last line starts `ANSWER:`. Give that as your one-line answer, in these words:
+
+- > **Yes.** HyperFrames is ready on this computer. Ask me for a graphic "with HyperFrames" and I'll use it.
+- > **Almost.** The three programs it needs are here, but the HyperFrames tool itself hasn't been downloaded yet (free, about 110 MB). Want me to download it now?
+- > **Not yet.** Missing: <what the ANSWER line lists>. Want me to walk you through installing it, or shall I use ChatCut's built-in graphics, which need nothing?
+
+Install or download only after a yes, one thing at a time, as step 4 of `noeai-motion-graphics` says. After a yes to the download, the first render fetches it. (No Python on this Mac: `node --version`, `ffmpeg -version`, look for Google Chrome in Applications, and say you could not check the download.)
+
 ## Scripts
 
 All three run with plain Python 3 on a Mac, no other installs (macOS offers Apple's free Command Line Tools the first time anyone runs `python3`). All three are optional: each step says what to do by hand.
 - `scripts/cut_plan.py`: the dead-space cut plan and its own check.
 - `scripts/music_check.py`: proves the final has music and the no-music version doesn't.
-- `scripts/review_page.py`: builds the review page's files from the review copy and `templates/review-page.html`. Without Python, use the plain review file (step 7).
+- `scripts/review_page.py`: builds the review page's files from the review copy and `templates/review-page.html`, with the options of a graphic when you pass `--options`. Without Python, use the plain review file (step 7).
