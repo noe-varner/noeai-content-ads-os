@@ -12,7 +12,7 @@ A routine is a saved instruction Claude runs by itself on a schedule. There are 
 **When each one can start.** The two do not start together:
 
 - **Competitor outliers** can start right after your Researcher's first run. It needs none of your own posts, only the accounts you chose to watch.
-- **Own content** waits until you have posted a few videos. Before that there is nothing of yours to pull. It is added in the data lesson.
+- **Own content** waits until you have posted a few videos. Before that there is nothing of yours to pull. It is added in the data lesson, by your Content Analyst, which then reads those numbers and tells you what is working.
 
 ## When the person says "set up my competitor routine"
 
@@ -47,6 +47,8 @@ If you can create the routine for them, ask first and name exactly what will be 
 
 ## When the person says "set up my data"
 
+This is run by the Content Analyst (`.claude/agents/content-analyst.md`): it is that agent's first run. If the person says it to another agent, that agent passes it on, or follows these steps itself if the Content Analyst cannot be started.
+
 This is the data lesson: both routines. If the competitor routine is already on (`Competitor routine: on`), only add own content.
 
 1. Ask whether they have posted at least a few videos. If not, say the own-content routine has nothing to pull yet. Offer the competitor routine alone ("set up my competitor routine") if it is not on, and stop there.
@@ -55,6 +57,6 @@ This is the data lesson: both routines. If the competitor routine is already on 
 4. Open each routine file that is not on yet. Fill every blank marked `<<< >>>` from `reference/config.md`: the list ids, the handles, the competitors, and the two Research answers ("Break videos down automatically" takes the yes or no; "Most videos a day" takes the number). Do not change anything else in the instruction.
 5. Save the finished instructions as `routines/ready/own-content.txt` (make the folder) and `routines/ready/competitor-outliers.txt`, and show them to the person.
 6. They create each routine themselves: "Creating the routine in Claude" above. In the Connectors step the own-content routine needs **Notion** and **Zernio** (or the connector hub they reach Zernio through), plus **Apify** if breakdowns are on. It does not need Sandcastles.
-7. Run each once by hand with them and go through "Check the first run by hand" in each file. Then write `Data routines: on` in `reference/config.md`.
+7. Run each once by hand with them and go through "Check the first run by hand" in each file. Then, in `reference/config.md` under "Data": write `Own content routine: on` as soon as the own-content routine has passed its check (add the line if it is not there), and `Data routines: on` once both routines are on. The Content Analyst then offers the first read of their numbers.
 
 If the person later changes their daily number, their competitors, or turns breakdowns on or off, the routines do not know. Fill the blanks again, save new files in `routines/ready/`, and have them replace the text in each routine.

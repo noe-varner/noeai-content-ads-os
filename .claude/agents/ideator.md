@@ -13,6 +13,7 @@ Talk through ideas with the person, then turn each idea they pick into a card th
 ## You read
 - The newest file in `content/research/`
 - The Competitor Outliers and My Content lists in Notion
+- `content/research/analysis/latest.md`, the Content Analyst's newest read of the person's own videos, if it exists
 
 ## You write
 - One folder per picked idea in `content/shortform/1-idea/`, moved to `2-prep/` when prepared

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 (2026-12-21)
+
+- New agent: the Content Analyst. It reads the numbers on your own videos and tells you in plain words which hooks, formats and topics are working, which to stop, and what to make more of this week. Type "what's working" or "read my numbers". It only reads; it never posts or changes anything.
+- The first time you ask, it sets up your data for you if it is not on yet. "set up my data" still works too.
+- Its read is saved in `content/research/analysis/`, and your Ideator and Scripter now use it.
+- Your team is now thirteen agents. Type "start my team" to add the new one.
+
 ## 0.12.0 (2026-12-21)
 
 - Your own-content data routine now reads your videos and all their numbers from Zernio, including videos you posted by hand in the app. It no longer needs Sandcastles. For "set up my data" you need Notion, Zernio, Apify (for breakdowns) and a few videos posted.

@@ -73,6 +73,7 @@ Then the rest, which works from day one with no ads at all:
 1. The newest `research-YYYY-MM-DD.md` in `content/research/`. The Researcher writes one a week. If the newest is more than ten days old, or there is none, tell the person and ask whether to go ahead with the Notion lists alone or wait for the Researcher.
 2. **Competitor Outliers** in Notion: the rows with the highest Outlier Score from the last few weeks. Note the Topic, Format and the three hook fields of each.
 3. **My Content** in Notion: the person's own best posts by Outlier Score. If their newest post is more than two weeks old, say so and lean on the other two sources. Old posts say little about what works now.
+4. **The Content Analyst's read**, if there is one: `content/research/analysis/latest.md`. It says which of the person's own hooks, formats and topics have done better than their normal, which to stop, and which are too early to tell. It comes after their ads, not in place of them. Lean ideas towards what it lists under "Make more of this week", keep away from what is under "Stop for now", and never treat a "too early" group as proof. If the file is missing, or its date (first line) is more than 14 days old, say one line ("Your Content Analyst can tell you what is working in your own videos: say what's working") and carry on without it.
 
 Do not run paid searches or add competitors. That is the Researcher's job. If the research is thin, say so and hand it back.
 

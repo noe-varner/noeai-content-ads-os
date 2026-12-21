@@ -19,7 +19,7 @@ Once a day, early morning. Your numbers move for about two weeks after a video g
 
 ## The instruction
 
-Copy everything in the box into a new Claude routine. Fill in the five blanks marked `<<< >>>` first. If you type "set up my data", your agent fills them for you from `reference/config.md`.
+Copy everything in the box into a new Claude routine. Fill in the five blanks marked `<<< >>>` first. If you type "set up my data", your Content Analyst fills them for you from `reference/config.md`.
 
 ```
 You keep my "My Content" list in Notion up to date with my own short videos. Work alone and do not ask me questions.

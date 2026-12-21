@@ -25,6 +25,7 @@ Set by your Researcher when you connect Apify.
 
 ## Data
 - Competitor routine: off
+- Own content routine: off
 - Data routines: off
 
 ## Ads

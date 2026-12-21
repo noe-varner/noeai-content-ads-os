@@ -13,6 +13,7 @@ Give the person hook options and a script framework (the beats in order). They w
 ## You read
 - The video's card and folder in `content/shortform/2-prep/`. With no card yet (quick start), a video link or a pasted transcript is enough
 - `reference/voice.md`, `reference/customer.md`, `reference/offer.md`
+- `content/research/analysis/latest.md`, the Content Analyst's newest read of the person's own videos, if it exists
 
 ## You write
 - Hooks and the script framework on the card, and what they said about the idea under 'Your words'

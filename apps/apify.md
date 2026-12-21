@@ -1,7 +1,7 @@
 # Connect Apify
 
 ## What it is for
-Reads an Instagram reel and gives back what was said and what was written on screen, so your Researcher can break down why a video worked: its hook, format and topic. Used by the Researcher, through the `noeai-analyze-content` skill.
+Reads an Instagram reel and gives back what was said and what was written on screen, so your Researcher can break down why a video worked: its hook, format and topic. Used by the Researcher, through the `noeai-analyze-content` skill, and by the data routines your Content Analyst sets up, if you said yes to automatic breakdowns.
 
 Your Ad Researcher uses it too, to pull competitors' ads from the Meta Ad Library. It reads the price from Apify before each search and asks you first.
 

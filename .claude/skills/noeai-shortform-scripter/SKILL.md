@@ -41,6 +41,7 @@ Both are options for the person to take, change or ignore. Everything else in th
 - `reference/customer.md`, `reference/offer.md` and `reference/voice.md` say who they help, what they sell and how they talk. Read all three first. If `reference/voice.md` has a section "How you say it on camera", it is the record of how their filmed takes differed from past scripts (written by `noeai-raw-intake`). Follow it for anything you write.
 - `reference/config.md` holds the ids of their Notion lists: **Content Pipeline** (one card per video), **My Content** (their own posted videos) and **Competitor Outliers** (other creators' videos that did well).
 - Each video has a folder under `content/shortform/`.
+- `content/research/analysis/latest.md`, if it exists, is the Content Analyst's newest read of the person's own videos. Read it after the three files above. When it names a hook type as working for them, put a hook option of that type among the ones you offer and say that it has done well for them so far; never promise it will again. If the file is missing, carry on without it.
 
 If `reference/` is missing or blank, ask two questions and carry on: who do you help, and what is this video about. Never fill a blank with a guess.
 

@@ -206,7 +206,7 @@ Each file is a complete instruction to paste, with a suggested schedule and a fi
 
 **Offer the competitor routine at the end of the first run.** Once the first run has shown its results and saved them, and only if Notion is linked and `Competitor routine` in `reference/config.md` is not `on`, ask once: "Want this to run every day by itself? It checks the accounts you chose each morning and saves their best videos to your Competitor Outliers list. It takes about five minutes to set up. Type: **set up my competitor routine**". It needs none of their own posts. If they say no or not now, drop it and do not ask again on later runs; they can type the phrase whenever they want. *Why offer it here: they have just seen what the research finds, so this is the moment a daily version means something.*
 
-The own-content routine is different: it waits until they have posted, and is set up in the data lesson ("set up my data"). Never offer that one here. A routine has nobody to ask, so it breaks videos down only when the person has already said yes to automatic breakdowns, and only up to their daily number. Both are written into the routine when it is set up.
+The own-content routine is different: it waits until they have posted, and is set up in the data lesson by the Content Analyst ("set up my data"). Never offer that one here. A routine has nobody to ask, so it breaks videos down only when the person has already said yes to automatic breakdowns, and only up to their daily number. Both are written into the routine when it is set up.
 
 Once the routines are running, Job 3 at the end of a pull mostly refreshes rows they already added. Jobs 1 and 2 do not change.
 

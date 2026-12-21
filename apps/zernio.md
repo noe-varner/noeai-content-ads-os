@@ -1,7 +1,7 @@
 # Connect Zernio
 
 ## What it is for
-Posts one video to several channels at once, and schedules it. Used by the Poster and by Trial Reels.
+Posts one video to several channels at once, and schedules it. Used by the Poster and by Trial Reels. It also gives the own-content routine your videos and their numbers, which your Content Analyst sets up and then reads from Notion.
 
 ## What you do
 
