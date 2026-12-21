@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3 (2026-12-21)
+
+- The Sandcastles connect step now gives the connector address, so you do not have to hunt for it.
+
 ## 0.7.2 (2026-12-21)
 
 - If you run ads, your Ideator now starts from them: it names the ad angles getting your cheapest results and puts ideas built on the winner at the top of your list. No ads yet? It says so in one line and carries on from your research as before.

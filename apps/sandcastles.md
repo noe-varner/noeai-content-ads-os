@@ -7,7 +7,7 @@ Sandcastles finds the videos. A second app, Apify, reads each one so it can be b
 
 ## What you do
 1. Make a Sandcastles account: https://sandcastles.ai/?ref=noe
-2. Open your AI app's settings, find **Connectors**, and add Sandcastles. If it is not in the list, Sandcastles shows its connector address in its own settings, under integrations; paste that in as a custom connector. Approve it in the browser.
+2. Open your AI app's settings, find **Connectors**, and add Sandcastles. If it is not in the list, add it as a custom connector. The address is `https://mcp.sandcastles.ai/`. Approve it in the browser.
 3. Come back and tell your agent it is done.
 
 You do not need to add anyone to your watchlist yourself. The watchlist is the list of accounts Sandcastles follows for you. Your Researcher asks you who to watch the first time it runs and adds them with your yes.
