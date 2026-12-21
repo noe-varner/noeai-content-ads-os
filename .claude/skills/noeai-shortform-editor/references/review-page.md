@@ -10,6 +10,8 @@ The person reviews each cut on one private web page instead of a bare file. The 
 - **Beats:** one label per visual change, shown under the strip (`[[0,"Hook"],[3.8,"Screenshot"],[9,"Step 1"]]`), so they can see where each part sits without scrubbing.
 - **Review copy:** the plain file `vN-review.mp4` in the video's `export/` folder, exported from ChatCut or, on the whole-edit-in-Edits path, from Edits. The page works the same on either. It is always exported first. The page is built from it, and it is what the person watches if the page can't be made.
 
+**Many clips on one page.** The Clipping Agent uses the same script for a different page: every rough cut from one long recording, each with Approve, Deny and a note box (`review_page.py --clips`, template `templates/clips-review-page.html`). How it is made and read back is in `noeai-clipping/references/review-page.md`. The page in this file is for one video you edited.
+
 ## 0. Can this chat make the page?
 
 Look at your tools for the artifact tools: `publish_files`, `declare_capabilities`, `read_declaration`, `get_artifact`, `db_list` and `db_write` (their names may carry a prefix such as `mcp__claude-artifacts__`; search your tools if you can't see them). If the tools offer a `guide`, read its `pages` topic once per chat before the first page.

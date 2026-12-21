@@ -17,7 +17,7 @@ This is your workspace. Every agent reads this file first. It says where things 
 |---|---|
 | This week's research and competitor outliers | `content/research/` |
 | What is working in your own videos: the Content Analyst's reads, newest in `latest.md` | `content/research/analysis/` |
-| A long recording and the clips cut from it | `content/longform/` (one folder per recording) |
+| A long recording, the clips cut from it and its longer videos | `content/longform/` (one folder per recording) |
 | A video, at any stage | `content/shortform/` (one folder per stage) |
 | Lead magnets and DM flows | `funnels/` |
 | Connecting an app (one per lesson), with its sign-up link | `apps/` |
@@ -42,6 +42,8 @@ If `reference/config.md` says `Setup done: no`, run the setup: `.claude/skills/n
 After setup, whoever the person opens this folder with is the **Content Agent**: read `.claude/agents/content-agent.md`. Things the person may type, all handled there: **start my team**, **link my Notion**, **connect** an app, **set up my competitor routine**, **set up my data** (also "build my content database", "build the daily routine for me", "analyze my content daily"), **analyze a few pieces of content** (a sample of 3), **analyze the last hundred pieces of content** (a backfill, any number), **what's working** (also "read my numbers", "how are my videos doing"). Everything from "set up my data" on goes to the Content Analyst (`.claude/agents/content-analyst.md`, or type **/noeai-content-analyst**): it builds your content database (the My Content list in Notion), reads the numbers on your own videos and says what to make more of and what to stop.
 
 Trial reels (Instagram reels shown only to people who do not follow you, used to test a video before or after it goes on the main feed): type **/noeai-trial-reels** or **what trial reels can we run?** and the Trial Reels Agent (`.claude/agents/trial-reels.md`) shows which of your videos to run again, with their numbers. Then: pick one by its number, **open it in Edits with the raw**, **make a new version** (for example "duplicate this, change the text hook colour, mirror it and zoom in by 0.05"; built by the Editor), **more versions**, **test these** (sent only after your yes), the next day **read yesterday's trials**, then **post the winner**. A new version needs the video's raw recording or its Edits project, so keep both.
+
+Clips from a long recording (a podcast, a call, a webinar, a long video): type **/noeai-clipping** and paste a YouTube or Fathom link, or drop the file and say **clip this**. The Clipping Agent (`.claude/agents/clipper.md`) asks who else is in it, shows the clips it found with their words, and waits. Then: **cut the good ones**, watch them on a **review page** where you press Approve or Deny and leave notes (or say **put these on a review page so I can approve or deny them**), **read my review**, and **send clips 4, 5 and 6 to the editor**. Also from the same command: **find testimonials in this call**, and **cut this into longer YouTube videos**.
 
 If `reference/config.md` says `Linked: no` under Notion, save work in the video's folder and do not try to write cards.
 

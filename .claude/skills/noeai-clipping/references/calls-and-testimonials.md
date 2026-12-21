@@ -15,7 +15,7 @@ Two kinds of recording with other people in them. Both follow the main steps in 
 
    If none of these works, the question can be the text hook instead, in the viewer's words. Say so on the candidate.
 4. **Check and score each answer** like any other candidate (`scoring.md`).
-5. **Label them Q1, Q2, Q3** in score order and keep the labels for the whole job. The person will refer to clips by these labels.
+5. **Label them Q1, Q2, Q3 in the order the questions were asked**, so Q4 is the fourth question on the call, and keep the labels for the whole job. Show the list sorted by score, with the label on every row. The person will refer to clips by these labels ("I like Q4, Q5 and Q6", or just "clips 4, 5 and 6"). A question that failed a check keeps its number and is listed at the bottom; never renumber to close the gap. *Why: a label that follows the call can be checked against the recording, and one that never moves means the same clip an hour later.*
 
 The talk before the questions is clipped the normal way (step 5 of `SKILL.md`).
 
@@ -38,7 +38,7 @@ Previews in `clips/` still show all of this, which is fine: they stay on the per
 
 ## Testimonials
 
-A testimonial is a customer saying, in their own words, what changed for them. You find them when the person asks ("pull the testimonials", "find the wins in this call") or when you hear one while clipping.
+A testimonial is a customer saying, in their own words, what changed for them. It is social proof: evidence from someone other than the person that what they sell works. People use it in posts and in ads. You find them when the person asks ("find testimonials in this call", "pull the testimonials", "find the wins in this call", "find social proof in this call") or when you hear one while clipping. It is the same command and the same steps as clipping; label them T1, T2, T3.
 
 ### Find them
 
@@ -69,8 +69,8 @@ For each, write down: who said it (mark it "not sure" if you are not), the exact
 
 1. In `candidates.md`, each testimonial gets a line: `Permission: needed` and the use it is needed for.
 2. Tell the person plainly, by name: "Before any of these is used, [name] has to say yes. Want a short message you can send them?" If they want one, write it in their voice (`reference/voice.md`): what the clip is, where it would be used, and that saying no is fine. The person sends it. You never contact anyone.
-3. You may cut a **preview** into the recording's `clips/` folder so the person can watch it and show it to the customer.
-4. **No video folder and no card until the person tells you the customer said yes.** Then write `Permission: yes, [date], for [use], as told by [the person]` in `candidates.md`, and carry on with step 9 of `SKILL.md`. *Why: a card in the pipeline looks ready to everyone downstream. Keeping it out until the yes means nothing can be posted by mistake.*
+3. You may cut a **preview** into the recording's `clips/` folder so the person can watch it and show it to the customer. Testimonials still waiting for a yes may go on a review page only as a file on the person's computer (`review-page.md`, section 6), never on the online one.
+4. **No video folder and no card until the person tells you the customer said yes.** Then write `Permission: yes, [date], for [use], as told by [the person]` in `candidates.md`, and carry on with steps 9 and 10 of `SKILL.md`. *Why: a card in the pipeline looks ready to everyone downstream. Keeping it out until the yes means nothing can be posted by mistake.*
 5. If the customer says no, write that down and leave the preview out of every list from then on.
 
 ### Where a testimonial goes
@@ -81,3 +81,5 @@ A testimonial is a proof clip (`scoring.md`). It usually does more with people w
 - **As an ad:** that is the ads team's job, and organic and ads are kept separate. Tell the person the file's location and that the **Ad Creator** takes it from there. Do not write to the Ad Pipeline. The customer's yes has to cover ads.
 
 Whatever the use: the result is told as that customer's result. Never cut or caption it so it reads as what any buyer will get.
+
+**Never attach an income claim to a testimonial.** Not in the cut, not in a text hook, not in a title, not in the note to the Ad Creator. "Sam made 10k with this" is Sam's story only if Sam said it, with how long it took and what Sam already had, kept inside the cut. "You can make 10k too" is a promise, and it is never written.

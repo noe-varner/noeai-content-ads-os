@@ -23,6 +23,19 @@ Options (the person asked for "three options" of one graphic):
       --options-label "The title card at 0:12"
   The page then shows them side by side, numbered, each with a "Pick option N" button.
 
+Many clips on one page (the Clipping Agent's Approve / Deny page):
+  python3 review_page.py --clips "<recording folder>/clips/review/clips.json" \
+      --out "<recording folder>/clips/review/page" --title "<recording title>" \
+      --sub "6 rough cuts" --key <recording folder name>-clips --config reference/config.md
+  clips.json is a list, in the order the person should see them. Each entry:
+    {"id": "q4", "label": "Q4", "title": "...", "file": "<the rough cut>", "words": "<what is said>",
+     "times": "0:41:12 to 0:41:58", "why": "...", "heads_up": "...", "score": "62 of 80", "round": 1}
+  "id", "label", "title" and "file" are needed; "file" may be written from the folder clips.json is in.
+  It writes <out>/page-1/ (and page-2/ ... when the clips do not fit one page): index.html plus a small
+  copy of every clip. The rough cuts themselves are never changed. Add --local for a page that opens
+  from the computer with no size limit (decisions are then copied into the chat, not saved).
+  How it is published and read back: noeai-clipping/references/review-page.md.
+
 Publish those files with the publish_files tool (see references/review-page.md).
 It never changes the input video. It runs on plain Python 3 on a Mac: it uses ffmpeg when it is
 installed, and the Mac's own avconvert when it is not.
@@ -33,6 +46,12 @@ from pathlib import Path
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "review-page.html"
 MAX_MB = 30.0          # one published file must stay under 32 MiB (about 33.5 MB); 30 leaves room
 MAX_SECONDS = 240      # past this the copy gets too blurry to judge an edit; use the plain review file
+CLIPS_TEMPLATE = TEMPLATE.parent / "clips-review-page.html"
+PAGE_MAX_MB = 58.0     # every file sent in one publish call must fit in 64 MiB together; 58 leaves room
+MAX_PAGES = 3          # more pages than this is more links than anyone wants: use --local instead
+CLIP_AUDIO_KBPS = 64
+CLIP_FLOOR_KBPS = 150  # picture kilobits a second below which a clip is too blurry even to judge a moment
+CLIP_FAIR_KBPS = 450   # what a page is planned at; pages are split so clips stay about this sharp
 DEFAULT_ACCENT = "#1d6fd8"
 SYSTEM_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 
@@ -241,20 +260,217 @@ def compress(src, dst, dur, w, ffmpeg, avconvert):
     sys.exit("no ffmpeg or avconvert on this computer and the video is over the size limit; use the plain review file instead")
 
 
+# ---------------------------------------------------------------- many clips on one page
+
+def find_ffmpeg():
+    """ffmpeg on this computer, or in the private tools folder the noeai-transcribe skill makes."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    for sub in ("bin", "Scripts"):
+        for name in ("ffmpeg", "ffmpeg.exe"):
+            local = Path.home() / ".noeai-tools" / "venv" / sub / name
+            if local.exists():
+                return str(local)
+    return None
+
+
+def clip_facts(ffmpeg, path):
+    """(seconds, width, height) read from ffmpeg's own report. Width and height are 0 for sound only."""
+    report = subprocess.run([ffmpeg, "-hide_banner", "-i", str(path)], capture_output=True, text=True, errors="replace").stderr
+    dur = 0.0
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", report)
+    if m:
+        dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    w = h = 0
+    for line in report.splitlines():
+        if "Video:" in line and "attached pic" not in line:
+            found = re.search(r"(\d{2,5})x(\d{2,5})", line)
+            if found:
+                w, h = int(found.group(1)), int(found.group(2))
+                break
+    return dur, w, h
+
+
+def encode_clip(ffmpeg, src, dst, kbps, w, h):
+    """A small copy of one clip for the page. kbps is the most the picture may use."""
+    cmd = [ffmpeg, "-v", "error", "-y", "-i", str(src)]
+    if w and h:
+        side = 720 if kbps >= 900 else 540 if kbps >= 400 else 360      # the shorter side of the picture
+        scale = (f"scale=-2:'trunc(min(ih,{side})/2)*2'" if w >= h else f"scale='trunc(min(iw,{side})/2)*2':-2")
+        cmd += ["-vf", scale + ",format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+                "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k"]
+    else:
+        cmd += ["-vn"]
+    cmd += ["-c:a", "aac", "-b:a", f"{CLIP_AUDIO_KBPS}k", "-movflags", "+faststart", str(dst)]
+    r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    if r.returncode != 0 or not dst.exists() or dst.stat().st_size < 500:
+        sys.exit(f"could not make the page copy of {src.name}\n{r.stderr[-600:]}")
+
+
+def clips_mode(a):
+    ffmpeg = find_ffmpeg()
+    if not ffmpeg:
+        sys.exit("the program that cuts video (ffmpeg) is not on this computer, so the page copies cannot be made; "
+                 "give the person the rough cuts as files instead")
+    listing = Path(a.clips).expanduser().resolve()
+    try:
+        clips = json.loads(listing.read_text())
+    except (OSError, ValueError) as e:
+        sys.exit(f"could not read {listing}: {e}")
+    if not isinstance(clips, list) or not clips:
+        sys.exit("--clips must be a JSON list with at least one clip")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.key):
+        sys.exit("--key may use letters, digits, dots, dashes and underscores only")
+    seen = set()
+    for c in clips:
+        if not isinstance(c, dict):
+            sys.exit("every clip is an object: {\"id\": ..., \"label\": ..., \"title\": ..., \"file\": ...}")
+        missing = [f for f in ("id", "label", "title", "file") if not str(c.get(f) or "").strip()]
+        if missing:
+            sys.exit(f"clip {c.get('id', '?')}: missing {', '.join(missing)}")
+        c["id"] = str(c["id"]).strip().lower()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", c["id"]) or c["id"] == "review":
+            sys.exit(f"clip id {c['id']!r}: small letters, digits and dashes only, for example q4 or l1")
+        if c["id"] in seen:
+            sys.exit(f"clip id {c['id']} is used twice")
+        seen.add(c["id"])
+        src = Path(str(c["file"])).expanduser()
+        src = src if src.is_absolute() else listing.parent / src
+        if not src.exists():
+            sys.exit(f"clip {c['id']}: no file at {src}")
+        c["_src"] = src.resolve()
+        c["_dur"], c["_w"], c["_h"] = clip_facts(ffmpeg, c["_src"])
+        if c["_dur"] <= 0:
+            sys.exit(f"clip {c['id']}: could not read its length")
+        try:
+            c["round"] = max(1, int(c.get("round") or 1))
+        except (TypeError, ValueError):
+            sys.exit(f"clip {c['id']}: round must be a whole number")
+
+    out = Path(a.out).expanduser().resolve()
+    if any(out == c["_src"].parent for c in clips):
+        sys.exit("--out must be its own folder, not the folder that holds the rough cuts")
+
+    # Which clips go on which page. A local page has no size limit, so everything goes on one.
+    left_off, pages = [], []
+    if a.local:
+        pages = [list(clips)]
+    else:
+        fair = lambda c: c["_dur"] * (CLIP_FAIR_KBPS + CLIP_AUDIO_KBPS) / 8000        # megabytes at a fair sharpness
+        least = lambda c: c["_dur"] * (CLIP_FLOOR_KBPS + CLIP_AUDIO_KBPS) / 8000
+        for c in clips:
+            if least(c) > MAX_MB:
+                left_off.append({"id": c["id"], "label": c["label"], "file": str(c["_src"]),
+                                 "why": f"{c['_dur'] / 60:.0f} minutes is too long for one page file"})
+                continue
+            size = min(fair(c), MAX_MB)
+            if pages and sum(min(fair(x), MAX_MB) for x in pages[-1]) + size <= PAGE_MAX_MB:
+                pages[-1].append(c)
+            else:
+                pages.append([c])
+        if len(pages) > MAX_PAGES:
+            sys.exit(f"these clips need {len(pages)} pages, which is too many links. Run again with --local: "
+                     "one page that opens from this computer, with the decisions copied into the chat")
+        if not pages:
+            sys.exit("every clip is too long for a page; give the person the files instead: "
+                     + ", ".join(x["file"] for x in left_off))
+
+    accent, on_accent, font = editing_style(a.config)
+    accent = accent or DEFAULT_ACCENT
+    on_accent = on_accent or readable_on(accent)
+    if on_accent.lower() == accent.lower():
+        on_accent = readable_on(accent)
+    font_import = f"@import url('https://fonts.googleapis.com/css2?family={font.replace(' ', '+')}:wght@400;600;800&display=swap');" if font else ""
+    font_stack = f'"{font}", {SYSTEM_FONT}' if font else SYSTEM_FONT
+    template = CLIPS_TEMPLATE.read_text()
+    made = r"clip-[a-z0-9-]+-r\d+\.(mp4|m4a)"
+
+    report = []
+    for n, group in enumerate(pages, 1):
+        folder = out / f"page-{n}"
+        folder.mkdir(parents=True, exist_ok=True)
+        names = {c["id"]: f"clip-{c['id']}-r{c['round']}." + ("mp4" if c["_w"] else "m4a") for c in group}
+        old = sorted(p.name for p in folder.iterdir() if re.fullmatch(made, p.name))
+        for name in old:
+            (folder / name).unlink()
+        total = sum(c["_dur"] for c in group)
+        kbps = 2500 if a.local else int(min(1400, PAGE_MAX_MB * 8000 / total - CLIP_AUDIO_KBPS))
+        for attempt in range(4):
+            for c in group:
+                mine = kbps if a.local else int(min(kbps, MAX_MB * 8000 / c["_dur"] - CLIP_AUDIO_KBPS))
+                encode_clip(ffmpeg, c["_src"], folder / names[c["id"]], max(CLIP_FLOOR_KBPS, mine), c["_w"], c["_h"])
+            sizes = [size_mb(folder / names[c["id"]]) for c in group]
+            if a.local or (max(sizes) <= MAX_MB and sum(sizes) <= PAGE_MAX_MB):
+                break
+            kbps = max(CLIP_FLOOR_KBPS, int(kbps * 0.7))
+        else:
+            sys.exit(f"page {n} could not be brought under the size limit; run again with --local")
+
+        data = {"key": a.key, "page": n, "pages": len(pages), "note": " ".join(a.note.split()), "local": bool(a.local),
+                "clips": [{"id": c["id"], "label": str(c["label"]).strip(), "title": str(c["title"]).strip(),
+                           "src": names[c["id"]], "kind": "clip" if c["_w"] else "sound",
+                           "aspect": round(c["_w"] / c["_h"], 4) if c["_w"] and c["_h"] else 0,
+                           "seconds": round(c["_dur"], 1), "round": c["round"],
+                           **{k: str(c.get(k) or "").strip() for k in ("times", "words", "why", "heads_up", "score")}}
+                          for c in group]}
+        count = f"{len(group)} clip{'s' if len(group) != 1 else ''}"
+        sub = a.sub or count
+        if len(pages) > 1:
+            sub += f" · page {n} of {len(pages)} ({', '.join(str(c['label']) for c in group)})"
+        fill = {
+            "{{TITLE}}": html.escape(f"{a.title} clips review"),
+            "{{H1}}": html.escape(a.title),
+            "{{SUB}}": html.escape(sub),
+            "{{DATA}}": js(data),
+            "{{ACCENT}}": accent,
+            "{{ON_ACCENT}}": on_accent,
+            "{{FONT_IMPORT}}": font_import,
+            "{{FONT_STACK}}": font_stack,
+        }
+        found = set(re.findall(r"\{\{[A-Z0-9_]+\}\}", template))
+        if found != set(fill):
+            sys.exit(f"template placeholders {sorted(found)} don't match what the script fills {sorted(fill)}")
+        (folder / "index.html").write_text(re.sub(r"\{\{[A-Z0-9_]+\}\}", lambda m: fill[m.group(0)], template))
+        files = ["index.html"] + [names[c["id"]] for c in group]
+        report.append({"page": n, "out": str(folder), "files": files, "clips": [c["id"] for c in group],
+                       "mb": round(sum(sizes), 1), "largest_file_mb": round(max(sizes), 1), "picture_kbps": kbps,
+                       "remove_on_republish": [x for x in old if x not in files]})
+
+    print(json.dumps({
+        "mode": "clips", "local": bool(a.local), "pages": report, "left_off": left_off,
+        "open": str(out / "page-1" / "index.html") if a.local else None,
+        "colours": "theirs" if accent != DEFAULT_ACCENT else "plain", "font": font or "plain", "key": a.key,
+    }))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--video", required=True, help="the review export for this version")
+    ap.add_argument("--clips", default="", metavar="JSON",
+                    help="many clips on one page with Approve, Deny and a note each: the path to clips.json "
+                         "(see the top of this file). Not used with --video")
+    ap.add_argument("--note", default="", help="with --clips: the one thing to know before watching, one sentence")
+    ap.add_argument("--local", action="store_true",
+                    help="with --clips: a page that opens from this computer, with no size limit and nothing saved online")
+    ap.add_argument("--video", default="", help="the review export for this version")
     ap.add_argument("--out", required=True, help="folder for the page files, e.g. <video folder>/export/review-page")
     ap.add_argument("--title", required=True, help="the card's title")
-    ap.add_argument("--sub", required=True, help="one line: the version and what changed")
+    ap.add_argument("--sub", default="", help="one line: the version and what changed")
     ap.add_argument("--key", required=True, help="a name for this video on the page, e.g. <video folder name>-hook1")
-    ap.add_argument("--version", required=True, type=int)
+    ap.add_argument("--version", type=int, default=0)
     ap.add_argument("--beats", default="[]", help='JSON list of [seconds, "label"], one per visual change')
     ap.add_argument("--config", default="", help="path to reference/config.md, for the person's colours and font")
     ap.add_argument("--options", nargs="+", default=[], metavar="FILE",
                     help="2 to 5 options of ONE graphic for the person to pick from (clips or stills), in order 1, 2, 3")
     ap.add_argument("--options-label", default="", help='what the options are, e.g. "The title card at 0:12"')
     a = ap.parse_args()
+
+    if a.clips:
+        if a.video or a.options:
+            sys.exit("--clips makes the many-clips page; leave out --video and --options")
+        return clips_mode(a)
+    if not a.video or not a.sub or not a.version:
+        sys.exit("--video, --sub and --version are needed (or --clips for the many-clips page)")
 
     src = Path(a.video).expanduser().resolve()
     if not src.exists():

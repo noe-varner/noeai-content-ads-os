@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A review page for several rough-cut clips from one long recording. Watch each clip, read its words, press Approve or Deny, and leave a note such as 'clip off the ends'. The decisions are saved for the Clipping Agent to read.">
+<style>
+/* Many clips, one page: watch, Approve or Deny, leave a note.
+   LAYOUT: one card per clip; on a wide screen the player sits left of the words and the buttons.
+   COLOUR: neutral greys; --accent and --on-accent are the only brand colours, filled in by
+   scripts/review_page.py from the person's own editing style (or a plain blue when they have none).
+   Green and red mean approve and deny only. */
+{{FONT_IMPORT}}
+:root{
+  --bg:#f5f6f7; --card:#ffffff; --ink:#17191c; --mute:#646a73; --line:#dfe2e6; --ok:#1f8a5b; --no:#b83b3b;
+  --accent:{{ACCENT}}; --on-accent:{{ON_ACCENT}};
+  --font:{{FONT_STACK}};
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101214; --card:#1a1d21; --ink:#f1f3f5; --mute:#9aa1ab; --line:#2c3138; --ok:#3fbf86; --no:#e2716f; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101214; --card:#1a1d21; --ink:#f1f3f5; --mute:#9aa1ab; --line:#2c3138; --ok:#3fbf86; --no:#e2716f; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(4vw,16px) 48px}
+h1{font-size:22px;line-height:1.15;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.know{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;margin:6px 0 10px;border-bottom:1px solid var(--line);display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.status{color:var(--mute);font-size:14px;margin:0}
+.clips{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.clip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.clip.tall{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.clip[data-d="approve"]{border-left-color:var(--ok)}
+.clip[data-d="deny"]{border-left-color:var(--no)}
+.clip video{width:100%;background:#000;border-radius:10px;display:block}
+.clip video.sound{aspect-ratio:auto;height:54px;background:transparent}
+.head{display:flex;gap:8px 10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+.label{font-weight:800;font-size:15px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+h2{font-size:17px;line-height:1.25;margin:0;font-weight:700}
+.meta{color:var(--mute);font-size:13px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.words{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:11em;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);margin:0 0 8px}
+.line{font-size:14px;margin:0 0 6px}
+.line b{font-weight:700}
+.row{display:flex;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+button{font:600 15px var(--font);min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.yes[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+button.nope[aria-pressed="true"]{background:var(--no);border-color:var(--no);color:#fff}
+label.nl{font-weight:700;font-size:14px;display:block;margin:0 0 4px}
+textarea{width:100%;min-height:58px;font:16px/1.4 var(--font);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tag{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tag.ok{color:var(--ok);font-weight:700}
+.done{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+.done p{margin:0 0 8px}
+#copyBox{display:none;margin-top:8px;min-height:120px}
+@media(max-width:720px){.clip,.clip.tall{grid-template-columns:minmax(0,1fr)}.clip.tall video{max-height:60vh;width:auto;max-width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>{{H1}}</h1>
+  <p class="sub">{{SUB}}</p>
+  <p class="sub">These are rough cuts: the moment as it was said, so you can judge it. No captions, no clean-up, no vertical framing yet. The ones you approve go to your Editor.</p>
+  <div id="know"></div>
+  <div class="bar"><span class="count" id="count"></span><p class="status" id="msg"></p></div>
+  <ul class="clips" id="clips"></ul>
+  <div class="done">
+    <p><b>Finished?</b> <span id="doneHint">Go back to the chat and type <b>read my review</b>.</span></p>
+    <button class="pri" id="copy">Copy my decisions</button>
+    <textarea id="copyBox" readonly aria-label="Your decisions, to copy"></textarea>
+  </div>
+</div>
+<script>
+{
+const PAGE = {{DATA}};   // {key, page, pages, note, local, clips:[{id,label,title,src,kind,aspect,seconds,times,words,why,heads_up,score,round}]}
+const CLIPS = PAGE.clips, LS = 'clips-review:' + PAGE.key;
+const msg = document.getElementById('msg'), count = document.getElementById('count'), box = document.getElementById('clips');
+const state = {};            // id -> {decision:'approve'|'deny'|'', note, applied}
+CLIPS.forEach(c => state[c.id] = { decision: '', note: '', applied: 0 });
+let db = null, loaded = false;
+const dirty = new Set(), timers = {}, busy = new Set(), sent = {};
+const secs = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m ? m + ' min ' + (s % 60) + ' s' : s + ' s'; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+if (PAGE.note) { const k = el('p', 'know'); k.append(el('b', '', 'One thing to know before you watch: '), PAGE.note); document.getElementById('know').append(k); }
+if (PAGE.local) document.getElementById('doneHint').innerHTML = 'This page is a file on your computer, so it cannot save for your agent. Press the button, then paste what it copies into the chat.';
+
+for (const c of CLIPS) {
+  const li = el('li', 'clip' + (c.aspect && c.aspect < 1 ? ' tall' : '')); li.id = 'clip-' + c.id;
+  const left = el('div');
+  const v = el('video', c.kind === 'sound' ? 'sound' : ''); v.src = c.src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+  if (c.kind !== 'sound' && c.aspect) v.style.aspectRatio = String(c.aspect);
+  v.addEventListener('play', () => document.querySelectorAll('.clip video').forEach(o => { if (o !== v) o.pause(); }));
+  v.addEventListener('error', () => { left.append(el('span', 'tag', 'This clip did not load. Tell your Clipping Agent in chat.')); });
+  left.append(v);
+  const right = el('div');
+  const head = el('div', 'head'); head.append(el('span', 'label', c.label), el('h2', '', c.title), el('span', 'chip state', 'To review'));
+  const bits = [secs(c.seconds)]; if (c.times) bits.push(c.times); if (c.score) bits.push('Score ' + c.score); if (c.round > 1) bits.push('Round ' + c.round);
+  right.append(head, el('p', 'meta', bits.join(' · ')));
+  if (c.words) right.append(el('div', 'words', c.words));
+  if (c.why) { const p = el('p', 'line'); p.append(el('b', '', 'Why: '), c.why); right.append(p); }
+  if (c.heads_up) { const p = el('p', 'line'); p.append(el('b', '', 'Heads up: '), c.heads_up); right.append(p); }
+  const row = el('div', 'row');
+  const yes = el('button', 'yes', 'Approve'), nope = el('button', 'nope', 'Deny');
+  yes.type = nope.type = 'button'; yes.setAttribute('aria-pressed', 'false'); nope.setAttribute('aria-pressed', 'false');
+  yes.onclick = () => decide(c.id, 'approve'); nope.onclick = () => decide(c.id, 'deny');
+  row.append(yes, nope);
+  const lab = el('label', 'nl', 'Note for ' + c.label + ' (optional)'); lab.htmlFor = 'note-' + c.id;
+  const ta = el('textarea'); ta.id = 'note-' + c.id; ta.placeholder = 'What should change? For example: clip off the ends';
+  ta.addEventListener('input', () => { const s = state[c.id]; if (ta.value === s.note) return; s.note = ta.value; s.applied = 0; touch(c.id, 800); paint(c.id); });
+  right.append(row, lab, ta, el('span', 'tag applied', ''), el('span', 'tag sent', ''));
+  li.append(left, right); box.append(li);
+}
+
+function paint(id) {
+  const s = state[id], card = document.getElementById('clip-' + id); if (!card) return;
+  card.dataset.d = s.decision;
+  const st = card.querySelector('.state');
+  st.textContent = s.decision === 'approve' ? 'Approved' : s.decision === 'deny' ? 'Denied' : 'To review';
+  st.className = 'chip state' + (s.decision === 'approve' ? ' ok' : '');
+  card.querySelector('.yes').setAttribute('aria-pressed', String(s.decision === 'approve'));
+  card.querySelector('.nope').setAttribute('aria-pressed', String(s.decision === 'deny'));
+  const ta = card.querySelector('textarea'); if (document.activeElement !== ta && ta.value !== s.note) ta.value = s.note;
+  const ap = card.querySelector('.applied'); ap.className = 'tag applied' + (s.applied ? ' ok' : '');
+  ap.textContent = s.applied && s.note ? 'Your note was applied in round ' + s.applied + '. Watch it again.' : '';
+  card.querySelector('.sent').textContent = sent[id] || '';
+  let a = 0, d = 0; CLIPS.forEach(c => { if (state[c.id].decision === 'approve') a++; else if (state[c.id].decision === 'deny') d++; });
+  count.textContent = a + ' approved · ' + d + ' denied · ' + (CLIPS.length - a - d) + ' to go' + (PAGE.pages > 1 ? ' · page ' + PAGE.page + ' of ' + PAGE.pages : '');
+}
+function decide(id, d) { const s = state[id]; s.decision = s.decision === d ? '' : d; paint(id); touch(id, 0); }
+function keepLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+function touch(id, wait) {
+  dirty.add(id); keepLocal();
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => save(id), wait);
+}
+async function save(id) {
+  if (!db) { dirty.delete(id); msg.textContent = PAGE.local ? 'Kept on this screen. Press "Copy my decisions" when you finish.' : 'Kept on this screen only. Press "Copy my decisions" and paste it in the chat, or open the page signed in to Claude.'; return; }
+  if (!loaded) { msg.textContent = 'Saving once your earlier decisions finish loading…'; return; }
+  if (busy.has(id)) { timers[id] = setTimeout(() => save(id), 400); return; }
+  busy.add(id);
+  const c = CLIPS.find(x => x.id === id), s = state[id], wrote = JSON.stringify([s.decision, s.note]);
+  try {
+    await db.doc('decisions/' + id).set({ decision: s.decision, note: s.note, applied: s.applied || 0, label: c.label, title: c.title, round: c.round, updated: new Date().toISOString() });
+    if (JSON.stringify([state[id].decision, state[id].note]) === wrote) dirty.delete(id); else touch(id, 0);
+    if (!dirty.size) msg.textContent = 'Saved.';
+  } catch (e) {
+    msg.textContent = 'Could not save, trying again. If this stays, press "Copy my decisions" and paste it in the chat.';
+    timers[id] = setTimeout(() => save(id), 4000);
+  } finally { busy.delete(id); }
+}
+function decisionsText() {
+  return CLIPS.map(c => { const s = state[c.id]; return c.label + ' (' + c.id + '): ' + (s.decision || 'no decision') + (s.note.trim() ? ' | note: ' + s.note.trim() : ''); }).join('\n');
+}
+document.getElementById('copy').onclick = async () => {
+  const text = 'My review' + (PAGE.pages > 1 ? ', page ' + PAGE.page + ' of ' + PAGE.pages : '') + ':\n' + decisionsText();
+  const boxEl = document.getElementById('copyBox');
+  try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied. Paste it in the chat with your Clipping Agent.'; }
+  catch (e) { boxEl.style.display = 'block'; boxEl.value = text; boxEl.focus(); boxEl.select(); msg.textContent = 'Select the text in the box at the bottom, copy it, and paste it in the chat.'; }
+};
+// What was kept on this screen last time (also the only memory when the page is a local file).
+try { const old = JSON.parse(localStorage.getItem(LS) || '{}'); for (const id in old) if (state[id]) { const o = old[id] || {}; state[id].decision = o.decision === 'approve' || o.decision === 'deny' ? o.decision : ''; state[id].note = typeof o.note === 'string' ? o.note : ''; } } catch (e) {}
+CLIPS.forEach(c => paint(c.id));
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    db = await window.claude.use('db'); if (!db) return;
+    const timer = setTimeout(() => { msg.textContent = 'Your earlier decisions are slow to load. You can still decide.'; }, 10000);
+    db.collection('decisions').onSnapshot(snap => {
+      clearTimeout(timer);
+      const first = !loaded; loaded = true;
+      const seen = new Set();
+      for (const d of snap.docs) {
+        const id = d.id, x = d.data(); seen.add(id);
+        if (!state[id] || dirty.has(id)) continue;      // never write over something typed and not yet saved
+        state[id].decision = x.decision === 'approve' || x.decision === 'deny' ? x.decision : '';
+        state[id].note = typeof x.note === 'string' ? x.note : '';
+        state[id].applied = Number(x.applied) || 0;
+        paint(id);
+      }
+      if (first) {                                        // decisions made on this screen before the page could save
+        for (const c of CLIPS) { const s = state[c.id]; if (!seen.has(c.id) && (s.decision || s.note)) dirty.add(c.id); }
+        for (const id of [...dirty]) save(id);
+      }
+      keepLocal();
+    }, () => { clearTimeout(timer); msg.textContent = 'Could not load saved decisions. Press "Copy my decisions" when you finish and paste it in the chat.'; });
+    // The Clipping Agent writes status/<clip id> with a few words, for example "Sent to the Editor".
+    db.collection('status').onSnapshot(snap => {
+      for (const d of snap.docs) { const x = d.data(); sent[d.id] = String((x && x.text) || ''); if (state[d.id]) paint(d.id); }
+    }, () => {});
+  } catch (e) { msg.textContent = 'Decisions are kept on this screen only. Press "Copy my decisions" when you finish.'; }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

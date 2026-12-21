@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.0 (2026-12-21)
+
+- New in clipping: a review page. After the rough cuts, your clips land on one page where you watch each one, press Approve or Deny and leave a note. Type "read my review" and your notes are applied. You can also ask "put these on a review page so I can approve or deny them".
+- "send clips 4, 5 and 6 to the editor" now works, and applies your notes first. On a call, Q4 means the fourth question asked.
+- "cut this into longer YouTube videos" is now a real job: you get a list of stretches that stand on their own, and the ones you pick are cut for YouTube.
+- "find testimonials in this call" runs from the same command. Other people's words still need their OK before you use them.
+- Run /noeai-clipping with no link and it offers recordings you already have that are not clipped yet.
+- If a Fathom link cannot be downloaded, it tells you to download the call from Fathom and drop the file in.
+
 ## 0.15.0 (2026-12-21)
 
 - Fixed: `/noeai-trial-reels` now goes straight to a list of your videos worth running again as trial reels, with the numbers and the reason for each. "what trial reels can we run?" does the same.

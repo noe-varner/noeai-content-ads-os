@@ -152,4 +152,4 @@ Install or download only after a yes, one thing at a time, as step 4 of `noeai-m
 All three run with plain Python 3 on a Mac, no other installs (macOS offers Apple's free Command Line Tools the first time anyone runs `python3`). All three are optional: each step says what to do by hand.
 - `scripts/cut_plan.py`: the dead-space cut plan and its own check.
 - `scripts/music_check.py`: proves the final has music and the no-music version doesn't.
-- `scripts/review_page.py`: builds the review page's files from the review copy and `templates/review-page.html`, with the options of a graphic when you pass `--options`. Without Python, use the plain review file (step 7).
+- `scripts/review_page.py`: builds the review page's files from the review copy and `templates/review-page.html`, with the options of a graphic when you pass `--options`. With `--clips` it builds the Clipping Agent's page instead (many rough cuts, each with Approve, Deny and a note), from `templates/clips-review-page.html`. Without Python, use the plain review file (step 7).

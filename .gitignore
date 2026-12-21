@@ -6,6 +6,7 @@ __pycache__/
 # Your recordings are large; keep them out of any repo you make from this folder
 content/longform/*/source/
 content/longform/*/clips/
+content/longform/*/videos/
 
 # Copies kept by noeai-update before it replaces a file
 .noeai-backup/

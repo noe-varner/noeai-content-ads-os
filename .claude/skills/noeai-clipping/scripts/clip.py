@@ -28,9 +28,17 @@ Helpers for cutting short clips out of a long recording, on this computer.
   python3 clip.py frames "<file>" --at 12:40,31:05 --out-dir <folder>
       One still picture per time, to see who and what is on screen.
 
-  python3 clip.py cut "<file>" --ranges 12:31.2-13:04.8 --out <folder>/raw/clip.mp4
+  python3 clip.py cut "<file>" --ranges 12:31.2-13:04.8 --out <folder>/clips/rough/q4-name.mp4
       Cuts the range (or several ranges, joined in the order given) into a new
-      file. The recording itself is never changed.
+      file. The recording itself is never changed. Add --wide for a longer video:
+      the picture is fitted into a 16:9 frame (bars are added, nothing is cropped).
+
+  python3 clip.py pending --longform content/longform
+      Recordings already in the workspace that have not been clipped yet.
+
+  python3 clip.py review-page --clips <folder>/clips/review/clips.json --out <folder>/clips/review/page ...
+      Builds the Approve / Deny review page for the rough cuts. It runs the
+      Editor skill's review_page.py in its many-clips mode; same options.
 
 Every command ends with one line of JSON, so the agent can read the result.
 Standard library only. It borrows the tools folder and the tool checks from the
@@ -51,7 +59,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TRANSCRIBE_PY = os.path.normpath(os.path.join(
     HERE, "..", "..", "noeai-transcribe", "scripts", "transcribe.py"))
 
+REVIEW_PAGE_PY = os.path.normpath(os.path.join(
+    HERE, "..", "..", "noeai-shortform-editor", "scripts", "review_page.py"))
+
 AUDIO_EXTS = (".mp3", ".m4a", ".wav", ".aac", ".ogg", ".opus", ".flac", ".aiff", ".aif")
+
+# Said word for word when a Fathom share link cannot be read or downloaded.
+FATHOM_SAY = ("I could not download that Fathom link. In Fathom, open the call, choose Download, "
+              "and drop the file here.")
+
+
+def is_fathom(url):
+    return bool(re.search(r"https?://([\w-]+\.)*fathom\.video/", url or "", re.I))
 
 
 def finish(payload, code=0):
@@ -233,8 +252,8 @@ def read_link(ytdlp, url):
     if info is None:
         finish({"ok": False,
                 "error": "needs_login" if T.login_hint(err) else "link_not_readable",
-                "detail": (err or "").strip()[-400:],
-                "say": "This link could not be read from this computer."}, 1)
+                "detail": (err or "").strip()[-400:], "fathom": is_fathom(url),
+                "say": FATHOM_SAY if is_fathom(url) else "This link could not be read from this computer."}, 1)
     return info
 
 
@@ -275,15 +294,82 @@ def cmd_fetch(args):
     if result.returncode != 0:
         finish({"ok": False,
                 "error": "needs_login" if T.login_hint(result.stderr) else "download_failed",
-                "detail": (result.stderr or "").strip()[-400:],
-                "say": "The video could not be downloaded to this computer."}, 1)
+                "detail": (result.stderr or "").strip()[-400:], "fathom": is_fathom(url),
+                "say": FATHOM_SAY if is_fathom(url)
+                else "The video could not be downloaded to this computer."}, 1)
     for name in sorted(os.listdir(args.out_dir)):
         if name.startswith(slug + ".") and not name.endswith((".part", ".ytdl")):
             payload = link_summary(info)
             payload.update({"ok": True, "file": os.path.join(args.out_dir, name)})
             finish(payload)
-    finish({"ok": False, "error": "download_failed",
-            "say": "The download finished but no file was found."}, 1)
+    finish({"ok": False, "error": "download_failed", "fathom": is_fathom(url),
+            "say": FATHOM_SAY if is_fathom(url) else "The download finished but no file was found."}, 1)
+
+
+# ---------------------------------------------------------------- recordings already here
+
+def cmd_pending(args):
+    """Recordings in content/longform/ that have no candidates.md yet, newest first."""
+    root = os.path.abspath(os.path.expanduser(args.longform))
+    if not os.path.isdir(root):
+        finish({"ok": True, "not_clipped": [], "clipped": [], "note": "There is no long-form folder yet."})
+    not_clipped, clipped = [], []
+    for name in sorted(os.listdir(root)):
+        path = os.path.join(root, name)
+        if name.startswith("."):
+            continue
+        if os.path.isfile(path):
+            if name.lower().endswith(T.MEDIA_EXTS):      # a recording dropped straight into the folder
+                not_clipped.append({"name": os.path.splitext(name)[0], "date": file_day(path),
+                                    "date_from": "the day the file was saved", "file": path, "folder": None})
+            continue
+        source = os.path.join(path, "source")
+        files = []
+        if os.path.isdir(source):
+            files = sorted(os.path.join(source, f) for f in os.listdir(source)
+                           if f.lower().endswith(T.MEDIA_EXTS) and not f.startswith("."))
+        named = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", name)
+        entry = {"name": (named.group(2) if named else name).replace("-", " "),
+                 "date": named.group(1) if named else (file_day(files[0]) if files else None),
+                 "date_from": "the folder's name" if named else "the day the file was saved",
+                 "file": files[0] if files else None, "folder": path}
+        if os.path.isfile(os.path.join(path, "candidates.md")):
+            clipped.append(entry)
+        elif files:
+            not_clipped.append(entry)
+    not_clipped.sort(key=lambda e: e["date"] or "", reverse=True)
+    finish({"ok": True, "not_clipped": not_clipped, "clipped": clipped})
+
+
+def file_day(path):
+    import datetime
+    try:
+        return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    except OSError:
+        return None
+
+
+# ---------------------------------------------------------------- the review page
+
+def cmd_review_page(args):
+    """Run the Editor skill's review_page.py in its many-clips mode, with the tools folder on the path."""
+    hop_to_tools_python()
+    if not os.path.isfile(REVIEW_PAGE_PY):
+        finish({"ok": False, "error": "editor_skill_missing", "detail": REVIEW_PAGE_PY,
+                "say": "The review page is built by the Editor skill, and it is not in this workspace."}, 1)
+    result = run_quiet([sys.executable, REVIEW_PAGE_PY] + args.rest)
+    lines = (result.stdout or "").strip().splitlines()
+    if result.returncode != 0 or not lines:
+        why = (result.stderr or result.stdout or "").strip()[-500:]
+        finish({"ok": False, "error": "review_page_failed", "detail": why,
+                "say": "The review page could not be built."}, 1)
+    try:
+        payload = json.loads(lines[-1])
+    except ValueError:
+        finish({"ok": False, "error": "review_page_failed", "detail": lines[-1][-400:],
+                "say": "The review page could not be built."}, 1)
+    payload["ok"] = True
+    finish(payload)
 
 
 # ---------------------------------------------------------------- transcript with times
@@ -483,8 +569,21 @@ def cmd_cut(args):
     graph = "%sconcat=n=%d:v=%d:a=%d" % (pads, count, int(facts["has_video"]), int(facts["has_audio"]))
     graph += "[vjoin]" if facts["has_video"] else ""
     graph += "[a]" if facts["has_audio"] else ""
+    wide_frame = None
     if facts["has_video"]:
         scale = "scale=-2:720" if args.preview else "scale=trunc(iw/2)*2:trunc(ih/2)*2"
+        if args.wide and facts["size"]:
+            # A longer video is 16:9. Fit the picture inside a 16:9 frame and fill the rest with black:
+            # nothing is cropped, because a call's shared screen often has what matters at its edges.
+            width, height = facts["size"]
+            if abs(width / float(height) - 16 / 9.0) > 0.01:
+                frame_w = int(max(width, height * 16 / 9.0) / 2 + 0.5) * 2
+                frame_h = int(frame_w * 9 / 16.0 / 2 + 0.5) * 2
+                frame_w, frame_h = max(frame_w, width + width % 2), max(frame_h, height + height % 2)
+                scale = "pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1" % (frame_w, frame_h)
+                if args.preview:
+                    scale += ",scale=-2:720"
+                wide_frame = [frame_w, frame_h]
         graph += ";[vjoin]%s,format=yuv420p[v]" % scale
         cmd += ["-filter_complex", graph, "-map", "[v]", "-c:v", "libx264",
                 "-preset", "veryfast", "-crf", "28" if args.preview else "18"]
@@ -505,7 +604,8 @@ def cmd_cut(args):
             "size_mb": round(os.path.getsize(out) / 1e6, 1),
             "ranges_cut": ["%s-%s" % (clock(s, True), clock(e, True)) for s, e in padded],
             "preview": bool(args.preview), "has_picture": facts["has_video"],
-            "picture_size": None if args.preview else facts["size"]})
+            "picture_size": None if args.preview else (wide_frame or facts["size"]),
+            "wide": bool(args.wide), "bars_added": bool(wide_frame)})
 
 
 def main():
@@ -561,9 +661,25 @@ def main():
                      help="seconds kept after each range so no word is clipped (default 0.25)")
     cut.add_argument("--preview", action="store_true",
                      help="a small file for watching only (720 high), not for editing")
+    cut.add_argument("--wide", action="store_true",
+                     help="for a longer video: fit the picture into a 16:9 frame (adds bars, never crops)")
     cut.set_defaults(run=cmd_cut)
 
-    args = parser.parse_args()
+    pending = commands.add_parser("pending", help="recordings already here that have not been clipped")
+    pending.add_argument("--longform", default=os.path.join("content", "longform"),
+                         help="the long-form folder (default: content/longform)")
+    pending.set_defaults(run=cmd_pending)
+
+    review = commands.add_parser("review-page", add_help=False,
+                                 help="build the Approve / Deny page for the rough cuts; takes the "
+                                      "options of review_page.py: --clips, --out, --title, --key, ...")
+    review.set_defaults(run=cmd_review_page)
+
+    args, extra = parser.parse_known_args()
+    if args.command == "review-page":
+        args.rest = extra          # handed on to review_page.py as they are
+    elif extra:
+        parser.error("unrecognized arguments: %s" % " ".join(extra))
     args.run(args)
 
 

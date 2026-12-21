@@ -9,6 +9,9 @@ content/longform/2026-03-04-march-group-call/
   source/         the recording itself
   transcript/     transcript.txt (with times) and transcript.json (every word with its time)
   clips/          previews for watching, and frames/ with the still pictures you checked
+    rough/        the rough cuts of the clips the person picked: <id>-<short-name>.mp4 (and -r2 after a note)
+    review/       clips.json (what is on the review page), review.json (the page's link), page/ (the page's files)
+  videos/         longer videos cut from it, 16:9: <l1>-<short-title>.mp4
   candidates.md   everything below
 ```
 
@@ -18,6 +21,7 @@ One file per recording. Add to it on a later pass; never start it again from not
 
 ```
 # Clips from: <title of the recording>
+Review page: <the link, once there is one>
 
 ## This recording
 - Recorded: <date>   Length: <h:mm>
@@ -39,7 +43,7 @@ Asked on <date>.
 - Why: <one sentence tied to evidence>
 - Score: opening line 28/35 (<reason>), customer fit 16/20 (<reason>), proven topic not scored (<reason>), specifics 8/10, holds together 8/10, one strong line 4/5
 - Heads up: <none / what and where>
-- Status: offered / picked → content/shortform/5-editing/<folder> / dropped: <their reason> / held: needs <whose> permission
+- Status: offered / cut (round 1) / approved / denied: <their note> / sent to the Editor → content/shortform/5-editing/<folder> / dropped: <their reason> / held: needs <whose> permission
 
 <the exact words between in and out, as readable prose>
 
@@ -52,16 +56,23 @@ Asked on <date>.
 - Permission: needed, for <a post / an ad> | yes, <date>, for <use>, as told by <the person> | no, <date>
 
 ## Longer videos in here
-- <title idea>: 0:04:50 → 0:31:10. <one line on why it is complete by itself>
+### L1. <working title>
+- Start → end: 0:04:50 → 0:11:10 (6 min 20 s)   [second range, if any]
+- What it covers: <one line>
+- Why it is complete by itself: <how it opens, where it finishes>
+- Heads up: <none / what and where>
+- Status: offered / cut → videos/<file> / approved / denied: <their note> / held: needs <whose> permission
 ```
 
-## A picked clip: the video folder
+On a call the candidates are headed `### Q4. <the question>`: the number is the order the question was asked, and it never changes.
 
-Each clip the person picks becomes a normal short-form video, already at the Editing stage:
+## A clip sent to the Editor: the video folder
+
+Each clip the person tells you to send (step 10 of `SKILL.md`) becomes a normal short-form video, already at the Editing stage. Not before: a clip that was only cut, or only approved on the review page, stays in the recording's folder.
 
 ```
 content/shortform/5-editing/YYYY-MM-DD-short-title/     (today's date)
-  raw/      <short-title>-rough.mp4   the rough cut
+  raw/      <short-title>-rough.mp4   the rough cut, copied from the recording's clips/rough/
   export/   empty, for the Editor
   notes.md
 ```
@@ -78,6 +89,7 @@ content/shortform/5-editing/YYYY-MM-DD-short-title/     (today's date)
 - Text hook options: "<...>" / "<...>" / "<...>"   (picked: <the one they chose, if they chose>)
 - Cover or cut before posting: <nothing / the attendee tiles top right all through / the name said at 0:14>
 - Permission: <only the person is in it / [who] agreed, as recorded in the recording's candidates.md>
+- From the review page: <"approved" and any note that is editing work, in their words / "not reviewed on a page">
 - To move a cut point, go back to the full recording at the ranges above.
 
 ## Words
@@ -141,4 +153,4 @@ After making or changing a card, fetch the page again and check: the sections yo
 
 ## Who moves what
 
-You make the folder in `5-editing/` and the card at Editing in the same step. From there the Editor owns both. You never move a video to another stage.
+You make the folder in `5-editing/` and the card at Editing in the same step, at the hand-off. From there the Editor owns both. You never move a video to another stage. Longer videos stay in the recording's `videos/` folder and get no short-form folder or card.
