@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A video review page for one short video edit. Play the cut, tap the strip of thumbnails to jump, and pin a note to any exact second. Notes list beside the player like a frame.io or editor review timeline, and each note shows when it has been fixed.">
+<style>
+/* A working tool: quiet, quick on a phone.
+   LAYOUT: phone = video, strip, note box, list; wide = video left, notes right.
+   COLOUR: neutral greys; --accent and --on-accent are the only brand colours, filled in by
+   scripts/review_page.py from the person's own editing style (or a plain blue when they have none). */
+{{FONT_IMPORT}}
+:root{
+  --bg:#f5f6f7; --card:#ffffff; --ink:#17191c; --mute:#646a73; --line:#dfe2e6; --ok:#1f8a5b;
+  --accent:{{ACCENT}}; --on-accent:{{ON_ACCENT}};
+  --font:{{FONT_STACK}};
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101214; --card:#1a1d21; --ink:#f1f3f5; --mute:#9aa1ab; --line:#2c3138; --ok:#3fbf86; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101214; --card:#1a1d21; --ink:#f1f3f5; --mute:#9aa1ab; --line:#2c3138; --ok:#3fbf86; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+h1{font-size:22px;line-height:1.15;margin:0 0 2px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0 0 8px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 0 12px}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.player{position:sticky;top:12px}
+video#v{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;display:block}
+.time{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.time b{font-size:20px}
+.strip{position:relative;aspect-ratio:72/16;border-radius:10px;overflow:hidden;background:#000 0 0/100% 100% no-repeat;cursor:pointer;touch-action:none}
+.strip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.strip .ph{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0008;pointer-events:none}
+.pin{position:absolute;top:-2px;width:18px;height:18px;margin-left:-9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.pin.done{background:var(--ok)}
+.beats{position:relative;height:22px;margin-top:4px}
+.beat{position:absolute;top:0;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--line);padding-left:3px}
+.add{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.add label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:76px;font:16px/1.4 var(--font);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:600 15px var(--font);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.note .t{font:800 15px var(--font);color:var(--ink);background:none;border:0;padding:0;min-height:0;text-decoration:underline;font-variant-numeric:tabular-nums}
+.note.done{border-left-color:var(--ok)}
+.note.done .txt{color:var(--mute)}
+.note .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.note .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note .act button{min-height:36px;padding:0 10px;font-size:13px}
+.empty,.status{color:var(--mute);font-size:14px}
+.status{margin:8px 0 0}
+.tag{display:block;font-size:13px;color:var(--mute)}
+.tag.ok{color:var(--ok);font-weight:700}
+h2{font-size:17px;margin:4px 0 10px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.player{position:static}video#v{max-height:62vh;width:auto;max-width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="player">
+    <h1>{{H1}}</h1>
+    <p class="sub">{{SUB}}</p>
+    <span class="chip" id="chip">In review</span>
+    <video id="v" src="{{VIDEO}}" playsinline controls preload="auto"></video>
+    <div class="time"><span class="empty" id="st">Tap the strip to jump</span><b id="now">0:00.0</b></div>
+    <div class="strip" id="strip"><div class="ph" id="ph"></div></div>
+    <div class="beats" id="beats"></div>
+  </section>
+  <section>
+    <div class="add">
+      <label for="tx">Note at <span id="at">0:00.0</span></label>
+      <textarea id="tx" placeholder="What should change here?"></textarea>
+      <div class="row"><button class="pri" id="save">Pin note here</button><button id="back">Back 1 s</button><button id="fwd">Forward 1 s</button></div>
+      <p class="status" id="msg"></p>
+    </div>
+    <h2>Notes <span class="empty" id="count"></span></h2>
+    <ul class="notes" id="list"><li class="empty">No notes yet. Pause where something is off, type it, pin it.</li></ul>
+  </section>
+</div>
+<script>
+{
+const DUR = {{DUR}};
+const BEATS = {{BEATS}};
+const KEY = {{VIDEO_KEY}};
+const THUMBS = {{THUMBS}};     // a strip picture made by the script, or "" to draw the strip from the video here
+let FRAMES = {{FRAMES}};       // how many pictures are in the strip
+const v = document.getElementById('v'), strip = document.getElementById('strip'), ph = document.getElementById('ph');
+const now = document.getElementById('now'), at = document.getElementById('at'), tx = document.getElementById('tx');
+const list = document.getElementById('list'), msg = document.getElementById('msg'), count = document.getElementById('count'), chip = document.getElementById('chip');
+let notes = [], db = null, loaded = false, pinned = null;
+const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
+const dur = () => (isFinite(v.duration) && v.duration > 0) ? v.duration : DUR;
+const pct = t => (100 * Math.min(Math.max(0, t), dur()) / dur()) + '%';
+const verOf = key => (String(key).match(/-v(\d+)$/) || [])[1] || '';
+function tick(){ const t = v.currentTime; ph.style.left = pct(t); now.textContent = fmt(t); if (v.paused) { pinned = t; at.textContent = fmt(t); } }
+v.addEventListener('timeupdate', tick); v.addEventListener('seeked', tick); v.addEventListener('pause', tick);
+function seekFromEvent(e){ const r = strip.getBoundingClientRect(); const x = Math.min(Math.max(0, e.clientX - r.left), r.width); v.currentTime = (x / r.width) * dur(); v.pause(); tick(); }
+let drag = false;
+strip.addEventListener('pointerdown', e => { drag = true; strip.setPointerCapture(e.pointerId); seekFromEvent(e); });
+strip.addEventListener('pointermove', e => { if (drag) seekFromEvent(e); });
+strip.addEventListener('pointerup', () => { drag = false; });
+strip.addEventListener('pointercancel', () => { drag = false; });
+document.getElementById('back').onclick = () => { v.pause(); v.currentTime = Math.max(0, v.currentTime - 1); };
+document.getElementById('fwd').onclick = () => { v.pause(); v.currentTime = Math.min(dur(), v.currentTime + 1); };
+function drawBeats(){
+  const box = document.getElementById('beats'), d = dur();
+  box.replaceChildren(...BEATS.map(([t, l], i) => {
+    const s = document.createElement('span'); s.className = 'beat'; s.style.left = pct(t);
+    const next = i + 1 < BEATS.length ? BEATS[i + 1][0] : d;
+    s.style.maxWidth = Math.max(0, 100 * (next - t) / d) + '%'; s.textContent = l; s.title = fmt(t) + ' ' + l; return s;
+  }));
+}
+// The strip: the script's picture when there is one; otherwise frames read from the video on this screen.
+let stripDrawn = false;
+function drawStrip(){
+  const w = v.videoWidth, h = v.videoHeight;
+  if (w && h) { v.style.aspectRatio = w + '/' + h; if (!FRAMES) FRAMES = Math.min(10, Math.max(3, Math.round(4.5 * h / w))); strip.style.aspectRatio = (FRAMES * w) + '/' + h; }
+  if (stripDrawn) return;
+  if (THUMBS) { strip.style.backgroundImage = 'url(' + JSON.stringify(THUMBS) + ')'; stripDrawn = true; return; }
+  if (!w || !h) return;
+  stripDrawn = true;
+  const c = document.createElement('canvas'), fh = 160, fw = Math.round(fh * w / h);
+  c.width = fw * FRAMES; c.height = fh; strip.prepend(c);
+  const g = c.getContext('2d'), s = document.createElement('video');
+  s.muted = true; s.playsInline = true; s.preload = 'auto'; s.src = v.currentSrc || v.src;
+  let i = 0;
+  const step = () => { if (i < FRAMES) s.currentTime = Math.min(dur() - 0.05, (i + 0.02) * dur() / FRAMES); else s.removeAttribute('src'); };
+  s.addEventListener('seeked', () => { try { g.drawImage(s, i * fw, 0, fw, fh); } catch (e) {} i++; step(); });
+  s.addEventListener('loadeddata', step, { once: true });
+}
+drawBeats(); drawStrip();
+v.addEventListener('loadedmetadata', () => { drawStrip(); drawBeats(); render(); });
+v.addEventListener('error', () => { document.getElementById('st').textContent = 'The video did not load. Tell your Editor in chat.'; });
+function render(){
+  strip.querySelectorAll('.pin').forEach(p => p.remove());
+  const sorted = [...notes].sort((a, b) => a.t - b.t);
+  count.textContent = sorted.length ? '· ' + sorted.filter(n => !n.done).length + ' open' : '';
+  if (!sorted.length) { list.innerHTML = '<li class="empty">No notes yet. Pause where something is off, type it, pin it.</li>'; return; }
+  list.innerHTML = '';
+  for (const n of sorted) {
+    const pin = document.createElement('div'); pin.className = 'pin' + (n.done ? ' done' : ''); pin.style.left = pct(n.t); strip.appendChild(pin);
+    const li = document.createElement('li'); li.className = 'note' + (n.done ? ' done' : '');
+    const b = document.createElement('button'); b.className = 't'; b.textContent = fmt(n.t); b.title = 'Jump to ' + fmt(n.t); b.onclick = () => { v.currentTime = n.t; v.pause(); };
+    const p = document.createElement('div'); p.className = 'txt'; p.textContent = n.text;
+    if (n.done) { const f = document.createElement('span'); f.className = 'tag ok'; f.textContent = n.fixed ? 'Fixed in version ' + n.fixed : 'Done'; p.appendChild(f); }
+    if (n.video && n.video !== KEY && verOf(n.video)) { const old = document.createElement('span'); old.className = 'tag'; old.textContent = 'Written on version ' + verOf(n.video); p.appendChild(old); }
+    const act = document.createElement('div'); act.className = 'act';
+    const d = document.createElement('button'); d.textContent = n.done ? 'Reopen' : 'Done'; d.onclick = () => saveNote({ ...n, done: !n.done, fixed: 0 });
+    const x = document.createElement('button'); x.textContent = 'Delete'; x.onclick = () => removeNote(n);
+    act.append(d, x); li.append(b, p, act); list.appendChild(li);
+  }
+}
+// Local changes waiting to reach the database: id -> the latest note, or DEL for a delete.
+// A change leaves this map only when the database has confirmed that exact change.
+const DEL = 'DEL', pending = new Map(), busy = new Set(), tries = new Map();
+function applyPending(saved){
+  const out = saved.filter(n => pending.get(n.id) !== DEL).map(n => { const p = pending.get(n.id); return p && p !== DEL ? p : n; });
+  for (const [id, p] of pending) if (p !== DEL && !out.some(n => n.id === id)) out.push(p);
+  return out;
+}
+const row = p => ({ t: p.t, text: p.text, done: !!p.done, fixed: Number(p.fixed) || 0, video: p.video || KEY, created: p.created });
+async function sync(id){
+  if (!db || !loaded || busy.has(id)) return;
+  busy.add(id);
+  try {
+    while (pending.has(id)) {
+      const p = pending.get(id);
+      if (p === DEL) await db.doc('notes/' + id).delete();
+      else await db.doc('notes/' + id).set(row(p));
+      if (pending.get(id) === p) pending.delete(id);   // a newer change made meanwhile loops round and is written next
+    }
+    tries.delete(id);
+    if (!pending.size) msg.textContent = 'Saved.';
+  } catch (e) {
+    const n = (tries.get(id) || 0) + 1; tries.set(id, n);
+    msg.textContent = 'Could not save, trying again: ' + (e && e.message ? e.message : 'error');
+    if (n <= 6) setTimeout(() => sync(id), 1000 * 2 ** n);   // 2 s, 4 s … 64 s; new edits and fresh data also retry
+    else msg.textContent = 'Could not save this note. Keep this tab open and try again, or type the note to your Editor in chat.';
+  } finally { busy.delete(id); }
+}
+function syncAll(){ for (const id of [...pending.keys()]) sync(id); }
+function change(id, value){
+  pending.set(id, value);
+  notes = value === DEL ? notes.filter(o => o.id !== id) : (notes.some(o => o.id === id) ? notes.map(o => o.id === id ? value : o) : [...notes, value]);
+  render();
+  if (!db) { msg.textContent = 'This note is on this screen only. Open the page signed in to Claude so your Editor can read it, or type the note in chat.'; return; }
+  if (!loaded) { msg.textContent = 'Saving once your notes finish loading…'; return; }
+  sync(id);
+}
+function saveNote(n){ change(n.id, { id: n.id, ...row(n) }); }
+function removeNote(n){ change(n.id, DEL); }
+document.getElementById('save').onclick = () => {
+  const text = tx.value.trim(); if (!text) { msg.textContent = 'Type the note first.'; tx.focus(); return; }
+  const t = v.paused ? v.currentTime : (pinned ?? v.currentTime);
+  const id = 'n' + Date.now().toString(36);
+  tx.value = ''; tx.dispatchEvent(new Event('input', { bubbles: true }));
+  saveNote({ id, t: Math.round(t * 10) / 10, text, done: false, fixed: 0, created: new Date().toISOString() });
+};
+tick(); render();
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    db = await window.claude.use('db'); if (!db) return;
+    const timer = setTimeout(() => { msg.textContent = 'Notes are slow to load. You can still add new ones.'; }, 10000);
+    db.collection('notes').onSnapshot(snap => {
+      clearTimeout(timer);
+      const saved = snap.docs.map(d => { const x = d.data(); return { id: d.id, t: Number(x.t) || 0, text: String(x.text || ''), done: !!x.done, fixed: Number(x.fixed) || 0, video: String(x.video || ''), created: String(x.created || '') }; });
+      notes = applyPending(saved);
+      loaded = true;
+      render();
+      syncAll();   // first load sends anything typed while loading; later loads retry anything that failed
+    }, () => { clearTimeout(timer); msg.textContent = 'Could not load saved notes. New notes may not save: type them to your Editor in chat.'; });
+    // The Editor writes status/review when the person says "approved" in chat.
+    db.collection('status').onSnapshot(snap => {
+      const d = snap.docs.find(x => x.id === 'review'), x = d ? d.data() : null;
+      const ok = !!(x && x.approved && String(x.video || '') === KEY);
+      chip.textContent = ok ? 'Approved' : 'In review'; chip.className = 'chip' + (ok ? ' ok' : '');
+    }, () => {});
+  } catch (e) { msg.textContent = 'Notes work on this screen only. Type them to your Editor in chat.'; }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

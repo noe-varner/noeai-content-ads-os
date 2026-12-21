@@ -18,6 +18,7 @@ Turn the raw recording into one cut for review. After approval, make any hook ve
 
 ## You write
 - Cuts in the video's `export/` folder
+- The video's review page (a private page in the person's own Claude) and `review.json`, which holds its link
 - A 'Video files' section as the first thing on the card: final, no-music version, raw
 - The folder moved to `5-editing/`, then `6-review/`
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 (2026-12-21)
+
+- Review page. Every cut now goes on one private page in your own Claude: the video, a strip of thumbnails, and notes you pin to the exact second. Type **notes are in** and your Editor reads them, fixes them, and puts the next version on the same link. Type **approved** when it is right. If your Claude cannot make the page, you get the review file as before.
+
 ## 0.8.0 (2026-12-21)
 
 - Motion graphics. Your Editor can add animated graphics over a video: a pop-in card, a counter, list rows, a rating row, a follow card. They are built inside ChatCut, so there is nothing to install. If you have HyperFrames (it needs Node, Google Chrome and FFmpeg), it can make richer ones with sound.

@@ -14,4 +14,4 @@ Each video is a folder named `YYYY-MM-DD-short-title`. It moves left to right. T
 | `8-posted/` | Posted | Poster | It is live and the link is on the card |
 | `9-dead/` | Dead | anyone | You killed it. Say why in the folder |
 
-Inside a video folder: `raw/` (recordings), `export/` (cuts), `notes.md` (anything worth remembering, including the raw-intake note for the Editor), `transcript-<name>.txt` (what was said in each recording).
+Inside a video folder: `raw/` (recordings), `export/` (cuts), `review.json` (the link to the video's review page), `notes.md` (anything worth remembering, including the raw-intake note for the Editor), `transcript-<name>.txt` (what was said in each recording).

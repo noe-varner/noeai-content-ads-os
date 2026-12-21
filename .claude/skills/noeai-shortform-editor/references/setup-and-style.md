@@ -47,6 +47,7 @@ Save the answers under a `## Editing style` heading at the end of `reference/con
 - Graphic colours: background ___, accent ___, text on the accent ___
 - Graphic font: ___
 - House edit recipe (a file to follow on every video, if they chose one): ___
+- Review page explained: ___
 - Eye line (where their eyes sit, pixels down a 1920-tall frame): ___
 - Captions: height ___ (Edits position y, 0 to 1), size ___, font ___
 - Text hook: font ___, text colour ___, pill colour ___, size ___ (one line: ___), height ___, capitals yes/no

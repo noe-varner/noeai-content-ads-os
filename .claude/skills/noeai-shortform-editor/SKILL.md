@@ -76,9 +76,15 @@ None fits: use the Phone take steps (cut, then Edits) and ask before inventing a
 
 **Step 6. Check before they see it.** `preview_timeline` with `views:["timeline"]` (no gaps), then 6 to 12 `viewerFrames` across the video. Look for: eyes clear, images inside the boxes, each graphic on its word, nothing cut mid-word. Fix what you find first. *Why: every round they spend pointing out your mistakes is a round not spent on the video.*
 
-**Step 7. Review.** Export a review copy: `export` with `format` video, `resolution` 1080p, and `outputPath` set to the full path of the video's `export/` folder plus `v1-review.mp4` (without `outputPath` it lands in the Videos folder). Wait for it with `track_progress` target export. (`preview_timeline` clips are for your own checks, not for the person.) Move the folder to `content/shortform/6-review/` and set the card to **Review**. Tell them where the file is and ask for notes. Write their notes under the card's **Editing** heading, newest first. Make the changes on the same timeline, export `v2-review.mp4`, and repeat until they say it is approved. Only the newest version goes in front of them.
+**Step 7. Review.** Export a review copy: `export` with `format` video, `resolution` 1080p, and `outputPath` set to the full path of the video's `export/` folder plus `v1-review.mp4` (without `outputPath` it lands in the Videos folder). Wait for it with `track_progress` target export. (`preview_timeline` clips are for your own checks, not for the person.) Move the folder to `content/shortform/6-review/` and set the card to **Review**.
 
-**Step 8. Finish in Edits.** The person may also start this step themselves by typing **finish it in Edits**: run it on the cut they approved. If no cut has been approved yet, say so and show them the review copy first; never finish a cut they have not seen. Captions, text hook and music, their approval in Edits, then the three files: `references/finish-in-edits.md`, sections 1 to 3.
+Then put the cut on the video's **review page**: a private web page in the person's own Claude, with the video, a strip of thumbnails, and notes they pin to an exact second. Follow `references/review-page.md`: build the files with `scripts/review_page.py`, make the page (or update the same page, same link, for version 2 and up), save its link in `review.json` in the video's folder and on the card, and send them the link. *Why: a note pinned at 0:14.2 can't be misread; "the bit in the middle" can.*
+
+Each round: read their pinned notes back from the page, list them to the person in time order with their timestamps, write them under the card's **Editing** heading (newest round first), make the changes on the same timeline, export `v2-review.mp4`, update the page, and mark the notes you fixed. Repeat until they type **approved**. Only the newest version is on the page.
+
+**If this chat can't make the page** (no artifact tools, or making it is refused), don't stop: say so in one line, tell them where `vN-review.mp4` is, and take their notes in chat, as `references/review-page.md` section 0 says.
+
+**Step 8. Finish in Edits.** The person may also start this step themselves by typing **finish it in Edits**: run it on the cut they approved. If no cut has been approved yet, say so and show them the review page (or the review copy) first; never finish a cut they have not seen. Captions, text hook and music, their approval in Edits, then the three files: `references/finish-in-edits.md`, sections 1 to 3.
 
 **Step 9. Hook versions.** Only now. For each other hook take: duplicate the approved timeline (`manage_timelines` duplicate, named `hook2`, `hook3`), replace the hook clip with that take with ripple on, then check every track moved with it (`preview_timeline`). Each version gets its own export, its own Edits project, its own text hook and its own final and no-music files (`finish-in-edits.md` sections 2 and 3). Build only the hook takes that exist in the raw, and only the ones they want.
 
@@ -86,6 +92,7 @@ None fits: use the Phone take steps (cut, then Edits) and ask before inventing a
 
 ## Scripts
 
-Both run with plain Python 3 on a Mac, no other installs (macOS offers Apple's free Command Line Tools the first time anyone runs `python3`). Both are optional: each step says what to do by hand.
+All three run with plain Python 3 on a Mac, no other installs (macOS offers Apple's free Command Line Tools the first time anyone runs `python3`). All three are optional: each step says what to do by hand.
 - `scripts/cut_plan.py`: the dead-space cut plan and its own check.
 - `scripts/music_check.py`: proves the final has music and the no-music version doesn't.
+- `scripts/review_page.py`: builds the review page's files from the review copy and `templates/review-page.html`. Without Python, use the plain review file (step 7).
