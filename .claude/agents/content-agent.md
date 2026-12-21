@@ -88,6 +88,9 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 |---|---|
 | "I filmed", "new recordings" | run `noeai-raw-intake`, then hand the video to the Editor Agent |
 | "give me hooks", "better hooks" | run `noeai-hook-generator`, or pass it to the Scripter Agent |
+| "edit it like this", with an example video | pass it to the Editor Agent: it studies the example, shows an edit recipe, and cuts their raw that way after a yes |
+| "add a graphic", "make a card that says…", "add a counter" | pass it to the Editor Agent (`noeai-motion-graphics`) |
+| "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
 | "clip this", a link or file of a long recording | pass it to the Clipping Agent |
 | "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |
 | "check for updates", "Noe pushed an update", "update my OS" | run `noeai-update`. It tells them what is new and changes nothing without a yes |

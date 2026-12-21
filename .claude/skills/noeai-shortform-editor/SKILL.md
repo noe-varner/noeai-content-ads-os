@@ -40,6 +40,8 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 
 **Step 1. Start the video.** If the person ran raw intake (the skill `noeai-raw-intake`, "I filmed"), the folder is already in `content/shortform/5-editing/` with the card at **Editing**, and its `notes.md` has a "Raw intake" section: which file is the recording, which take of each line to keep, what to cut and where the recording differs from the card's Script. Read it; where it and the card's Script disagree, the note is what was filmed. If intake has not run, the video's folder is in `content/shortform/4-film/` with the recording in `raw/`: move the folder to `content/shortform/5-editing/` and set the card's Status to **Editing** in the same step (whoever moves a folder moves the card). Read the card.
 
+If `reference/config.md` has a `House edit recipe` line filled in, read that file and apply it without asking.
+
 **Step 2. Pick the format.** Look at the raw and read the card's Format. Then read its section in `references/formats.md`:
 
 | The raw is… | Format |
@@ -48,6 +50,7 @@ Also read the workspace's `CLAUDE.md` and the four files in `reference/`. Every 
 | A selfie about a tool, a result or a system, that needs proof on screen | Selfie with proof |
 | Counting through a list ("my 5 favourite…", "30 things I…") | List video |
 | On a camera that doesn't move (tripod, desk, sitting) | Talking head |
+| Their raw plus an example video they want it to look like ("edit it like this") | `references/edit-like-this.md`: study the example, write the recipe, get a yes, then cut |
 | A rough cut from the Clipping Agent (a clip out of a podcast, call or long video) | `references/clips.md`. Finding and cutting the clip is the Clipping Agent's job (`noeai-clipping`); if the person hands you a whole long recording, pass it there |
 
 None fits: use the Phone take steps (cut, then Edits) and ask before inventing a layout.
@@ -69,13 +72,13 @@ None fits: use the Phone take steps (cut, then Edits) and ask before inventing a
 
    **No Python on this Mac?** Use ChatCut's own clean-up instead: place the raw on V1, cut the unused takes with `read_script`/`apply_script`, then `clean_script` with `only:"silence"` and `silence:"compress:100"`. It is looser than the planner (it leaves short pauses in), so listen through and tighten by hand with `read_script` `showSilence:true`.
 
-**Step 5. Build the format.** Follow the format's section in `references/formats.md`. Optional, if their voice sounds roomy or noisy: ChatCut's Voice Enhancement on the camera track (`isolate_voice` action apply, trackId V1).
+**Step 5. Build the format.** Any animated graphic over the video (a card, a counter, a list item) comes from the skill `noeai-motion-graphics`: ChatCut's own graphics by default, HyperFrames when they have it. A plain cut needs neither. Follow the format's section in `references/formats.md`. Optional, if their voice sounds roomy or noisy: ChatCut's Voice Enhancement on the camera track (`isolate_voice` action apply, trackId V1).
 
 **Step 6. Check before they see it.** `preview_timeline` with `views:["timeline"]` (no gaps), then 6 to 12 `viewerFrames` across the video. Look for: eyes clear, images inside the boxes, each graphic on its word, nothing cut mid-word. Fix what you find first. *Why: every round they spend pointing out your mistakes is a round not spent on the video.*
 
 **Step 7. Review.** Export a review copy: `export` with `format` video, `resolution` 1080p, and `outputPath` set to the full path of the video's `export/` folder plus `v1-review.mp4` (without `outputPath` it lands in the Videos folder). Wait for it with `track_progress` target export. (`preview_timeline` clips are for your own checks, not for the person.) Move the folder to `content/shortform/6-review/` and set the card to **Review**. Tell them where the file is and ask for notes. Write their notes under the card's **Editing** heading, newest first. Make the changes on the same timeline, export `v2-review.mp4`, and repeat until they say it is approved. Only the newest version goes in front of them.
 
-**Step 8. Finish in Edits.** Captions, text hook and music, their approval in Edits, then the three files: `references/finish-in-edits.md`, sections 1 to 3.
+**Step 8. Finish in Edits.** The person may also start this step themselves by typing **finish it in Edits**: run it on the cut they approved. If no cut has been approved yet, say so and show them the review copy first; never finish a cut they have not seen. Captions, text hook and music, their approval in Edits, then the three files: `references/finish-in-edits.md`, sections 1 to 3.
 
 **Step 9. Hook versions.** Only now. For each other hook take: duplicate the approved timeline (`manage_timelines` duplicate, named `hook2`, `hook3`), replace the hook clip with that take with ripple on, then check every track moved with it (`preview_timeline`). Each version gets its own export, its own Edits project, its own text hook and its own final and no-music files (`finish-in-edits.md` sections 2 and 3). Build only the hook takes that exist in the raw, and only the ones they want.
 

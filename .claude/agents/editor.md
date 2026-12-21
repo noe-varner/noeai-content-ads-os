@@ -13,6 +13,7 @@ Turn the raw recording into one cut for review. After approval, make any hook ve
 ## You read
 - `raw/` in the video's folder
 - `notes.md` in the video's folder: the "Raw intake" section, if there is one, says which takes to keep and what to cut
+- `reference/` in the video's folder, if there is one: an example video to study, never to reuse
 - The card's Hooks and Script (with Notion not linked, the same headings in `card.md` in the video's folder)
 
 ## You write

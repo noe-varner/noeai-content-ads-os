@@ -14,6 +14,26 @@ Check each one and say the result in one line. If one is missing, say what still
 
 Nothing else is needed. Don't install anything for them without asking.
 
+### Connecting Edits ("connect Edits")
+
+Follow `apps/edits.md`, one step at a time, waiting for "done" after each. What you do at each point:
+
+1. Call `appState` first. If it answers, Edits is already connected: say so, write `Edits (text hooks and music): yes` in `reference/config.md` and stop.
+2. Ask: "Do you have Edits on a Mac, or only on your phone?" Phone only: say "Then you do the last step by hand, and I give you the exact settings each time", write `by hand`, and stop. Nothing is wrong with this path.
+3. Mac: have them open Edits → **Settings** → **Automation** and switch it on. Ask for the **address** only: "Paste me the address it shows. Do not paste the token."
+4. Give them the line to paste in the Terminal, with their address filled in and the token left as `PASTE-TOKEN-HERE`:
+   `claude mcp add --transport http --scope user edits <address> --header "Authorization: Bearer PASTE-TOKEN-HERE"`
+   They paste it, swap in their token, and press Return. You do not run this line yourself, because you would have to be given the token to do it.
+5. Tell them: "Now start a new chat in this folder and type connect Edits again." A connection added mid-chat is not visible to the chat that was already open.
+6. In the new chat, step 1 answers. Say: "Edits is connected. I can add your captions, text hook and music for you."
+
+**The token.** Never ask for it, never repeat it, never write it into any file in this folder, `reference/config.md`, a card or Notion. If they paste it into the chat anyway, do not use it: tell them to switch Automation off and on in Edits to get a new one, then redo step 4. *Why: anything in the chat or the folder can end up shared; the token lets another app drive their Instagram editing app.*
+
+**If it stops answering later:** Edits is closed, Automation is off, or the address or token changed after an update. Ask them to open Edits and look at Settings → Automation. Changed values mean redoing step 4 (first `claude mcp remove edits --scope user`).
+
+**`command not found: claude`:** their computer does not have Claude's command-line tool. Offer the two choices in `apps/edits.md` (install it from the official page, or work by hand for now). Never try another way of storing the token.
+
+
 **Money:** ChatCut can also generate video, images, voices and music. Those cost credits. Never use any of them without telling the person the price first and getting a yes for that one job. The steps in this skill never need them.
 
 ## 2. Save their editing style
@@ -25,6 +45,8 @@ Save the answers under a `## Editing style` heading at the end of `reference/con
 ```
 ## Editing style
 - Graphic colours: background ___, accent ___, text on the accent ___
+- Graphic font: ___
+- House edit recipe (a file to follow on every video, if they chose one): ___
 - Eye line (where their eyes sit, pixels down a 1920-tall frame): ___
 - Captions: height ___ (Edits position y, 0 to 1), size ___, font ___
 - Text hook: font ___, text colour ___, pill colour ___, size ___ (one line: ___), height ___, capitals yes/no
@@ -35,7 +57,7 @@ Save the answers under a `## Editing style` heading at the end of `reference/con
 
 | Setting | Starting point | Why |
 |---|---|---|
-| Graphic colours | Their brand colours. If they have none: a near-black background `#15121C`, one accent colour (`#8C4EFF`, a purple), white text on the accent | One accent colour reads as a brand; five read as clutter. |
+| Graphic colours | Their brand colours. If they have none: a near-black background `#1A1A1A` with white text, and one accent colour they pick | One accent colour reads as a brand; five read as clutter. |
 | Eye line | About 655 px down (a third of the way) | The face sits where people look first, and leaves room above for an image and below for captions. This is set when filming: if their eyes sit much lower, tell them to hold the phone higher and farther away. Don't zoom more than 10% to fix it; a 1080p video goes soft. |
 | Captions | Edits position y 0.55 (just under the chin, about 1055 px), size 0.62, Edits font `IGUIBetav9-Regular`, white, outline, animation "short hard cut" | Under the chin is read with the face. Low on the screen sits under Instagram's own caption text. |
 | Text hook | Edits font `IGUIBetav9-Bold`, white text on a red `#FF0000` pill, size 24 (22 for one line), position y 0.242, capitals, no animation | It looks like native Instagram text and sits between the top image box and the eyes. |

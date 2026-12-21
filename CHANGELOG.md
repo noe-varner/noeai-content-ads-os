@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (2026-12-21)
+
+- Motion graphics. Your Editor can add animated graphics over a video: a pop-in card, a counter, list rows, a rating row, a follow card. They are built inside ChatCut, so there is nothing to install. If you have HyperFrames (it needs Node, Google Chrome and FFmpeg), it can make richer ones with sound.
+- "Edit it like this." Give your Editor an example video you like and your raw recording. It studies the example, shows you an edit recipe, and cuts yours that way once you say yes. It copies the editing style only.
+- "connect Edits" now walks you through linking Edits on a Mac, step by step. Phone only? You do the last step by hand and your agent gives you the exact settings.
+- "finish it in Edits" adds captions, the text hook and music to a cut you approved.
+
 ## 0.7.3 (2026-12-21)
 
 - The Sandcastles connect step now gives the connector address, so you do not have to hunt for it.

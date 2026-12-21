@@ -1,0 +1,489 @@
+{
+ "_read_me": "One entry per template: the canvas size, a starting length, and the list to pass as `properties` to push_asset. Replace the colour and font defaultValues with the person's own from reference/config.md before you pass them. Text defaults here are placeholders: always replace them with the person's words. Times are seconds from the start of the graphic.",
+ "pop-card.jsx": {
+  "width": 800,
+  "height": 240,
+  "durationSeconds": 3,
+  "properties": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "defaultValue": "Your title"
+   },
+   {
+    "key": "line",
+    "label": "Line under the title",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "appearAt",
+    "label": "Appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "cardColor",
+    "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "mutedColor",
+    "label": "Second line colour",
+    "type": "color",
+    "defaultValue": "#C4C4C4"
+   },
+   {
+    "key": "accentColor",
+    "label": "Accent colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "counter.jsx": {
+  "width": 700,
+  "height": 300,
+  "durationSeconds": 3,
+  "properties": [
+   {
+    "key": "from",
+    "label": "Count from",
+    "type": "number",
+    "defaultValue": 0
+   },
+   {
+    "key": "to",
+    "label": "Count to (their real number)",
+    "type": "number",
+    "defaultValue": 0
+   },
+   {
+    "key": "prefix",
+    "label": "Before the number",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "suffix",
+    "label": "After the number",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "label",
+    "label": "Label",
+    "type": "text",
+    "defaultValue": "Your label"
+   },
+   {
+    "key": "appearAt",
+    "label": "Appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "countAt",
+    "label": "Count starts at (s)",
+    "type": "number",
+    "defaultValue": 0.2,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "countSeconds",
+    "label": "Count takes (s)",
+    "type": "number",
+    "defaultValue": 1,
+    "min": 0,
+    "max": 10,
+    "step": 0.05
+   },
+   {
+    "key": "cardColor",
+    "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "mutedColor",
+    "label": "Second line colour",
+    "type": "color",
+    "defaultValue": "#C4C4C4"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "list-rows.jsx": {
+  "width": 600,
+  "height": 400,
+  "durationSeconds": 4,
+  "properties": [
+   {
+    "key": "text1",
+    "label": "Row 1",
+    "type": "text",
+    "defaultValue": "First item"
+   },
+   {
+    "key": "text2",
+    "label": "Row 2",
+    "type": "text",
+    "defaultValue": "Second item"
+   },
+   {
+    "key": "text3",
+    "label": "Row 3",
+    "type": "text",
+    "defaultValue": "Third item"
+   },
+   {
+    "key": "startNumber",
+    "label": "First number",
+    "type": "number",
+    "defaultValue": 1,
+    "min": 0,
+    "max": 999,
+    "step": 1
+   },
+   {
+    "key": "beat1",
+    "label": "Row 1 appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "beat2",
+    "label": "Row 2 appears at (s)",
+    "type": "number",
+    "defaultValue": 0.6,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "beat3",
+    "label": "Row 3 appears at (s)",
+    "type": "number",
+    "defaultValue": 1.2,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "cardColor",
+    "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "accentColor",
+    "label": "Accent colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "onAccentColor",
+    "label": "Text on the accent",
+    "type": "color",
+    "defaultValue": "#111111"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "rating-row.jsx": {
+  "width": 800,
+  "height": 320,
+  "durationSeconds": 5,
+  "properties": [
+   {
+    "key": "label1",
+    "label": "Card 1",
+    "type": "text",
+    "defaultValue": "One"
+   },
+   {
+    "key": "label2",
+    "label": "Card 2",
+    "type": "text",
+    "defaultValue": "Two"
+   },
+   {
+    "key": "label3",
+    "label": "Card 3",
+    "type": "text",
+    "defaultValue": "Three"
+   },
+   {
+    "key": "verdict1",
+    "label": "Verdict 1",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "verdict2",
+    "label": "Verdict 2",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "verdict3",
+    "label": "Verdict 3",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "beat1",
+    "label": "Card 1 appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "beat2",
+    "label": "Card 2 appears at (s)",
+    "type": "number",
+    "defaultValue": 0.5,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "beat3",
+    "label": "Card 3 appears at (s)",
+    "type": "number",
+    "defaultValue": 1,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "vbeat1",
+    "label": "Verdict 1 at (s)",
+    "type": "number",
+    "defaultValue": 1.6,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "vbeat2",
+    "label": "Verdict 2 at (s)",
+    "type": "number",
+    "defaultValue": 2.1,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "vbeat3",
+    "label": "Verdict 3 at (s)",
+    "type": "number",
+    "defaultValue": 2.6,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "cardColor",
+    "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "accentColor",
+    "label": "Accent colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "onAccentColor",
+    "label": "Text on the accent",
+    "type": "color",
+    "defaultValue": "#111111"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "follow-card.jsx": {
+  "width": 800,
+  "height": 240,
+  "durationSeconds": 3,
+  "properties": [
+   {
+    "key": "handle",
+    "label": "Handle",
+    "type": "text",
+    "defaultValue": "@yourhandle"
+   },
+   {
+    "key": "subline",
+    "label": "Line under the handle",
+    "type": "text",
+    "defaultValue": ""
+   },
+   {
+    "key": "buttonText",
+    "label": "Button",
+    "type": "text",
+    "defaultValue": "Follow"
+   },
+   {
+    "key": "followedText",
+    "label": "Button after the tap",
+    "type": "text",
+    "defaultValue": "Following"
+   },
+   {
+    "key": "photoId",
+    "label": "Profile photo (optional)",
+    "type": "image",
+    "defaultValue": ""
+   },
+   {
+    "key": "appearAt",
+    "label": "Appears at (s)",
+    "type": "number",
+    "defaultValue": 0,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "tapAt",
+    "label": "Tap at (s)",
+    "type": "number",
+    "defaultValue": 0.8,
+    "min": 0,
+    "max": 60,
+    "step": 0.05
+   },
+   {
+    "key": "cardColor",
+    "label": "Card colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "textColor",
+    "label": "Text colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "mutedColor",
+    "label": "Second line colour",
+    "type": "color",
+    "defaultValue": "#C4C4C4"
+   },
+   {
+    "key": "accentColor",
+    "label": "Accent colour",
+    "type": "color",
+    "defaultValue": "#FFFFFF"
+   },
+   {
+    "key": "onAccentColor",
+    "label": "Text on the accent",
+    "type": "color",
+    "defaultValue": "#111111"
+   },
+   {
+    "key": "font",
+    "label": "Font",
+    "type": "font",
+    "defaultValue": "Inter"
+   }
+  ]
+ },
+ "backdrop.jsx": {
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 5,
+  "properties": [
+   {
+    "key": "colorTop",
+    "label": "Top colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "colorBottom",
+    "label": "Bottom colour",
+    "type": "color",
+    "defaultValue": "#1A1A1A"
+   },
+   {
+    "key": "dotColor",
+    "label": "Dot colour",
+    "type": "color",
+    "defaultValue": "#3A3A3A"
+   },
+   {
+    "key": "showDots",
+    "label": "Show the dots",
+    "type": "boolean",
+    "defaultValue": true
+   }
+  ]
+ }
+}

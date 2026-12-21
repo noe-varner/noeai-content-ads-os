@@ -21,7 +21,7 @@ Export the approved timeline from ChatCut first (`export` with `resolution` 1080
    - **Two-line "how to" hook:** the promise on the main pill ("HOW TO GET YOUR FIRST 10 CLIENTS"), and the qualifier smaller, in brackets, black on a white pill just under it ("(WITHOUT PAID ADS)").
    - Put a line break where the meaning splits, not where the line happens to run out.
 4. **Music:** a trending instrumental from Instagram's music library, no vocals (vocals fight their voice). Start at their music volume (`setVolume`). Place it with `addSongToComposition`; move its start point with `slipClip`; shorten it with `trim` side right.
-   - A remake of someone else's video uses that video's song.
+   - A remake of someone else's video uses the same song, picked from Instagram's music library inside Edits. Never lift the sound off the other video's file.
    - If nothing trending is instrumental, use the last instrumental they approved and tell them.
    - **Licensed music must end before 60 seconds.** On a video over a minute, trim the music to stop before 60 s. *Why: Edits saves a video with more than 60 s of licensed music without the music, and says nothing. The only sign is a small warning triangle on the music track.*
 5. **Save and hand it to them.** `saveProject`, leave the project open, and tell them its name. They look at it and change whatever they want in Edits.
