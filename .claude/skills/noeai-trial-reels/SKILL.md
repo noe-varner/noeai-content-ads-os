@@ -1,6 +1,6 @@
 ---
 name: noeai-trial-reels
-description: Finds which of the person's own videos are worth running again as Instagram trial reels, and runs them. Typed with no other words (/noeai-trial-reels), or asked "what trial reels can we run", "what trial reels can we get going", "which videos should I run again", "analyze my content and determine what to run as trial reels", "what should I trial today" or "sort my reels", it goes straight to reading their recent videos and shows the list: each video with its numbers, the one-line reason, and whether its raw file or Edits project is on file. No setup questions first. Then: a new version of a winner (a copy with a new text hook, new colours, mirrored, zoomed, new music, built in the Edits app by the Editor), new hooks for a reel whose opening was weak, sending a day's trials through Zernio after a yes, reading the results a day later, and handing the winner to the Poster. Also use for "trial reel", "pick one", "make a new version", "more versions", "write trial hooks for this reel", "test these", "test these hooks", "schedule these as trials", "read yesterday's trials", "which hook won", "post the winner", "dip this winner", "what should I remake".
+description: "Finds which of the person's own videos are worth running again as Instagram trial reels, and runs them. Typed with no other words (/noeai-trial-reels), or asked \"what trial reels can we run\", \"what trial reels can we get going\", \"which videos should I run again\", \"analyze my content and determine what to run as trial reels\", \"what should I trial today\" or \"sort my reels\", it goes straight to reading their recent videos and shows the list: each video with its numbers, the one-line reason, and whether its raw file or Edits project is on file. No setup questions first. Then: a new version of a winner (a copy with a new text hook, new colours, mirrored, zoomed, new music, built in the Edits app by the Editor), new hooks for a reel whose opening was weak, sending a day's trials through Zernio after a yes, reading the results a day later, and handing the winner to the Poster. Also use for \"trial reel\", \"pick one\", \"make a new version\", \"more versions\", \"write trial hooks for this reel\", \"test these\", \"test these hooks\", \"schedule these as trials\", \"read yesterday's trials\", \"which hook won\", \"post the winner\", \"dip this winner\", \"what should I remake\"."
 ---
 
 # Trial Reels
@@ -78,7 +78,7 @@ Rules for the list:
 - **Body:** everything after the hook.
 - **Skip rate:** the share of viewers who swiped away in the first seconds. Under 50% means the hook held: more than half stayed. 50% or more means the opening lost them. It is a reading of this person's own video, used next to their own outlier score. It is not a score to compare with anyone else's account.
 - **Outlier score / "times your usual":** a video's views divided by the person's usual views. 1.0 is a normal video for them; 2.0 is double.
-- **Baseline:** the person's usual views: the middle value (median) of their qualifying reels from the last 90 days.
+- **Baseline:** the person's usual views: the middle value (median) of their qualifying reels from the last 90 days. Every reel in the list is measured against this one number.
 - **Winner:** a reel whose hook held (skip rate under 50%) and that did at least 2 times their usual views.
 - **Buried reel:** a reel with views at or above their usual but a skip rate of 50% or more. A good video behind a weak opening.
 - **Raw file:** the recording exactly as filmed, before any editing.
@@ -120,7 +120,7 @@ Before your first job after the list, read [`references/playbook.md`](references
 
 **Leave out** trial reels themselves, clips under 12 seconds, scenery or lifestyle clips, and memes. *Why: they move the baseline without telling you anything about the person's hooks.*
 
-**Times your usual.** Use `Outlier Score` from My Content when it is filled. Otherwise work out the baseline (the median views of the reels you kept) and divide. Say the baseline once if you worked it out, and how many reels it came from. With fewer than 10 reels, say the read is rough.
+**Times your usual.** Work out one baseline, the median views of the reels you kept from the last 90 days, and divide every reel's views by it. Use that same baseline for every reel in the list, whether or not Notion is linked. Do not sort on `Outlier Score` from My Content: it measures each video against the 30 videos before it, a different yardstick, so the same reel could land in a different group depending on which number was to hand. You may show it beside your own number, named as what it is. Say the baseline once, and how many reels it came from. If the baseline is 0, or fewer than 3 reels are left, show views only and sort nothing. With fewer than 10 reels, say the read is rough.
 
 **Sort each reel:**
 
@@ -180,7 +180,8 @@ If the candidate's `Files:` line says `neither`, do not propose a set. Say the "
 **Step 2. Get it into Edits.** A new version is built in the Edits app by the **Editor**, following `references/trial-reel-version.md` in the `noeai-shortform-editor` skill. Pass the Editor the video's folder, the project name if there is one, and the change set. If you cannot message the Editor and the person is asking you directly, follow that file yourself and say you did; do not stop the person there. *Why the Editor: it knows Edits' tools and the person's saved style. Why not stop: the person asked for a video, not for a handover.*
 
 - **There is an Edits project:** the Editor makes a copy of the project and changes the copy. The original project is never changed.
-- **There is only the raw:** the Editor edits the raw again inside Edits with the new look (`edit-in-edits.md` in the Editor's skill). That is a full edit, so it takes longer than a copy; say so.
+- **There is only the raw:** the Editor edits the raw again inside Edits, as a new project, with the new look (section 1b of that file). That is a full edit, so it takes longer than a copy; say so.
+- **Either way, the version is a new item.** The original video's folder stays in the stage it is in (usually `8-posted/`), and its card keeps its Status and its Post URL. Never ask the Editor to "edit the video again" without naming that file: the normal edit moves the folder and the card back to Editing.
 - **Edits is not connected:** the person makes the changes by hand in Edits. Give them the change set as a checklist; the Editor's file has the by-hand line for each change.
 
 **Step 3. They gave the changes themselves** ("make a duplicate copy of this, change the text hook, make the numbers another colour, mirror it and zoom in by 0.05"). Their words are the change set. Do not swap in your own and do not ask them to confirm it. If their set has no new text hook words, suggest adding them in one line and carry on either way.
@@ -261,7 +262,15 @@ Tell the person in a few lines, then offer job 5.
 
 **"Post the winner."** Three choices; they pick:
 
-- **Post it to the main feed as a new post** (recommended). With their yes, set the card's `Lane` to Main feed, note the winning file in `notes.md`, and hand it to the Poster, who uploads a fresh copy 16 to 24 hours after the trial went out and asks for its own yes before scheduling.
+- **Post it to the main feed as a new post** (recommended). The winner goes to the Poster as its own video, with its own folder and card, so the Poster finds exactly one finished file. With their yes:
+  1. Make a new folder `content/shortform/7-ready-to-post/YYYY-MM-DD-<short title>-winner/` (today's date) with an `export/` folder and a `notes.md`.
+  2. **Copy** the one winning file into its `export/`. Copy, never move, and copy no other version.
+  3. In its `notes.md`, write which video it came from (the original's folder path and Post URL), which trial it won, the date, and its text hook.
+  4. Make it a card of its own, laid out as `noeai-shortform-ideator/references/card.md` says: Status `Ready to Post`, Lane `Main feed`, the same title with "(trial winner)" at the end, and one line naming the original video and its link. With Notion not linked, the card is `card.md` in the new folder.
+  5. Leave the original alone: its folder stays where it is (`8-posted/` or `7-ready-to-post/`), and its card keeps its Status, its Lane, its Post URL and its Trial results note. Add one line to that note: "Winner sent to the Poster as its own video on <date>".
+  6. Hand the new folder to the Poster, who uploads it as a fresh post 16 to 24 hours after the trial went out and asks for its own yes before scheduling.
+
+  *Why a folder and card of its own: the Poster takes a video from `7-ready-to-post/` with one finished file, and passes over any video with several hook versions or with Lane set to Trial Reel. The original is often already in `8-posted/`, and moving it back would make a posted video look unposted.*
 - **Graduate it in the app themselves.** Their call; tell them once that the "share to everyone" button keeps the trial's original date, so the post lands lower on their profile and tends to get less reach than a new post.
 - **Leave it.**
 

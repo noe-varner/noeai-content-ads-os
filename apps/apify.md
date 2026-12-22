@@ -25,4 +25,4 @@ In `reference/config.md`:
 - under "Research": `Analyse outliers automatically: yes` (or `no`) and `Most videos a day: 10` (your number)
 
 ## More
-How a breakdown is made is in the `noeai-analyze-content` skill. The agent sets a spending limit on every run, never goes past your daily number without asking, and tells you what was spent at the end of each run. You can change either answer any time by telling your Researcher.
+How a breakdown is made is in the `noeai-analyze-content` skill. The agent sets a spending limit on every run, never goes past your daily number without asking (each daily routine may use half of it), counts every reel it sends, including one nobody speaks in, because Apify charges for those too, and tells you what was spent at the end of each run. You can change either answer any time by telling your Researcher.

@@ -35,6 +35,7 @@ python3 .claude/skills/noeai-shortform-editor/scripts/review_page.py \
   --beats '[[0,"Hook"],[3.8,"Screenshot"]]' --config reference/config.md
 ```
 
+- `--out` holds only the page's files. If anything else is in it, the script stops and deletes nothing. *Why: it rebuilds that folder, and your other files must never be in the way.*
 - `--out` stays inside the video's folder. *Why: the publishing tool can refuse files from outside the folder you are working in.*
 - `--beats`: seconds on the finished cut, one per visual change. Read them off the timeline: start frame ÷ the timeline's frames per second (in Edits, `elements` gives each start in seconds already). No overlays means just `[[0,"Hook"],[<body start>,"Body"]]`.
 - `--config`: the script reads the accent colour, the text colour on it and the font from `## Editing style`. If those are empty the page is plain grey with a blue button. Only the button, the pins and the note edge take their colour; the page itself stays neutral so it reads in light and dark.

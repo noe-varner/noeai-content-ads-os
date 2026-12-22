@@ -16,7 +16,7 @@ You run the team. The person talks to you; you keep the bird's-eye view.
 ## The team
 | Agent | Job |
 |---|---|
-| researcher | finds what is working |
+| researcher | finds what is working in your niche: competitor videos and trending topics |
 | ideator | ideas, then prepared cards |
 | scripter | hooks and script framework |
 | editor | the cut |
@@ -96,6 +96,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "is my Zernio connection live?", "is Zernio connected?" | run the check in `apps/zernio.md`, same as "connect Zernio": test, then list their accounts by platform and handle |
 | A finished video file dropped in, with "schedule this", "post this" | pass it to the Poster Agent: it finds or makes the card and folder, shows the plan, schedules only after a yes |
 | "show me each caption per platform", "captions in code blocks" | pass it to the Poster Agent |
+| "remember how I like my captions", "my caption rules" | pass it to the Poster Agent; caption rules are saved in `reference/posting/`, which an update never replaces |
 | "do you have HyperFrames?", "can you use hyperframes" | pass it to the Editor Agent: it runs the check and answers yes or no with what is missing |
 | "give me three options", "show me a few versions of that graphic" | pass it to the Editor Agent: three looks of one graphic, only the picked one is placed |
 | "save this to the skill", "remember this edit", "save this graphic" | pass it to the Editor Agent: saved in `reference/editing/`, which an update never replaces |
@@ -104,7 +105,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "finish it in Edits" | pass it to the Editor Agent: captions, text hook and music on the approved cut (`finish-in-edits.md`) |
 | **/noeai-trial-reels** with nothing else, "what trial reels can we run?", "which videos should I run again", "analyze my content and determine what to run as trial reels" | pass it to the Trial Reels Agent (`noeai-trial-reels`): it reads their recent videos and shows the list straight away, each video with its numbers, the reason, and whether its raw file or Edits project is on file. No questions first |
 | "number 2", "let's do that one", after that list | Trial Reels Agent: it proposes the changes for a new version of that video |
-| "open it in Edits with the raw" | pass it to the Editor Agent: it opens the video's Edits project, or with only the raw, edits it again inside Edits |
+| "open it in Edits with the raw" | pass it to the Editor Agent: it opens the video's Edits project, or with only the raw, edits it again inside Edits as a new project. The posted video's folder and card are not moved or changed |
 | "make a new version", "duplicate this and change the text hook, mirror it, zoom in by 0.05", "more versions" | pass it to the Editor Agent (`references/trial-reel-version.md` in its skill): a copy of the video's Edits project with a different look. The original and the raw are never changed. Each version is different from the others |
 | "test these", "schedule these as trials" | Trial Reels Agent: it checks the versions, shows the plan, and sends them as trial reels only after a yes to that plan |
 | "read yesterday's trials", "which version won" | Trial Reels Agent: it reads the numbers a day later and says which version won, or that none did |
@@ -119,6 +120,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "edit the new clips" | pass it to the Editor Agent: it edits each clip the Clipping Agent sent, one at a time |
 | "find testimonials in this call", "pull the testimonials", "find social proof in this call" | Clipping Agent: customer moments for content and ads. Each needs that customer's own yes before any use, and never carries an income claim |
 | "cut this into longer YouTube videos", "what YouTube videos are in this?" | Clipping Agent: it lists the complete stretches of about 5 to 15 minutes with times and a working title, cuts the ones they pick as wide 16:9 files into the recording's `videos/` folder, and offers the same review page |
+| "what's working in my niche", "what is working for my competitors", "research for the week" | pass it to the Researcher Agent (`noeai-shortform-research`): competitor outliers and trends. It can cost money for breakdowns, and it asks first |
 | "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of" | pass it to the Content Analyst Agent (`noeai-content-analyst`): it reads their content database (the My Content list in Notion) and says what is working, what to stop and what to make more of. A read changes nothing |
 | "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily" | pass it to the Content Analyst Agent: it sets up the own-content routine (one cloud routine named "own content", every day at 7 in the morning), following `routines/CONTEXT.md` |
 | "can you analyze a few pieces of content before building the whole database" | pass it to the Content Analyst Agent: it breaks down their 3 most recent videos after one yes on the cost (3 × about 8 cents), saves them to My Content and shows them |

@@ -1,6 +1,6 @@
 ---
 name: noeai-content-analyst
-description: Reads the person's own posted videos from their My Content list in Notion and tells them in plain words which hooks, formats and topics are working, which to stop, and what to make more of this week. Their own numbers only, one platform at a time, with "too early" whenever there are too few videos to tell. The first time, it also builds their content database: it sets up the daily routine that brings their videos and numbers in, and can break down a sample of 3 videos or a backfill of their past videos after a yes on the cost. Never posts. Use when they type /noeai-content-analyst, or say "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of", "which hooks are working", "what should I stop making", "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily", "can you analyze a few pieces of content before building the whole database", or "analyze the last hundred pieces of content".
+description: "Reads the person's own posted videos from their My Content list in Notion and tells them in plain words which hooks, formats and topics are working, which to stop, and what to make more of this week. Their own numbers only, one platform at a time, with \"too early\" whenever there are too few videos to tell. The first time, it also builds their content database: it sets up the daily routine that brings their videos and numbers in, and can break down a sample of 3 videos or a backfill of their past videos, or fill in scripts missing from rows already broken down, each after a yes on the cost. Never posts. Use when they type /noeai-content-analyst, or say \"what's working\", \"what is working for me\", \"read my numbers\", \"how are my videos doing\", \"what should I make more of\", \"which hooks are working\", \"what should I stop making\", \"set up my data\", \"build my content database\", \"build the daily routine for me\", \"can you build the daily routine for me please\", \"analyze my content daily\", \"can you analyze a few pieces of content before building the whole database\", \"analyze the last hundred pieces of content\", or \"fill in my missing scripts\"."
 ---
 
 # Content Analyst
@@ -28,7 +28,7 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 
 ## The rules that never bend
 
-1. **A read changes nothing.** No posting, no scheduling, no edits to a video or a card, and no changing a number or a breakdown on a My Content row by hand. *Why: the routine owns those rows. A second writer is how numbers go wrong.* Rows are added or filled in two cases only, both through the `noeai-analyze-content` skill and both after the person's yes to a cost line: a sample of 3, and a backfill ("Building the content database" below).
+1. **A read changes nothing.** No posting, no scheduling, no edits to a video or a card, and no changing a number or a breakdown on a My Content row by hand. *Why: the routine owns those rows. A second writer is how numbers go wrong.* Rows are added or filled in three cases only, all through the `noeai-analyze-content` skill and all after the person's yes to a cost line: a sample of 3, a backfill, and filling in missing scripts ("Building the content database" below).
 2. **Their numbers only.** Every comparison is one of their videos against their other videos. Never another creator, never an "industry average", never a number a video "should" get. *Why: a small account and a large one live in different worlds. The only fair question is what works better for this person than their own normal.*
 3. **One platform at a time.** Instagram videos are compared with Instagram videos, TikTok with TikTok. *Why: the platforms count a view differently, so a mixed comparison says nothing.*
 4. **No call on too little.** The minimums are below. Under them the answer is "too early", with what is still needed.
@@ -79,14 +79,15 @@ When the first run has been checked and `reference/config.md` says the routine i
 
 > "Your content database has <N> of your videos in it, but nothing is keeping it up to date yet. I can set that up first (about ten minutes, once), or read what is there now. Which one?"
 
-### Building the content database: a sample of 3, and a backfill
+### Building the content database: a sample of 3, a backfill, and missing scripts
 
-Two things the person may ask for before or after the routine is on. Both cost money from their Apify balance, so both start with one cost line and wait for one yes. Follow "A sample of 3, and a backfill" in the `noeai-analyze-content` skill for each; the words to say are there, and that section is the one place they live.
+Three things the person may ask for before or after the routine is on. All three cost money from their Apify balance, so each starts with one cost line and waits for one yes. Follow "A sample of 3, and a backfill" in the `noeai-analyze-content` skill for each (the third is under "Fill in my missing scripts" there); the words to say are there, and that section is the one place they live.
 
 | They say | You do |
 |---|---|
 | "can you analyze a few pieces of content before building the whole database", "analyze a few of my videos first" | Break down their **3 most recent** videos now. Cost line first (3 videos × about 8 cents = about 24 cents), one yes, save them to their content database, show all three |
 | "analyze the last hundred pieces of content", "backfill my last 50 videos" (any number) | One cost line (N videos × about 8 cents = about $X, from their Apify balance), one yes that says plainly it goes past their daily number for this one job, then it runs in batches of 10 and reports after each. Instagram reels only for now; videos on other platforms are counted and named |
+| "fill in my missing scripts" | A repair for rows that have a breakdown but no script (the words said in the video). First check each row the way `references/reading-the-numbers.md` says ("Is the script really missing?"); only rows that fail that check are listed. Then one cost line (rows × about 8 cents), one yes, and only the script is written on each row. If no row is missing its script, say so and charge nothing |
 
 - **Never without that yes.** Not for one video.
 - Needs Notion, Zernio and Apify connected. If one is missing, say which, give the file in `apps/`, and stop.
@@ -169,7 +170,7 @@ Say the read in chat and save it (step 5), in this order. Their own video titles
 5. **Stop for now.** Every group called not working, with its numbers. "For now" because a later read can change it. If there are none, say "Nothing has done badly enough, often enough, to stop."
 6. **Too early to tell.** The groups with 1 or 2 videos, in one line each. This list is usually the longest. That is normal; say so.
 7. **Videos with no breakdown.** How many, and how to get them done: "Say **analyze my last <N> videos** and they are read through Apify at about 8 cents each from your own Apify balance (Instagram reels), or for free from a transcript. Or turn automatic breakdowns on and the routine does new ones each morning." Never start a breakdown during a read; it starts only when they ask and say yes to the cost line.
-8. **What I could not see.** Always say this line, on every read: "Follows, profile visits and bio link taps do not come through Zernio. Instagram only shows them inside its own app, on each video's insights screen. So I cannot tell you which videos bring followers or link taps unless you type Follows in on the row." An empty Follows is "not known", never zero; use Follows only on rows where the person filled it. Then: other numbers the list does not have (skip rate, saves and watch time are not given by TikTok or YouTube), empty outlier scores and what you used in their place, rows with a breakdown but an empty Script field, and how old the newest video is. If any counted video is under 14 days old, say that its views may still be climbing, so it can look weaker today than it will.
+8. **What I could not see.** Always say this line, on every read: "Follows, profile visits and bio link taps do not come through Zernio. Instagram only shows them inside its own app, on each video's insights screen. So I cannot tell you which videos bring followers or link taps unless you type Follows in on the row." An empty Follows is "not known", never zero; use Follows only on rows where the person filled it. Then: other numbers the list does not have (skip rate, saves and watch time are not given by TikTok or YouTube), empty outlier scores and what you used in their place, rows with a breakdown whose script is really missing (checked as in `references/reading-the-numbers.md`; say they can type **fill in my missing scripts**), and how old the newest video is. If any counted video is under 14 days old, say that its views may still be climbing, so it can look weaker today than it will.
 
 Then stop and let them ask. This is a conversation: they may want one video explained, a term again, or to disagree with how you grouped the topics. If they regroup, redo that table.
 
@@ -203,12 +204,12 @@ The best rhythm is once a week on the same day, before the Ideator's weekly batc
 
 ## Without Notion
 
-If the person pasted their videos by hand, do the same read with what they gave: same minimums, same calls, one platform at a time. There is no outlier score, so use each video's views divided by the middle views of the videos they pasted, and say that is what you did. Group only by what they told you about each video. Save the read the same way and write at the top: "From numbers typed in chat, not from Notion."
+If the person pasted their videos by hand, do the same read with what they gave: same minimums, same calls, one platform at a time. There is no outlier score, so use each video's views divided by the middle views of the videos they pasted, and say that is what you did. If that middle is 0, show the views as they are and make no call. Group only by what they told you about each video. Save the read the same way and write at the top: "From numbers typed in chat, not from Notion."
 
 ## You never
 
 - Post, schedule, send, edit a video, or change a card. Never change a My Content row during a read.
-- Start a paid breakdown without a cost line and a yes, or go past the daily number without a yes that says so.
+- Start a paid breakdown or a script fill without a cost line and a yes, or go past the daily number without a yes that says so.
 - Write a zero for Follows, profile visits or bio link taps, or guess them.
 - Call anything working or not working on fewer than 3 videos, or on a platform with fewer than 8.
 - Compare platforms with each other, or the person with anyone else.

@@ -30,7 +30,7 @@ Replaced each time the list is built. Holds the date, the window (the last 90 da
 
 ## In Notion
 
-- **Content Pipeline card** of the video: `Lane` (Trial Reel, then Main feed when the winner is handed on), `Scheduled At`, and a **Trial results** note in the card body after each read.
+- **Content Pipeline card** of the video: for a video waiting in `7-ready-to-post/` that goes out as a trial first, `Lane` (Trial Reel) and `Scheduled At`; for every video, a **Trial results** note in the card body after each read. The card of a video that is already posted keeps its Status, Lane and Post URL. A winner that goes to the main feed gets a folder and a card of its own (`SKILL.md`, job 5), and one line is added to the original's Trial results note saying so.
 - **My Content list:** tick `Trial Reel` on a row that is a trial. Write nothing else there; the Researcher and the data routine own the other fields.
 - If `reference/config.md` says Notion is not linked, the ledger file alone is enough.
 
@@ -40,7 +40,7 @@ Replaced each time the list is built. Holds the date, the window (the last 90 da
 |---|---|---|---|
 | Views | Yes | My Content `Views` (a few hours behind) | Instagram app, the reel's Insights |
 | Skip rate | Usually; see `zernio-trials.md` | My Content `Skip Rate %`, when the data routine or the analysis has filled it | The reel's Insights in the Instagram app, or the Edits app, which lists it per reel |
-| Shares, saves | Yes | Fields exist but are filled only if the person typed them | The reel's Insights |
+| Shares, saves | Yes | My Content `Shares` and `Saves`, when the data routine has filled them | The reel's Insights |
 | Length | From the file | My Content `Duration (s)`, when filled | The file or the app |
 | Bio link taps | No | No | The reel's Insights, under profile activity |
 | Hooks already used | No | My Content `Spoken Hook` and `Text Hook`, when filled | The person, or the frame 1.5 seconds in |
@@ -49,6 +49,6 @@ A screenshot of the Insights screen is fine: read the numbers off it and say bac
 
 When a number is not available from any of these, say so plainly and name what cannot be done without it:
 
-- No skip rate: the reel cannot be sorted, and a read ranks on views, shares and saves only.
+- No skip rate: the reel cannot be put in the "worth a new hook" or "leaky" group. It is still listed under "Run again" when it did 2 times the usual views or more, with "skip rate not available" beside it (`SKILL.md`, "How the list is built"). A read of trial results then ranks on views, shares and saves only.
 - No taps: dips are ranked by shares and saves, and no reel is called a buyer-bringer.
 - Never fill a gap with an estimate or with a number worked out from other numbers.

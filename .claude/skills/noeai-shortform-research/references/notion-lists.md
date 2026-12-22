@@ -13,7 +13,7 @@ Use whatever Notion connection the person's AI app has. Before the first write o
 
 ## Write rules
 
-1. **The URL is the key.** Look the URL up in the list before every write. Notion does not merge rows for you, so skipping the lookup makes duplicates.
+1. **The video's id is the key.** The id is the part of the link that names the video (the code after `/reel/` on Instagram, the number on TikTok, the 11 characters after `v=`, `/shorts/` or `youtu.be/` on YouTube). Search for a row whose URL contains that id before every write; never cut a link at the "?". Notion does not merge rows for you, so skipping the lookup makes duplicates.
 2. **New video: add a row.** Fill what you have and leave the rest empty.
 3. **Video already there: refresh numbers only.** Views, Outlier Score, Likes and Comments. Leave every text field as it is.
 4. **Never write an empty value over a filled one.** The person may have typed it in.

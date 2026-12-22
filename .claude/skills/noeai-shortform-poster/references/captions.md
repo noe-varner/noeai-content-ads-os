@@ -98,8 +98,24 @@ How to plan a week of content in ten minutes.
 
 ## When they rewrite your caption
 
-Use their version. Add one line under "Your changes" saying what they changed and the rule it implies, and follow it next time.
+Use their version. Then save the rule it implies, so the next caption follows it without being told.
 
-## Your changes
+**Where it goes: their folder, never this skill's.** Their caption rules live in `reference/posting/my-caption-rules.md` in the workspace. Make the folder and the file the first time you need them, with the heading `# My caption rules`. Add one line per rule: what they changed, the rule it implies, and the date.
 
-(empty)
+```
+# My caption rules
+
+- Follow line is "Follow for the next one", not "Follow @handle for more". (12 Jan 2027)
+- No emoji in the TikTok offer line. (3 Feb 2027)
+```
+
+*Why not in this file: an update replaces everything in `.claude/skills/` with the newest version, so a rule written here is wiped. `reference/` belongs to the person and an update never touches it.*
+
+**Read that file before you write any caption.** Where one of their rules and this page disagree, their rule wins. The rules under "Rules that hold everywhere" about income promises, invented results and sponsored videos still hold whatever is saved there.
+
+**Rules saved the old way (do this once).** Older versions of this system wrote these rules at the bottom of this file, under a heading "Your changes". If `reference/posting/my-caption-rules.md` does not exist yet, look for old rules in two places:
+
+1. This file: a "Your changes" heading with lines under it other than "(empty)".
+2. Each folder in `.noeai-backup/`, newest first, at `.claude/skills/noeai-shortform-poster/references/captions.md`: the same heading. *Why there: an update keeps a copy of every file it replaces, so rules an update wiped from this file are still in that copy.*
+
+Copy every rule you find into the new file, once each, and tell the person in one line: "I moved your 3 caption rules to `reference/posting/my-caption-rules.md`, where an update cannot replace them." If you find none, make nothing and say nothing. Never write a rule back into this file.

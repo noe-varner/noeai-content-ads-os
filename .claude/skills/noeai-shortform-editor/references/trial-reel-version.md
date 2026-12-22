@@ -4,6 +4,15 @@ Use this when the person, or the Trial Reels agent, asks for a copy of a finishe
 
 The words said stay the same. Only the look changes. The original project and the raw are never changed.
 
+**A trial version is a new item, never the original video again.** The original has usually been posted: its folder sits in `content/shortform/8-posted/` and its card says Posted. Making a version changes none of that:
+
+- **The original's folder stays in the stage it is in.** Never move it to `5-editing/`, `6-review/` or `7-ready-to-post/`.
+- **The original's card is not changed by you.** Not its Status, its Lane, its Video files lines or its Post URL.
+- **Nothing already in the original's `export/` folder is replaced or renamed.** Its review copies (`v1-review.mp4` and so on) and its finished files stay as they are.
+- **Each version has its own name everywhere:** its own Edits project (`<project name> - v2`), its own working folder inside the original video's folder (`<the video's folder>/trial/v2/`), and its own export file (`<video title> - trial v2.mp4`). Version 3 uses v3, and so on.
+
+*Why: the stage a folder sits in and the Status on its card say where a video is. A posted video that is moved back to Editing looks unposted to every other agent, and the Poster could send it out again.*
+
 **Words used here**
 - **Edits project:** the editable version of a video inside Instagram's Edits app: the recording with the text hook, captions and music on top as separate pieces.
 - **Change set:** the list of changes that make one new version. It comes from the person's own words or from the Trial Reels agent.
@@ -18,7 +27,7 @@ A video downloaded from Instagram has its text hook and captions burned into the
 | You have | What you do |
 |---|---|
 | The video's **Edits project** | Copy the project and change the copy (sections 1 to 5) |
-| Only the **raw** in the video's `raw/` folder | Edit it again inside Edits with the new look: `edit-in-edits.md`, using the change set for the text hook, colours, mirror, zoom and music. Tell them it is a full edit, so it takes longer than a copy |
+| Only the **raw** in the video's `raw/` folder | Edit it again inside Edits, as a new project, with the new look: section 1b below. Tell them it is a full edit, so it takes longer than a copy |
 | Neither | Say: "I have no raw file or Edits project for this one, so I cannot change it. Drop the raw recording in `<the video's folder>/raw/` or open its project in Edits." Then stop |
 
 The raw is kept untouched in the video's folder (`SKILL.md`, rule 1), so for any video edited here it should still be in `raw/`.
@@ -38,7 +47,30 @@ The raw is kept untouched in the video's folder (`SKILL.md`, rule 1), so for any
 3. Name the copy `<project name> - v2` (v3, v4 for more): `renameProject` with the copy's `id`, or `setTitle` once it is open.
 4. `openProject` the copy (pass its `id` and `name` from `projects`). Call `title` and check it is the copy before you change anything.
 
+## 1b. Only the raw: edit it again as a new project
+
+Use this in place of section 1 when there is no Edits project to copy. You borrow the cutting steps from `edit-in-edits.md`, and you leave out every step in that file that moves the folder, changes the card or makes a review copy. Those steps are for a video on its first way through, and this video has already been through.
+
+1. **Make the version's working folder:** `<the video's folder>/trial/v2/` (v3, v4 for more), inside the original video's folder, wherever that folder sits. Put a `notes.md` in it with the date, the change set, and the name of the Edits project you are about to make. Your keep list and anything else you write while working goes here.
+2. **Read, and change nothing:** the card (its Hooks and Script) and the "Raw intake" section of the video's `notes.md`, so you keep the same takes the original kept. Read `## Editing style` in `reference/config.md`.
+3. **Do these parts of `edit-in-edits.md`, and only these:**
+   - Section 0 (can you reach Edits).
+   - Section 2 (new project, and the raw), with the project named `<video folder name> - trial v2`. The raw is only pointed at, never changed. If Edits cannot read the folder and you copy the raw to Movies, use `~/Movies/<video folder name> - trial v2/`.
+   - Sections 3 and 4 (find the takes, cut). Same words as the original.
+   - Section 5 (zooms), only if the change set has a zoom.
+   - Section 6 (voice, captions, text hook, music), using the change set for the text hook words, colours, font and song.
+4. **Skip these parts of `edit-in-edits.md`, every time:**
+   - Section 1's first step: the folder to `5-editing/` and the card to **Editing**.
+   - Section 7, steps 4 and 5: the `vN-review.mp4` export, the folder to `6-review/`, the card to **Review**, and the review page.
+   - Section 8 (notes from the review page). The person looks at a version in Edits, as section 4 of this file says.
+   - Section 9 (approved): the three finished files, the Video files lines on the card, and the move to Ready to Post.
+5. Make any change in the change set that the edit did not already cover (mirror, speed, a filter) from the table in section 3 below. Then carry on at section 4 of this file: check, show them, and export under the version's own file name.
+
+If you catch yourself about to move the video's folder, set the card's Status, or write a file named `v1-review.mp4`, stop: that is the first-edit path, not this one.
+
 ## 2. Read the copy
+
+After section 1b, the "copy" is the new project you just made.
 
 `elements` lists every piece. Write down:
 
@@ -84,9 +116,10 @@ Their changes win: if they move or reword something in Edits, read the project b
 Only after they say it is good ("export it", "test these", "looks good").
 
 1. `setExportSettings` with all six, as `edit-in-edits.md` section 7 step 3.
-2. `export` with `path` = the video's `export/` folder plus `<video title> - trial v2.mp4`. It answers "ok" straight away, even when the export then fails. Call `exportStatus` every few seconds until `state` is `complete`. A `state` that starts with `error` means nothing was saved; a permission error is the folder problem in `edit-in-edits.md` section 2.
-3. Check the file is there and is not the same length in whole seconds as another version of this video, unless speed and trims were left alone on purpose.
-4. Hand back to the Trial Reels agent, or say to the person, one line per version: the file's path, its text hook, and every change made. *Why: the Trial Reels agent writes the changes in its ledger, which is how the person learns which changes work on their account.*
+2. `export` with `path` = the original video's `export/` folder plus `<video title> - trial v2.mp4` (v3, v4). Look in the folder first: if a file with that name is already there, use the next number. Never export over a file that exists, and never use a review-copy name (`v1-review.mp4`) or a finished-file name for a version. The folder itself stays in the stage it is in. It answers "ok" straight away, even when the export then fails. Call `exportStatus` every few seconds until `state` is `complete`. A `state` that starts with `error` means nothing was saved; a permission error is the folder problem in `edit-in-edits.md` section 2.
+3. Check the file is there, then run the same length check the Trial Reels agent runs before a send (gate 3 in the `noeai-trial-reels` skill, `references/checks.md`): read each version's length, and no two versions of this video may be the same length in whole seconds. If two match, do not hand them back yet. Tell the person, and offer one small change to one of them: trim a part of a second of silence off the very start or end (never a word), or make it 0.02 to 0.05 faster. After their yes, make it and export again. *Why check here: a version that fails that gate is sent back to you anyway, after the person has already said it is good.*
+4. Add one line for the version under a "Trial versions" heading at the end of the video's `notes.md` (add the heading if it is not there; change nothing above it): the date, the file name, the Edits project name, its text hook and every change made. Write nothing on the card.
+5. Hand back to the Trial Reels agent, or say to the person, one line per version: the file's path, its text hook, and every change made. *Why: the Trial Reels agent writes the changes in its ledger, which is how the person learns which changes work on their account.*
 
 You do not post, schedule or send. Sending a trial reel is the Trial Reels agent's job, and only after the person's yes for that send.
 
@@ -99,6 +132,7 @@ Say it plainly, once: these are the changes people use so Instagram treats a cop
 **Checked against Edits' own tool list (December 2026), argument names read, not run on a project:** `appState`, `projects`, `openProject`, `closeProject`, `saveProject`, `renameProject`, `setTitle`, `title`, `elements`, `captions`, `editText`, `setTextStyle`, `setEmphasis`, `setTextFont`, `listFonts`, `listCatalog`, `setCaptionHighlights`, `setCaptionHighlightColor`, `setFlip`, `getTransform`, `setTransform`, `setTransformKeyframes`, `setSpeed`, `deleteCaptions`, `removeMusicTrack`, `selectById`, `delete`, `listMusicTracks`, `searchMusic`, `addSongToComposition`, `setVolume`, `listFilters`, `applyFilter`, `frameSheet`, `setExportSettings`, `export`, `exportStatus`.
 
 **Not confirmed: do not promise these**
+- Section 1b (a new project from the raw) has not been run end to end. Its cutting steps are the ones in `edit-in-edits.md`, which were run; leaving out the folder, card and review steps was not tested on a real video.
 - A tool that copies a whole project. Inside a project, Edits listed none; whether the home screen offers one was not checked. That is why section 1 looks for it and has a by-hand line.
 - The by-hand menu names in the table (Transform, Flip, Replace, Duplicate). Edits moves its menus between versions; if the person cannot find one, ask what they see.
 - Whether captions, the text hook and the music follow a speed change by themselves.

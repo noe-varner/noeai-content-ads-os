@@ -7,11 +7,11 @@ description: Checks whether a newer version of the NoeAI Content and Ads OS is o
 
 New versions of this system come out as it improves: new agents, new skills, fixes. This skill finds out what is new and tells the person what it means **for them**. It does not change anything until they say yes.
 
-**Words used here.** The *system files* are the parts that came with the download and that the person does not fill in: the skills, the agents, the app pages, the routines and the map files. *Their files* are everything they made: their guides and voice in `reference/`, and everything inside `content/`, `ads/` and `funnels/`.
+**Words used here.** The *system files* are the parts that came with the download and that the person does not fill in: the skills, the agents, the app pages, the routines and the loose files at the top of the folder. *Their files* are everything they made: their guides and voice in `reference/`, and everything inside `content/`, `ads/` and `funnels/`. A *map file* is a `CONTEXT.md`: the short page in a folder that tells an agent what is in it. The map files inside `content/`, `ads/` and `funnels/` count as theirs, because they sit in their folders.
 
 ## The one rule
 
-**Their files are never touched.** Not their guides, not their voice, not `reference/config.md`, not a single video, ad or flow. An update only ever adds or replaces system files, and only after a yes. *Why: an update that eats someone's customer guide is worse than no update.*
+**Their files are never touched.** Not their guides, not their voice, not `reference/config.md`, not a single video, ad or flow, and not a map file inside `content/`, `ads/` or `funnels/`. An update only ever adds or replaces system files, and only after a yes. The script refuses to write any file inside those four folders; the one thing it adds there is a new, empty folder. *Why: an update that eats someone's customer guide is worse than no update.*
 
 ## Step 1: Check
 
@@ -54,7 +54,9 @@ Then run the plan, so you can tell them exactly what an update would touch:
 python3 .claude/skills/noeai-update/scripts/update.py plan
 ```
 
-It downloads the latest version to a temporary place and compares. It returns the system files that are new, the ones that would be replaced, and any new empty folders. It changes nothing.
+It downloads the latest version once, compares, and keeps that download in `.noeai-backup/pending/` for step 4. It returns the system files that are new, the ones that would be replaced, and any new empty folders. It changes nothing of theirs.
+
+**If the plan lists `map_files_left_alone`:** the latest version has a newer map file for one of their own folders. The update will not replace it. Tell them in one line, for example: "There is a newer map for your content folder. I leave yours as it is; the new one will be kept beside the backup if you want to see it." Never copy it in yourself. *Why: it sits in their folder, and they may have changed it.*
 
 Tell them, in words: how many things would be added, how many replaced, and "your guides, your voice, your videos, your ads and your settings are not touched". Do not list file paths unless they ask.
 
@@ -70,7 +72,9 @@ On a yes:
 python3 .claude/skills/noeai-update/scripts/update.py apply
 ```
 
-It copies every file it is about to replace into `.noeai-backup/<old version>-<date>/`, then adds and replaces system files only. Read the result back to them in one or two lines.
+It installs the same download the plan looked at, so they get exactly what they said yes to, even if a newer version came out in the meantime. It copies every file it is about to replace into `.noeai-backup/<old version>-<date>/`, then adds and replaces system files only. Read the result back to them in one or two lines. If it lists `map_files_left_alone`, say where the newer copies are (`newer_map_files_kept_in`) and that theirs were not changed.
+
+If it answers "Run `plan` first" or "The plan is more than a day old": run the plan again, tell them what it shows now, and ask again. *Why: a yes covers the plan they were shown, not a later one.*
 
 If they named files to leave alone, do not run `apply`. Copy the other files across yourself from the plan's list, one by one, backing each up first.
 
@@ -84,7 +88,7 @@ Close with what they can do now that they could not before, in one line.
 
 ## You never
 
-- Change, move or delete anything in `reference/`, `content/`, `ads/` or `funnels/` (other than adding a new empty folder or a new line in `reference/config.md`).
+- Change, move or delete anything in `reference/`, `content/`, `ads/` or `funnels/` (other than adding a new empty folder or a new line in `reference/config.md`). That includes the map files (`CONTEXT.md`) inside them: report a newer one, never copy it in.
 - Update without a yes, or on a schedule.
 - Delete a skill or agent the person has, even if the latest version no longer has it. Say it was retired and what replaced it, and let them choose.
 - Remove the backup folder. Tell them it is there; it is theirs to delete.

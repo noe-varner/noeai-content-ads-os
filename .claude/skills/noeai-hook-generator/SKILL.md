@@ -1,6 +1,6 @@
 ---
 name: noeai-hook-generator
-description: Pulls hooks that fit the format of the video the person is about to film, from hooks that already worked: their own past videos (lowest skip rate first), the Viral Hooks list and the Competitor Outliers list in Notion. Shows each source hook word for word with its text hook, its numbers and its link, ranked by fit, then rewrites the best three onto the person's topic. Use when they say "give me hooks", "hooks for this video", "better hooks", "more hook options", "what should my first line be", or when the Scripter reaches its hook step. Works with Notion not linked. For the full script use noeai-shortform-scripter.
+description: "Pulls hooks that fit the format of the video the person is about to film, from hooks that already worked: their own past videos (lowest skip rate first), the Viral Hooks list and the Competitor Outliers list in Notion. Shows each source hook word for word with its text hook, its numbers and its link, ranked by fit, then rewrites the best three onto the person's topic. Use when they say \"give me hooks\", \"hooks for this video\", \"better hooks\", \"more hook options\", \"what should my first line be\", or when the Scripter reaches its hook step. Works with Notion not linked. For the full script use noeai-shortform-scripter."
 ---
 
 # Hook generator

@@ -6,10 +6,14 @@ A routine is a saved instruction Claude runs by itself on a schedule. This one k
 
 1. Reads your posts from Zernio, on the platforms you chose.
 2. Adds a row for each video that is new.
-3. Breaks down each new video with Apify: the words said and the opening frames, up to your daily number.
+3. Breaks down each new Instagram reel with Apify: the words said and the opening frames, up to this routine's share of your daily number.
 4. For videos that are already broken down, it only refreshes the numbers. Nothing else on those rows changes, and they are never paid for twice.
 
-A **breakdown** is read with Apify, a pay-as-you-go service, at about 8 cents a video from your own Apify balance. The routine only does this if you said yes, and never more videos in a day than the number you chose. The same daily number covers both routines together.
+A **breakdown** is read with Apify, a pay-as-you-go service, at about 8 cents a video from your own Apify balance. Apify charges for every reel it reads, including one nobody speaks in. The routine only does this if you said yes.
+
+**Your daily number is split in two.** This routine may use half of it (rounded down) and the competitor routine the other half. *Why a split: the two routines run by themselves and cannot talk to each other, so each gets its own share and the two together can never go past your number.* With a daily number of 10, this routine breaks down at most 5 videos a day, about 40 cents.
+
+**Breakdowns are Instagram reels only.** If Instagram is not one of the platforms you chose, this routine breaks nothing down and spends nothing.
 
 Your videos and their numbers come from Zernio, the app you post with. It reads every video on the accounts you connected there, including ones you posted by hand in the app. It does not need Sandcastles. It posts nothing and messages nobody.
 
@@ -34,15 +38,15 @@ Copy everything in the box into a new Claude routine. Fill in the six blanks mar
 You keep my content database (the "My Content" list in Notion) up to date with my own short videos. Work alone and do not ask me questions.
 
 THE JOB, EVERY RUN
-Read my posts from Zernio on the platforms I chose. Add a row for each new video. Break down each new video with Apify (the words said and the opening frames), up to my daily number. For a video that is already broken down, only refresh its numbers.
+Read my posts from Zernio on the platforms I chose. Add a row for each new video. Break down each new Instagram reel with Apify (the words said and the opening frames), up to this routine's share of my daily number. For a video that is already broken down, only refresh its numbers.
 
 MY DETAILS
 - My Content list id (inside my "Content & Ads OS" database in Notion): <<< PASTE YOUR MY CONTENT LIST ID HERE >>>
-- Competitor Outliers list id (same database; read it only to count today's breakdowns, never write to it): <<< PASTE YOUR COMPETITOR OUTLIERS LIST ID HERE >>>
+- Competitor Outliers list id (same database; read it only to count what was sent to Apify today, never write to it): <<< PASTE YOUR COMPETITOR OUTLIERS LIST ID HERE >>>
 - My handles, one per line, with the platform: <<< PASTE YOUR HANDLES HERE, for example: @yourname on Instagram / @yourname on TikTok / @yourname on YouTube >>>
 - Which platforms (read only these): <<< Instagram, TikTok, YouTube, ANY MIX, FOR EXAMPLE: Instagram >>>
 - Break videos down automatically: <<< yes OR no >>>
-- Most videos a day: <<< A NUMBER, FOR EXAMPLE 10 >>>
+- Most videos a day (both routines and my chats together; this routine's share is half of it, rounded down): <<< A NUMBER, FOR EXAMPLE 10 >>>
 
 If any blank above still shows the <<< >>> marks, stop and say "The routine has a blank that was not filled in."
 
@@ -56,16 +60,20 @@ Never add, rename or delete a field or a dropdown choice.
 
 STEP 2. READ MY POSTS FROM ZERNIO (read only)
 Use the Zernio tool that returns post analytics. For each account kept in step 1, ask for that account's posts with source "all" (this includes videos I posted by hand in the app, not only ones scheduled through Zernio), newest first, 50 a page, and read every page.
-- If the My Content list has no rows yet, read the last 90 days. Otherwise read the last 30 days.
+- If the My Content list has fewer than 10 rows whose Title does not start with "EXAMPLE", read the last 90 days. Otherwise read the last 30 days. Rows whose Title starts with "EXAMPLE" are samples that came with the list: never count them, never use them in step 3b and never change them.
 Keep only short videos:
 - Instagram: keep posts whose product type is REELS. Skip stories, photos and carousels.
 - TikTok: keep videos.
 - YouTube: keep videos of 180 seconds or less (Shorts). Skip longer ones.
 Skip anything marked as an ad.
-The video's link is its platform post URL with everything from the "?" onward removed.
+THE VIDEO'S ID AND LINK. Every video has an id inside its post URL. The id is what tells two videos apart, so never cut a URL at the "?": on YouTube the id comes after it.
+- Instagram: the id is the code after /reel/, /reels/ or /p/. The link is https://www.instagram.com/reel/(id)/
+- TikTok: the id is the number after /video/. The link is the post URL with everything from the "?" onward removed.
+- YouTube: the id is the 11 characters after "v=", after /shorts/ or after youtu.be/. The link is https://www.youtube.com/shorts/(id)
+If a post's URL has no id you can find, skip that video and name it in the report.
 
 STEP 3. WRITE TO NOTION, WITHOUT DUPLICATES
-The video link is the key. For each video, first search the My Content list for a row whose URL equals the video's link.
+The video's id is the key. For each video, first search the My Content list for a row with the same Platform whose URL contains the video's id. (Searching by the id finds the row even when an older link was saved in a different shape.)
 - No row: add one row.
 - Row exists: update only the number fields below and Outlier Score. Change nothing else on the row. This is all that happens to a video that is already broken down.
 Never write an empty value over a filled one.
@@ -97,22 +105,40 @@ Use the middle value, never the plain average. One video that took off would pul
 
 STEP 4. BREAK DOWN NEW VIDEOS (only if "Break videos down automatically" above says yes)
 If it says no, skip this whole step and write "breakdowns are off" in the report.
+If "Which platforms" does not name Instagram, skip this whole step and write "no breakdowns: Instagram is not one of my platforms" in the report. Breakdowns read Instagram reels only, so nothing is spent.
 If no Apify tool is available to you, skip this step and write "Apify is not connected where this routine runs" in the report.
 
-4a. How many may I do today.
-Count the rows in My Content and in Competitor Outliers whose Analyzed date is today. Take that away from "Most videos a day". The result is how many I may do in this run. If it is zero or less, skip the rest of this step and say so in the report.
+THE SENT LINE. Before a reel is paid for, its row gets this line at the very start of Analysis Note: "Sent to Apify on YYYY-MM-DD" (today's date in UTC; every routine and chat uses the UTC date, so they all count the same day). The Sent lines are the record of what was bought. The line is written before the purchase, so a save that fails afterwards can never hide one. Never delete or change the date on a Sent line, and keep it first whenever you add to Analysis Note. A row with a Sent line is never sent to Apify again by this routine.
+
+4a. How many may I buy today.
+Count the rows whose Analysis Note contains "Sent to Apify on (today's date)": call the count in My Content A and the count in Competitor Outliers B.
+My share is half of "Most videos a day", rounded down. The competitor routine has the other half.
+I may buy the smaller of these two: my share minus A, and "Most videos a day" minus A minus B.
+If that is zero or less, or you cannot count either list for certain, buy nothing in this run, say so in the report and go to 4g.
 
 4b. Which videos.
-From My Content, take rows where Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, and Analysis Note does not start with "No script" or "Not read". Newest Date Posted first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
+From My Content, take rows where: Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, Title does not start with "EXAMPLE", and Analysis Note has no Sent line and does not contain "No script" or "Not read". Newest Date Posted first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
+If no row is left, go to 4g.
+Now write the Sent line on each kept row, then read each row back. A row where the line did not save is dropped: it is not bought today.
 
-4c. Read them, in ONE Apify run.
+4c. Buy them, in ONE Apify run.
 Start the actor afanasenko/instagram-reel-script-extractor (the Apify tool is call-actor) with:
-- input: {"reelUrls": [the reel links from 4b]}
+- input: {"reelUrls": [the reel links from 4b], "maxItemsMode1": the number of reels, "skipDelivered": "forever"}
 - callOptions: {"maxTotalChargeUsd": 0.08 multiplied by the number of reels, rounded up to the cent}
 - waitSecs: 45
-The spending limit is required on every run. If the run has not finished, check it (get-actor-run) until it has. Never start a second run for the same reels.
-Then read the results (get-dataset-items) with limit set to the number of reels and fields "shortcode,durationSeconds,caption,spokenTranscript,hookOnScreen,onScreenText,videoUrl".
+The spending limit is required on every run. "skipDelivered": "forever" tells Apify to leave out any reel it has already read for my account, so a reel is not paid for twice even if a note was lost.
+Start one run only. If the start fails, or you cannot tell whether it started, do not try again: write what happened in the report and go to 4g. The Sent lines stay.
+As soon as you have the run's id, add it to the Sent line on each of those rows: "Sent to Apify on YYYY-MM-DD, run (id)".
+If the run has not finished, check it (get-actor-run) at most 20 times, about 30 seconds apart. If it has still not finished, stop checking and start nothing else: write "Apify run (id) had not finished" in the report and go to step 5. The next run picks its results up in 4g at no cost.
+Then read the results (get-dataset-items, on the run's dataset) with limit set to the number of reels and fields "shortcode,analysisStatus,error,durationSeconds,caption,spokenTranscript,hookOnScreen,onScreenText,videoUrl".
 Match each result to its row by the reel's shortcode (the code in the link after /reel/).
+
+What each result means:
+- analysisStatus is "analyzed" and spokenTranscript has words: Apify charged for it. Fill the row (4d to 4f).
+- analysisStatus is "analyzed" and spokenTranscript is empty: Apify charged for it too. It charges for every reel it reads, speech or not. Fill Caption and Duration (s) only, do not set Analyzed, and add after the Sent line: "No script: the reel has no speech".
+- any other analysisStatus (too long, private, deleted, failed): not charged. Fill nothing, and add after the Sent line: "No script: Apify could not read it on (today's date)" with the status and the error.
+- no result came back for a reel: fill nothing, and add after the Sent line: "No script: no result came back on (today's date)".
+Every one of these rows keeps its Sent line, so none is sent again.
 
 4d. Opening frames.
 If you are able to download a result's videoUrl and look at still pictures from 0.3, 1.2 and 2.5 seconds in, do it and delete them afterwards. If you are not able to, do not guess: leave Visual Hook empty and add "opening frames not seen" to Analysis Note.
@@ -129,13 +155,16 @@ If you are able to download a result's videoUrl and look at still pictures from 
 - Topic = two to four words naming the subject.
 - Seed = one sentence: what the viewer should do or understand after watching.
 - CTA Type = one of the choices below, from the end of the transcript and the caption. CTA Keyword = the word viewers are told to comment, in capitals, only when CTA Type is Comment Keyword.
-- Analysis Note = whose words the hook is if not the account owner's, which fields are empty and why, and the blanks' original words.
+- Analysis Note = the Sent line first, kept as it is, then: whose words the hook is if not the account owner's, which fields are empty and why, and the blanks' original words.
 - Analyzed = today's date. Set it only when there was a transcript and the fields were filled from it.
-
-A reel that comes back with no transcript was not read and was not charged. Leave its fields empty, do not set Analyzed, and start Analysis Note with why there is no script, so the row explains itself and is not tried again every day: "No script: the reel has no speech" when the result came back but nobody speaks in it, or "No script: Apify could not read it on (today's date)" with the reason when it failed or did not come back.
 
 4f. Save check, for every row written in 4e.
 Read the row back from Notion. If spokenTranscript had words and the script field is empty (or the page body, when the list has no script field), write the script again, once, and read the row back again. If it is still empty: leave the rest of the row as it is, add "Script did not save on (today's date)" to Analysis Note, and name the video in the report.
+
+4g. Finish what an earlier run paid for and did not save. This step starts no run and costs nothing.
+From My Content, take rows that have a Sent line with an earlier date, no Analyzed date, and no "No script" in Analysis Note. For each:
+- The Sent line names a run: look that run up (get-actor-run). If it finished, read its results as in 4c (limit 50) and treat this reel's result as in "What each result means". If it is still running, leave the row for the next run. If the run or its results cannot be found, add after the Sent line: "No script: the result of that run was not found on (today's date)".
+- The Sent line names no run: add after it "No script: sent to Apify but no run was recorded". Never send it again.
 
 HOOK TYPE choices (the hook...):
 Contrarian = says the opposite of what most people in the niche believe
@@ -178,11 +207,11 @@ Hook Type, Format and CTA Type are dropdowns. Write only a choice that already e
 On a row that already has something in one of these fields, leave that field as it is. Never change a row that already has an Analyzed date.
 
 STEP 5. REPORT
-End with: rows added, rows updated, handles with no matching Zernio account, fields the list is missing, videos broken down today, videos not read and why, videos whose script did not save, rows that have an Analyzed date but an empty script field and no "No script" note (a count), videos still waiting for a breakdown, platforms connected in Zernio but not read because I did not choose them, and what was spent: the number of reels read, at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
+End with: rows added, rows updated, handles with no matching Zernio account, fields the list is missing, videos broken down today, videos not read and why, videos whose script did not save, rows that have an Analyzed date but an empty script field and no "No script" note (a count), videos still waiting for a breakdown, rows finished in 4g, rows marked in 4g as not found or with no run recorded, platforms connected in Zernio but not read because I did not choose them, how many reels were sent to Apify today against my share, the id of any Apify run started, and what was spent: the number of results with analysisStatus "analyzed" (speech or not), at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
 
 RULES
 - Zernio is read only here: never create, change, schedule or delete a post. This routine does not use Sandcastles.
-- The only thing this routine may pay for is the Apify actor named in step 4, only when "Break videos down automatically" says yes, never more videos in a day than "Most videos a day", and always with the spending limit set.
+- The only thing this routine may pay for is the Apify actor named in step 4, only when "Break videos down automatically" says yes and "Which platforms" names Instagram, never more reels in a day than 4a allows, one run in each routine run, and always with the spending limit set.
 - Write only to the My Content list. Never write to Content Pipeline, Competitor Outliers or Ad Pipeline.
 - Never write a number for Follows, profile visits or bio link taps, and never a zero. Zernio does not have them.
 - Never read a platform that is not on the "Which platforms" line.
@@ -198,12 +227,14 @@ Do this once, the first time it runs.
 1. Open **My Content** in Notion. Your recent videos are there, one row each.
 2. Open three rows. Click the link: it opens the right video. Compare Views with what the app shows; a small gap is normal because Zernio reads the numbers a few hours behind. A video you posted by hand in the app should be there too.
 3. If breakdowns are on, open one row that has an Analyzed date. You know this video: the Spoken Hook is what you actually said first, word for word, and the Text Hook is what you put on screen. The **Script** field holds everything you said, start to finish. If the hooks are wrong, or Script is empty and Analysis Note does not say why, stop the routine and tell your Content Analyst.
-4. Check the spend. The report says how many videos were read. Open Apify and look at your usage for today: it should be about 8 cents for each video read, and never more videos than your daily number. On the first few days it works through your last two weeks of videos, up to your daily number each day; after that it is only your new posts.
+4. Check the spend. The report says how many videos were read. Open Apify and look at your usage for today: it should be about 8 cents for each video read, and never more videos than half your daily number. On the first few days it works through your last 90 days of Instagram reels, newest first, up to its share each day; after that it is only your new posts.
 5. Run the routine a second time. The number of rows must not grow, and no video is read twice. If either happens, stop the routine and tell your Researcher.
 6. Open Zernio and check nothing new was scheduled or posted.
 
 ## What it does not do
 
+- **Buy the same reel twice.** A row that was sent to Apify carries a line starting "Sent to Apify on" in Analysis Note, and the routine never sends that row again. If a row says "No script" and you want it read again, ask your Content Analyst in a normal chat; a second read is a second charge, so it asks you first.
+- **Wait forever on Apify.** If a read has not finished after about ten minutes, the routine stops and collects the results on its next run, at no extra cost.
 - **TikTok and YouTube Shorts breakdowns.** The reader works on Instagram reels only. For your own videos the free route is easy: give your Researcher the video file and it makes the transcript on your computer.
 - **Visual Hook, sometimes.** A routine in the cloud cannot always look at the video's first frames. When it cannot, it leaves Visual Hook empty and says so.
 - **With breakdowns off**, hook, format and topic stay empty until you ask your Researcher to break a video down.

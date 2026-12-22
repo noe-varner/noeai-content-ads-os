@@ -24,10 +24,18 @@ All from the person's My Content list. Field names are exact.
 | Seed, CTA Type, CTA Keyword | the video's point and its ask | CTA Type can be a fourth grouping if they ask |
 | Analyzed | the date the breakdown was made | empty means no breakdown |
 | Trial Reel | ticked on trial reels | left out |
-| Script | everything said in the video, word for word | read it when the person asks about one video; a breakdown with an empty Script and no "No script" note goes under "What I could not see" |
+| Script (named Transcript on some lists) | everything said in the video, word for word | read it when the person asks about one video; a breakdown whose script is really missing (the check is below) goes under "What I could not see" |
 | Follows | typed in by the person | shown if filled; never guessed |
 
 An empty number is "not known", never zero. Leave that video out of that one sum and carry on.
+
+**Is the script really missing?** The breakdown saves the script in one of three places, so look in all three before you call it missing. Use the same check in a read and before a "fill in my missing scripts" repair:
+
+1. The field named **Script**. If the list has no Script field, the field named **Transcript**. If it has both, Script.
+2. The row's page body, under a heading "Script". *Why: a long script, or a list with neither field, is saved there.*
+3. The Analysis Note. If it starts with "No script", the video has no words or could not be read, and nothing is missing.
+
+A script is missing only when the row has an Analyzed date, places 1 and 2 are both empty, and the note does not start with "No script". Only those rows are counted, and only those are offered for the paid repair. *Why check all three: a repair costs about 8 cents a row, and a row whose script is in the page body needs none.*
 
 **Three numbers no app can give you: follows, profile visits and bio link taps.** Instagram shows them only inside its own app, on each video's insights screen. Zernio does not have them. Never write one, never treat an empty one as zero, and say so under "What I could not see" on every read.
 
@@ -53,7 +61,7 @@ For one platform, put the outlier scores of all counted videos in order and take
 
 *Why: this is "a normal recent video" for this person. Every group is measured against it, so "working" always means "better than the rest of what you posted lately", not better than some outside number.*
 
-**If Outlier Score is empty on any counted video on that platform** (it stays empty until the person has 5 earlier videos there), do not mix: for every video on that platform, use its Views divided by the middle Views of the counted videos on that platform. Say in "What I could not see" that you did this.
+**If Outlier Score is empty on any counted video on that platform** (it stays empty until the person has 5 earlier videos there), do not mix: for every video on that platform, use its Views divided by the middle Views of the counted videos on that platform. Say in "What I could not see" that you did this. If that middle Views is 0, do not divide: show each video's views as they are, make no call for that platform, and say why.
 
 **If their middle is under 1.0**, their recent videos are running below their longer-term normal. Say it once, plainly, and carry on. It does not change any call.
 
@@ -61,7 +69,7 @@ For one platform, put the outlier scores of all counted videos in order and take
 
 For each Hook Type, each Format and each topic group: count the videos and take the middle outlier score the same way.
 
-Then divide the group's middle by their middle video. That one number gives the call:
+Then divide the group's middle by their middle video. That one number gives the call. If their middle video is 0, do not divide: show each group's middle as it is, make no call, and say so under "What I could not see". *Why: dividing by zero gives no number, and a made-up one would be a guess.*
 
 | Group's middle ÷ their middle video | Videos in the group | Call |
 |---|---|---|

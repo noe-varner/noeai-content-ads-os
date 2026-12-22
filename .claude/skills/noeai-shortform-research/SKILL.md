@@ -1,6 +1,6 @@
 ---
 name: noeai-shortform-research
-description: The Researcher's method. Finds what is working in short-form video: the person's own best posts and their competitors' outlier videos, found with Sandcastles, then broken down (hook, format, topic) with the noeai-analyze-content skill. Works from day one with empty lists: asks for the accounts to watch on its first run, pulls live, writes the weekly research file, and saves what it found to the My Content and Competitor Outliers lists in Notion. Also points to the two paste-ready routines that keep those lists filled. Use for "research for the week", "what's working", "pull my competitors", "update my content list", "set up my watchlist", "add a competitor", "what's trending in my niche", or when the Ideator asks for research. Not for picking ideas (the Ideator does that) and not for hooks or scripts (the Scripter).
+description: "The Researcher's method. Finds what is working in the person's niche in short-form video: their competitors' outlier videos, with the person's own best posts beside them, found with Sandcastles, then broken down (hook, format, topic) with the noeai-analyze-content skill. Works from day one with empty lists: asks for the accounts to watch on its first run, pulls live, writes the weekly research file, and saves what it found to the My Content and Competitor Outliers lists in Notion. Also points to the two paste-ready routines that keep those lists filled. Use for \"research for the week\", \"what's working in my niche\", \"what is working for my competitors\", \"pull my competitors\", \"update my content list\", \"set up my watchlist\", \"add a competitor\", \"what's trending in my niche\", or when the Ideator asks for research. Not for \"what's working\" on its own, \"read my numbers\" or \"how are my videos doing\": those are a read of the person's own numbers by the Content Analyst (noeai-content-analyst). Not for picking ideas (the Ideator does that) and not for hooks or scripts (the Scripter)."
 ---
 
 # Short-form research
@@ -118,15 +118,19 @@ There are three jobs. The first two work from day one, with both Notion lists em
 
 | Job | What it does | Needs |
 |---|---|---|
-| 1. Find what is working | Pulls the person's best posts and their competitors' outliers, live, breaks the outliers down, and shows them with links | Sandcastles, or links the person pastes. Apify for automatic breakdowns |
+| 1. Find what is working in their niche | Pulls the person's best posts and their competitors' outliers, live, breaks the outliers down, and shows them with links | Sandcastles, or links the person pastes. Apify for automatic breakdowns |
 | 2. The weekly research file | Writes what Job 1 found into `content/research/` | Job 1 from the same run |
 | 3. Save to Notion | Saves what Job 1 found as rows in My Content and Competitor Outliers | The list ids in `reference/config.md` |
 
 The person can set up two routines that do the pulling, the breakdowns and the saving by themselves every day: the competitor one right after their first research run, the own-content one later, once they have posted. Until then it all happens when they ask you. If the list ids are blank or Notion cannot be reached, say so in one line, skip Job 3, and still do Jobs 1 and 2.
 
-## Job 1: find what is working
+## Job 1: find what is working in their niche
 
-Run this whenever the person asks what is working, and at the start of every weekly file. Always pull live from Sandcastles. Do not answer from the Notion lists; they may be empty or days old.
+Run this whenever the person asks what is working in their niche or for their competitors, and at the start of every weekly file.
+
+**"What's working", with nothing else, is not yours.** It means a read of the person's own numbers, and that is the Content Analyst's job. Do not start this job on it, because this job can spend money on competitor breakdowns the person did not ask for. Say one line and stop: "That one is for your Content Analyst, which reads your own numbers: open it and type **what's working**. If you meant your competitors, type **what's working in my niche** here." If you can message the Content Analyst, pass it on instead.
+
+Always pull live from Sandcastles. Do not answer from the Notion lists; they may be empty or days old.
 
 ### Their own videos
 

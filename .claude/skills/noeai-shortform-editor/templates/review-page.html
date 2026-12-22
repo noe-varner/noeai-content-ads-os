@@ -263,7 +263,8 @@ tick(); render();
     }, () => { clearTimeout(timer); msg.textContent = 'Could not load saved notes. New notes may not save: type them to your Editor in chat.'; });
     if (OPTIONS) db.collection('picks').onSnapshot(snap => {
       const d = snap.docs.find(x => x.id === OPTIONS.id), x = d ? d.data() : null;
-      const n = x ? Number(x.option) || 0 : 0;
+      // a pick only counts for this video and this set of options
+      const n = x && String(x.video || '') === KEY ? Number(x.option) || 0 : 0;
       if (n && n !== picked) { picked = n; drawOptions(); optsMsg.textContent = 'Option ' + n + ' is your pick. Change it any time before your Editor places it.'; }
     }, () => {});
     // The Editor writes status/review when the person says "approved" in chat.

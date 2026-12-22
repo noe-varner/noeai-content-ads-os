@@ -33,11 +33,13 @@ If they ask you to reuse the reference's footage, words or numbers, say no in on
 ## Step 1. Get both files
 
 1. **The raw** is in the video folder's `raw/`, as always (SKILL.md step 1).
-2. **The reference** is a file or a link.
-   - **A file**: copy it into the video folder as `reference/<name>.mp4`.
-   - **A link**: bring it in with ChatCut's own downloader, `import_url` (action `start` with the `url`, `directory` set to the full path of the video folder's `reference/`, and `folder` set to `Assets/Reference`; then action `wait` with the task id it returns). Nothing needs installing: it is part of ChatCut.
+2. **Make the ChatCut project for this video first,** exactly as SKILL.md step 3 says (one project per video), and keep the projectId it returns. If the video already has its project, use that one. Pass that projectId on every call below. *Why first: ChatCut puts a download into whichever project a call names, or the one that happens to be open. With no project made yet, the example would land in a different video's project, or fail because nothing is open.*
+3. **The reference** is a file or a link. It goes into that same project, once.
+   - **A file**: copy it into the video folder as `reference/<name>.mp4`, then put it in the project with `push_asset`: `folder` `Assets/Reference`, `skipTranscription` true, `mediaPoolVisibility` `hidden`.
+   - **A link**: bring it in with ChatCut's own downloader, `import_url`, with this video's projectId (action `start` with the `url`, `directory` set to the full path of the video folder's `reference/`, and `folder` set to `Assets/Reference`; then action `wait` with the task id it returns). Nothing needs installing: it is part of ChatCut. When it finishes, check with `browse_assets` that the file is in this project under `Assets/Reference`, and use that asset. Do not add it a second time with `push_asset`.
    - **The link will not download** (Instagram and TikTok often refuse anyone who is not signed in): do not ask for a password and do not try another way round. Ask the person to save the video to their computer (on a phone: screen-record it, then send it to the Mac) and drop the file in.
-3. Make the ChatCut project for this video exactly as SKILL.md step 3 says (one project per video). Put the reference in the same project with `push_asset`: `folder` `Assets/Reference`, `skipTranscription` true, `mediaPoolVisibility` `hidden`. *Why skip the transcript: you are studying the picture, not the words, and it keeps their example off ChatCut's cloud transcription. Why hidden: it stays out of the person's media list, so it cannot be dragged into the edit by mistake.*
+
+   *Why skip the transcript: you are studying the picture, not the words, and it keeps their example off ChatCut's cloud transcription. Why hidden: it stays out of the person's media list, so it cannot be dragged into the edit by mistake. A reference brought in from a link may show in their media list; tell them it is the example and not part of their video.*
 
 A reference longer than about 90 seconds: ask which part they mean, and study that part.
 

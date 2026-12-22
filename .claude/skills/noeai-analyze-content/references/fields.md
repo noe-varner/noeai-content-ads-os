@@ -21,7 +21,7 @@ Field names below are the exact names in the person's Notion lists.
 | **Script** (on My Content) / **Transcript** (on Competitor Outliers) | Everything said, word for word and in full. One field, two names: see "Where the full script goes" below | Apify, the `noeai-transcribe` skill, or pasted by the person |
 | **Caption** | The post's caption, in full | Apify or pasted |
 | **Duration (s)** | Length in seconds | Apify. Empty if unknown |
-| **Analysis Note** | Anything a reader needs to trust the row: whose words the hook is when it is not the account owner's, which fields are empty and why, any close call between two choices, where the transcript came from if not Apify. A row with no script starts with the reason: "No script: the reel has no speech" or "No script: Apify could not read it on <date>" | You |
+| **Analysis Note** | Anything a reader needs to trust the row: whose words the hook is when it is not the account owner's, which fields are empty and why, any close call between two choices, where the transcript came from if not Apify. A row that was sent to Apify starts with its Sent line, "Sent to Apify on YYYY-MM-DD, run <id>": the record of what was paid for, never deleted (SKILL.md, "Keeping count"). A row with no script gives the reason next: "No script: the reel has no speech" or "No script: Apify could not read it on <date>" | You |
 | **Analyzed** | Today's date. Set it only when the breakdown is finished. An empty Analyzed means "not broken down yet" | You |
 
 For a competitor's video, **Why It Worked** takes one or two sentences drawn only from the breakdown and the numbers ("score of 6 on a how-to with the result shown in the first second"). Start it with "income claim: do not copy the promise" when the hook promises the viewer money. Never write a guess about the creator's intent.
@@ -39,7 +39,7 @@ The full words said in a video go in one text field. It has a different name on 
 2. If the list has neither, do not drop the words: put them in the row's page body under a heading "Script" and say so in Analysis Note.
 3. A text field holds about 2,000 characters in one piece. A long script goes into the same field as several pieces of up to 2,000 characters each. Never cut it short.
 4. After writing a row, read it back. If there was a transcript and the script field is empty, write it again once. If it is still empty, say so in your report and in Analysis Note.
-5. A row with no script says why at the start of Analysis Note.
+5. A row with no script says why in Analysis Note, right after the Sent line if it has one.
 
 ## Hook Framework rules
 
@@ -126,6 +126,6 @@ These are fields on **My Content**. Fill what a source gives and leave the rest 
 | Follows, and profile visits or bio link taps if the list has fields for them | Only from the person. Instagram shows these inside its own app and gives them to no connected app, Zernio included. Never fill one, and never write a zero |
 | Trial Reel | Do not touch. The Trial Reels agent ticks it |
 
-Reading Zernio: use the tool that returns one post's numbers and read that tool's own description first, because Zernio has changed field names between versions (see `noeai-shortform-poster`, `references/zernio.md`). Match a Zernio post to a row by the post's link. If a watch time comes back in milliseconds, divide by 1,000.
+Reading Zernio: use the tool that returns one post's numbers and read that tool's own description first, because Zernio has changed field names between versions (see `noeai-shortform-poster`, `references/zernio.md`). Match a Zernio post to a row by the video's id inside the post's link (SKILL.md, step 2), never by the whole link. If a watch time comes back in milliseconds, divide by 1,000.
 
 A competitor's Views, Likes, Comments and Outlier Score come from Sandcastles through the Researcher. This skill does not change them.

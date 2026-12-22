@@ -16,6 +16,8 @@ One post per version, with one channel on it: Instagram.
 - `content` (same caption), `mediaItems`, `scheduledFor` in UTC with `timezone: "UTC"`, `isDraft: false`, as for any post.
 - Upload each version as its own file. Do not reuse one uploaded link for two posts.
 - Never add a Facebook entry to `platforms` on a trial, or any channel other than Instagram.
+- **Check the time before every post in the batch.** Right before each create call, ask the computer for the time now in UTC (`date -u`) and compare it with that version's slot on the plan the person said yes to. If the slot has passed or is less than 5 minutes away, do not create that post or any later one in the batch: stop, say which slots were missed, and ask for new times. Show the new plan and wait for a new yes. *Why: Zernio does not refuse a time that has passed. It publishes the post at once (docs), and a batch takes a while to upload, so the first slots are the ones most easily missed. Sliding the times yourself would also break the gaps the person agreed to.* The full check is in the Poster's `references/zernio.md`, "Before you create a post".
+- Send each create call with its own `Idempotency-Key` header (a random id, written in the ledger row or the folder's `notes.md` before you send), as the Poster's `references/zernio.md` says. One key per version, never shared.
 - Before creating a day's posts, list what is already scheduled or published for that day and count it toward the ceiling of 10. Ask the person about trials they posted in the app; Zernio cannot see those.
 
 ## Reading it back
@@ -56,4 +58,5 @@ The analytics call lists the account's posts with their numbers, including views
 | Graduation is not `MANUAL` on the read-back | Stop the batch and report. Do not let it go out |
 | The trial published as a normal reel | Report at once with the link. The person decides whether to archive it in the app |
 | 5xx on create | It may have worked. List scheduled posts before creating again |
+| A slot on the approved plan has passed before its post was created | Do not create it; Zernio would publish it at once. Stop the batch, report, and ask for new times |
 | Instagram refuses a trial, or says trials are not available | The account may be over its daily limit or not eligible. Stop the batch, report, and do not retry that day |

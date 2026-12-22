@@ -1,6 +1,6 @@
 ---
 name: noeai-motion-graphics
-description: Makes an animated graphic that sits over a video (a card that pops in with a title and a line, a number that counts up, a numbered list item, a lower third: a name bar near the bottom) and places it on the video's timeline in ChatCut. Two ways - ChatCut's own built-in graphics (the default, nothing to install) and HyperFrames (richer, with sound, needs three free programs). Use when the Editor's storyboard calls for a graphic, or the person says "add a graphic", "make a card that says…", "add a counter", "put the list on screen", "animate this", "add a lower third", "put my name on screen", "give me three options", "save this graphic", "do you have HyperFrames?".
+description: "Makes an animated graphic that sits over a video (a card that pops in with a title and a line, a number that counts up, a numbered list item, a lower third: a name bar near the bottom) and places it on the video's timeline in ChatCut. Two ways - ChatCut's own built-in graphics (the default, nothing to install) and HyperFrames (richer, with sound, needs three free programs). Use when the Editor's storyboard calls for a graphic, or the person says \"add a graphic\", \"make a card that says…\", \"add a counter\", \"put the list on screen\", \"animate this\", \"add a lower third\", \"put my name on screen\", \"give me three options\", \"save this graphic\", \"do you have HyperFrames?\"."
 ---
 
 # Motion graphics

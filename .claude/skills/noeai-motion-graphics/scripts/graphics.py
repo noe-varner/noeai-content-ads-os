@@ -38,6 +38,7 @@ so the person must have said yes to that before you run it.
 """
 
 import argparse
+import datetime
 import json
 import os
 import re
@@ -50,6 +51,8 @@ import tempfile
 # probably work; this one is known to.
 HYPERFRAMES = "hyperframes@0.10.59"
 NODE_MAJOR_NEEDED = 22
+# The longest one render may take, the first-time download of the tool included. Past this it is stopped.
+RENDER_TIMEOUT_SECONDS = 900
 
 STARTERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hyperframes")
 
@@ -114,8 +117,8 @@ def look():
 
 def tool_downloaded():
     """The HyperFrames version already on this computer, or None. Looks, downloads nothing."""
-    if shutil.which("hyperframes"):
-        return "installed"
+    # A copy installed some other way does not count: the render runs the tested version through npx,
+    # which only looks in its own store below.
     caches = [os.environ.get("npm_config_cache") or "", os.path.expanduser("~/.npm"),
               os.path.join(os.environ.get("LOCALAPPDATA", ""), "npm-cache")]
     wanted = HYPERFRAMES.split("@")[1]
@@ -228,6 +231,24 @@ def starter_names():
     return sorted(d for d in os.listdir(STARTERS_DIR) if os.path.isdir(os.path.join(STARTERS_DIR, d)))
 
 
+def inside(folder, path):
+    """True when path, with links followed, is inside folder."""
+    folder, path = os.path.realpath(folder), os.path.realpath(path)
+    try:
+        return os.path.commonpath([folder, path]) == folder and path != folder
+    except ValueError:      # different drives on Windows
+        return False
+
+
+def plain_name(name):
+    """A file name with no folder in it: letters, digits, spaces, dots, dashes, underscores. None if it is not."""
+    if not name or name != name.strip() or ".." in name or name.startswith("."):
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,79}", name):
+        return None
+    return name
+
+
 def cmd_render(args):
     starter = find_source(args.starter)
     if not starter:
@@ -259,8 +280,16 @@ def cmd_render(args):
             values[key] = value
 
     out_dir = os.path.abspath(os.path.expanduser(args.out))
+    name = plain_name(args.name or os.path.basename(starter))
+    if not name:
+        print("--name is a plain file name with no folders in it, such as card-1 (letters, digits, dashes). Got: %s"
+              % (args.name or os.path.basename(starter)))
+        return 2
     os.makedirs(out_dir, exist_ok=True)
-    out_file = os.path.join(out_dir, "%s.%s" % (args.name or os.path.basename(starter), args.format))
+    out_file = os.path.join(out_dir, "%s.%s" % (name, args.format))
+    if not inside(out_dir, out_file):
+        print("That name would save outside %s, so nothing was rendered. Use a plain name such as card-1." % out_dir)
+        return 2
 
     work = tempfile.mkdtemp(prefix="noeai-graphic-")
     try:
@@ -308,14 +337,25 @@ def cmd_render(args):
         env["HYPERFRAMES_NO_UPDATE_CHECK"] = "1"
         env.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")  # no usage notes sent to the tool's makers
 
+        # The full path, because on Windows the program is npx.cmd and a bare "npx" is not found.
         cmd = [
-            "npx", "--yes", HYPERFRAMES, "render", project,
+            shutil.which("npx") or "npx", "--yes", HYPERFRAMES, "render", project,
             "--format", args.format,
             "--variables", json.dumps(values),
             "--strict-variables",
             "--output", out_file,
         ]
-        run = subprocess.run(cmd, env=env, cwd=project, capture_output=True, text=True)
+        try:
+            run = subprocess.run(cmd, env=env, cwd=project, capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace", timeout=RENDER_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:
+            print("The render was stopped after %d minutes without finishing (a stalled download is the usual cause). "
+                  "Nothing was saved. Check the internet connection and try once more, or use ChatCut's built-in graphics."
+                  % (RENDER_TIMEOUT_SECONDS // 60))
+            return 1
+        except OSError as err:
+            print("HyperFrames could not be started (%s). Run 'check', or use ChatCut's built-in graphics." % err)
+            return 1
         if run.returncode != 0 or not os.path.isfile(out_file):
             tail = "\n".join((run.stdout + "\n" + run.stderr).strip().splitlines()[-15:])
             print("The render failed. Last lines from HyperFrames:\n%s" % tail)
@@ -534,46 +574,88 @@ def cmd_save(args):
         print("Missing: %s" % shown)
         return 2
 
-    if os.path.exists(dest):
-        shutil.rmtree(dest)
+    props = os.path.abspath(os.path.expanduser(args.properties)) if args.properties else None
+    if props and not os.path.isfile(props):
+        print("Missing: %s" % props)
+        return 2
+    if not inside(bank, dest):
+        print("That name would save outside the bank, so nothing was saved.")
+        return 2
+    # Nothing that is being copied may sit in the folder that is being replaced, or in the way of it.
+    for one in (folder or src, shown, props):
+        if one and (os.path.realpath(one) == os.path.realpath(dest) or inside(dest, one) or inside(one, dest)):
+            print("'%s' is the saved graphic '%s' itself, or inside it, so saving would copy it onto itself. "
+                  "Nothing was changed. Save under another name, or give the files from somewhere else." % (one, args.name))
+            return 2
+
+    # Build the whole graphic beside the bank's copy first. The saved one is only replaced once the new one is complete.
     os.makedirs(bank, exist_ok=True)
-    if folder:
-        shutil.copytree(folder, dest, ignore=shutil.ignore_patterns("about.md", "still.jpg"))
-    else:
-        os.makedirs(dest)
-        shutil.copy2(src, os.path.join(dest, os.path.basename(src)))
-        if args.properties:
-            shutil.copy2(os.path.abspath(os.path.expanduser(args.properties)), os.path.join(dest, "properties.json"))
+    final = dest
+    dest = tempfile.mkdtemp(prefix=".%s.new-" % args.name, dir=bank)
+    try:
+        if folder:
+            shutil.copytree(folder, dest, ignore=shutil.ignore_patterns("about.md", "still.jpg"), dirs_exist_ok=True)
+        else:
+            os.chmod(dest, 0o755)
+            shutil.copy2(src, os.path.join(dest, os.path.basename(src)))
+            if props:
+                shutil.copy2(props, os.path.join(dest, "properties.json"))
 
-    have_still = False
-    if shown and shutil.which("ffmpeg") and shutil.which("ffprobe"):
-        have_still = still_from(shown, os.path.join(dest, "still.jpg"))
-    elif shown and shown.lower().endswith((".jpg", ".jpeg")):
-        shutil.copy2(shown, os.path.join(dest, "still.jpg"))
-        have_still = True
+        have_still = False
+        if shown and shutil.which("ffmpeg") and shutil.which("ffprobe"):
+            have_still = still_from(shown, os.path.join(dest, "still.jpg"))
+        elif shown and shown.lower().endswith((".jpg", ".jpeg")):
+            shutil.copy2(shown, os.path.join(dest, "still.jpg"))
+            have_still = True
 
-    settings = []
-    for pair in args.set or []:
-        if "=" in pair:
-            key, value = pair.split("=", 1)
-            settings.append("- %s: %s" % (key.strip(), value.strip()))
-    import datetime
-    lines = ["# %s" % args.name, "", about, "",
-             "- Kind: %s" % kind, "- Made from: %s" % made_from,
-             "- Saved: %s" % datetime.date.today().isoformat(),
-             "- Picture: %s" % ("still.jpg" if have_still else "none (no FFmpeg, or no file given)"), ""]
-    if settings:
-        lines += ["## Settings it was saved with", "The words are examples from the video it came from: always "
-                  "replace them with the words of the video you are editing.", ""] + settings + [""]
-    lines += ["## Use it again", ""]
-    if folder:
-        lines += ["`python3 .claude/skills/noeai-motion-graphics/scripts/graphics.py render reference/editing/graphics/%s "
-                  "--out \"<the video's folder>/graphics\" --name <name> --set ...`" % args.name, ""]
-    else:
-        lines += ["Copy the `.jsx` file into the ChatCut project's `graphics` folder and add it as "
-                  "`references/chatcut-graphics.md` step 2 says%s." % (", with `properties.json` here as its list" if args.properties else ""), ""]
-    with open(os.path.join(dest, "about.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines))
+        settings = []
+        for pair in args.set or []:
+            if "=" in pair:
+                key, value = pair.split("=", 1)
+                settings.append("- %s: %s" % (key.strip(), value.strip()))
+        lines = ["# %s" % args.name, "", about, "",
+                 "- Kind: %s" % kind, "- Made from: %s" % made_from,
+                 "- Saved: %s" % datetime.date.today().isoformat(),
+                 "- Picture: %s" % ("still.jpg" if have_still else "none (no FFmpeg, or no file given)"), ""]
+        if settings:
+            lines += ["## Settings it was saved with", "The words are examples from the video it came from: always "
+                      "replace them with the words of the video you are editing.", ""] + settings + [""]
+        lines += ["## Use it again", ""]
+        if folder:
+            lines += ["`python3 .claude/skills/noeai-motion-graphics/scripts/graphics.py render reference/editing/graphics/%s "
+                      "--out \"<the video's folder>/graphics\" --name <name> --set ...`" % args.name, ""]
+        else:
+            lines += ["Copy the `.jsx` file into the ChatCut project's `graphics` folder and add it as "
+                      "`references/chatcut-graphics.md` step 2 says%s." % (", with `properties.json` here as its list" if args.properties else ""), ""]
+        with open(os.path.join(dest, "about.md"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines))
+        if not os.path.isfile(os.path.join(dest, "about.md")):
+            raise OSError("about.md was not written")
+    except (OSError, shutil.Error) as err:
+        shutil.rmtree(dest, ignore_errors=True)
+        print("Could not save the graphic (%s). Nothing was changed%s." % (
+            err, "; the saved '%s' is still there as it was" % args.name if os.path.exists(final) else ""))
+        return 1
+    except BaseException:       # stopped half way (Ctrl-C): leave no half-made folder in the bank
+        shutil.rmtree(dest, ignore_errors=True)
+        raise
+
+    # Swap: move the old one aside, move the new one in, and only then remove the old one.
+    aside = None
+    try:
+        if os.path.exists(final):
+            aside = tempfile.mkdtemp(prefix=".%s.old-" % args.name, dir=bank)
+            os.rmdir(aside)
+            os.rename(final, aside)
+        os.rename(dest, final)
+    except OSError as err:
+        if aside and os.path.exists(aside) and not os.path.exists(final):
+            os.rename(aside, final)      # put the saved one back
+        shutil.rmtree(dest, ignore_errors=True)
+        print("Could not put the graphic in place (%s). The saved '%s' is as it was." % (err, args.name))
+        return 1
+    if aside:
+        shutil.rmtree(aside, ignore_errors=True)
     print("SAVED: reference/editing/graphics/%s (%s%s)" % (args.name, kind, ", with a picture" if have_still else ", no picture"))
     return 0
 

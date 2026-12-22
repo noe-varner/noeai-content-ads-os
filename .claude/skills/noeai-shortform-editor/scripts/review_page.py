@@ -37,10 +37,15 @@ Many clips on one page (the Clipping Agent's Approve / Deny page):
   How it is published and read back: noeai-clipping/references/review-page.md.
 
 Publish those files with the publish_files tool (see references/review-page.md).
+
+--out is this script's own folder. It only ever holds the page files named above. If it already holds
+anything else, the script stops and deletes nothing. A new page is built in a hidden folder beside
+--out and takes its place only when every file was made, so a build that fails leaves the last page as it was.
+
 It never changes the input video. It runs on plain Python 3 on a Mac: it uses ffmpeg when it is
 installed, and the Mac's own avconvert when it is not.
 """
-import argparse, html, json, re, shutil, struct, subprocess, sys
+import argparse, hashlib, html, json, os, re, shutil, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "review-page.html"
@@ -61,7 +66,7 @@ def js(value):
 
 
 def run(cmd, fatal=True):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0 and fatal:
         sys.exit(f"failed: {' '.join(cmd[:3])}...\n{r.stderr[-800:]}")
     return r.stdout if r.returncode == 0 else None
@@ -131,7 +136,7 @@ def editing_style(config):
     p = Path(config).expanduser()
     if not p.exists():
         return accent, on_accent, font
-    m = re.search(r"^## Editing style\s*$(.*?)(?=^## |\Z)", p.read_text(errors="replace"), re.S | re.M)
+    m = re.search(r"^## Editing style\s*$(.*?)(?=^## |\Z)", p.read_text(encoding="utf-8", errors="replace"), re.S | re.M)
     if not m:
         return accent, on_accent, font
     hexc = r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b"
@@ -175,7 +180,7 @@ def option_rows(srcs, ffmpeg):
     top = bottom = None
     for src in srcs:
         r = subprocess.run([ffmpeg, "-v", "info", *option_input(src), "-vf", "alphaextract,cropdetect=limit=16:round=2:reset=0",
-                            "-f", "null", "-"], capture_output=True, text=True)
+                            "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
         found = re.findall(r"y1:(\d+) y2:(\d+)", r.stderr)
         if r.returncode != 0 or not found:
             return None
@@ -260,6 +265,83 @@ def compress(src, dst, dur, w, ffmpeg, avconvert):
     sys.exit("no ffmpeg or avconvert on this computer and the video is over the size limit; use the plain review file instead")
 
 
+# ---------------------------------------------------------------- the output folder
+
+MADE_VIDEO = r"(index\.html|video-v\d+\.mp4|thumbs-v\d+\.jpg|opt-v\d+-\d+\.(mp4|png|jpe?g))"
+MADE_CLIPS = r"(index\.html|clip-[a-z0-9-]+-r\d+\.(mp4|m4a))"
+NOT_OURS_BUT_HARMLESS = (".DS_Store", "Thumbs.db", "desktop.ini")   # the computer's own notes about a folder
+
+
+def foreign_in(folder, made):
+    """Names in a page folder that this script did not make."""
+    found = []
+    for p in sorted(folder.iterdir()):
+        if p.name in NOT_OURS_BUT_HARMLESS:
+            continue
+        if p.is_dir() or p.is_symlink() or not re.fullmatch(made, p.name):
+            found.append(p.name + ("/" if p.is_dir() else ""))
+        elif p.name == "index.html":
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                if "review_page.py" not in fh.read(6000):       # both templates name this script near the top
+                    found.append("index.html (a page this script did not make)")
+    return found
+
+
+def check_out(out, sources, clips_mode=False):
+    """Stop, deleting nothing, unless --out is a folder this script may own: new, empty, or holding only
+    a page it made before."""
+    home = Path.home().resolve()
+    for src in sources:
+        if out == src.parent or out in src.parents:
+            sys.exit("--out must be its own folder, not a folder that holds the video or the rough cuts. Nothing was changed.")
+    if out == home or out in home.parents or out.parent == out:
+        sys.exit(f"--out {out} is not a review page folder. Use <video folder>/export/review-page. Nothing was changed.")
+    if out.is_symlink() or (out.exists() and not out.is_dir()):
+        sys.exit(f"--out {out} is not a folder. Nothing was changed.")
+    if not out.exists():
+        return
+    foreign = []
+    if clips_mode:
+        for p in sorted(out.iterdir()):
+            if p.name in NOT_OURS_BUT_HARMLESS:
+                continue
+            if p.is_dir() and not p.is_symlink() and re.fullmatch(r"page-\d+", p.name):
+                foreign += [f"{p.name}/{n}" for n in foreign_in(p, MADE_CLIPS)]
+            else:
+                foreign.append(p.name + ("/" if p.is_dir() else ""))
+    else:
+        foreign = foreign_in(out, MADE_VIDEO)
+    if foreign:
+        more = f" and {len(foreign) - 5} more" if len(foreign) > 5 else ""
+        sys.exit(f"--out {out} holds files this script did not make: {', '.join(foreign[:5])}{more}. "
+                 "Nothing was deleted or changed. Give --out a folder of its own, for example "
+                 "<video folder>/export/review-page, or move those files out first.")
+
+
+def building_folder(out):
+    """A hidden folder beside --out to build the new page in."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f".{out.name}.building-", dir=out.parent))
+    os.chmod(work, 0o755)
+    return work
+
+
+def put_in_place(work, out):
+    """The finished build becomes --out. The page that was there is removed only after the new one is in."""
+    aside = None
+    if out.exists():
+        aside = out.with_name(f".{out.name}.old-{os.getpid()}")
+        os.rename(out, aside)
+    try:
+        os.rename(work, out)
+    except OSError:
+        if aside:
+            os.rename(aside, out)       # put the last page back
+        raise
+    if aside:
+        shutil.rmtree(aside, ignore_errors=True)
+
+
 # ---------------------------------------------------------------- many clips on one page
 
 def find_ffmpeg():
@@ -315,7 +397,7 @@ def clips_mode(a):
                  "give the person the rough cuts as files instead")
     listing = Path(a.clips).expanduser().resolve()
     try:
-        clips = json.loads(listing.read_text())
+        clips = json.loads(listing.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
         sys.exit(f"could not read {listing}: {e}")
     if not isinstance(clips, list) or not clips:
@@ -349,8 +431,7 @@ def clips_mode(a):
             sys.exit(f"clip {c['id']}: round must be a whole number")
 
     out = Path(a.out).expanduser().resolve()
-    if any(out == c["_src"].parent for c in clips):
-        sys.exit("--out must be its own folder, not the folder that holds the rough cuts")
+    check_out(out, [c["_src"] for c in clips] + [listing], clips_mode=True)
 
     # Which clips go on which page. A local page has no size limit, so everything goes on one.
     left_off, pages = [], []
@@ -383,17 +464,32 @@ def clips_mode(a):
         on_accent = readable_on(accent)
     font_import = f"@import url('https://fonts.googleapis.com/css2?family={font.replace(' ', '+')}:wght@400;600;800&display=swap');" if font else ""
     font_stack = f'"{font}", {SYSTEM_FONT}' if font else SYSTEM_FONT
-    template = CLIPS_TEMPLATE.read_text()
+    template = CLIPS_TEMPLATE.read_text(encoding="utf-8")
     made = r"clip-[a-z0-9-]+-r\d+\.(mp4|m4a)"
+    work = building_folder(out)
+    try:
+        report = build_clip_pages(a, pages, out, work, template, made, ffmpeg, accent, on_accent, font_import, font_stack)
+        put_in_place(work, out)
+    except BaseException:       # any stop, a failed copy included: the last page stays as it was
+        shutil.rmtree(work, ignore_errors=True)
+        raise
 
+    print(json.dumps({
+        "mode": "clips", "local": bool(a.local), "pages": report, "left_off": left_off,
+        "open": str(out / "page-1" / "index.html") if a.local else None,
+        "colours": "theirs" if accent != DEFAULT_ACCENT else "plain", "font": font or "plain", "key": a.key,
+    }))
+
+
+def build_clip_pages(a, pages, out, work, template, made, ffmpeg, accent, on_accent, font_import, font_stack):
+    """Make every page's files in the building folder. Returns the report, with paths as they will be in --out."""
     report = []
     for n, group in enumerate(pages, 1):
-        folder = out / f"page-{n}"
+        folder = work / f"page-{n}"
         folder.mkdir(parents=True, exist_ok=True)
         names = {c["id"]: f"clip-{c['id']}-r{c['round']}." + ("mp4" if c["_w"] else "m4a") for c in group}
-        old = sorted(p.name for p in folder.iterdir() if re.fullmatch(made, p.name))
-        for name in old:
-            (folder / name).unlink()
+        last = out / f"page-{n}"        # the page that is there now, if any; it is not touched while building
+        old = sorted(p.name for p in last.iterdir() if re.fullmatch(made, p.name)) if last.is_dir() else []
         total = sum(c["_dur"] for c in group)
         kbps = 2500 if a.local else int(min(1400, PAGE_MAX_MB * 8000 / total - CLIP_AUDIO_KBPS))
         for attempt in range(4):
@@ -431,17 +527,13 @@ def clips_mode(a):
         found = set(re.findall(r"\{\{[A-Z0-9_]+\}\}", template))
         if found != set(fill):
             sys.exit(f"template placeholders {sorted(found)} don't match what the script fills {sorted(fill)}")
-        (folder / "index.html").write_text(re.sub(r"\{\{[A-Z0-9_]+\}\}", lambda m: fill[m.group(0)], template))
+        (folder / "index.html").write_text(re.sub(r"\{\{[A-Z0-9_]+\}\}", lambda m: fill[m.group(0)], template),
+                                           encoding="utf-8")
         files = ["index.html"] + [names[c["id"]] for c in group]
-        report.append({"page": n, "out": str(folder), "files": files, "clips": [c["id"] for c in group],
+        report.append({"page": n, "out": str(last), "files": files, "clips": [c["id"] for c in group],
                        "mb": round(sum(sizes), 1), "largest_file_mb": round(max(sizes), 1), "picture_kbps": kbps,
                        "remove_on_republish": [x for x in old if x not in files]})
-
-    print(json.dumps({
-        "mode": "clips", "local": bool(a.local), "pages": report, "left_off": left_off,
-        "open": str(out / "page-1" / "index.html") if a.local else None,
-        "colours": "theirs" if accent != DEFAULT_ACCENT else "plain", "font": font or "plain", "key": a.key,
-    }))
+    return report
 
 
 def main():
@@ -476,8 +568,6 @@ def main():
     if not src.exists():
         sys.exit(f"missing {src}")
     out = Path(a.out).expanduser().resolve()
-    if out == src.parent:
-        sys.exit("--out must be its own folder, not the folder that holds the video")
     if a.version < 1:
         sys.exit("--version starts at 1")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.key):
@@ -501,15 +591,27 @@ def main():
     if dur > MAX_SECONDS:
         sys.exit(f"the video is {dur:.0f} s; the review page takes up to {MAX_SECONDS} s. Use the plain review file instead")
 
-    out.mkdir(parents=True, exist_ok=True)
+    option_srcs = [Path(p).expanduser().resolve() for p in a.options]
+    check_out(out, [src] + option_srcs)
     v = a.version
     video, thumbs = f"video-v{v}.mp4", f"thumbs-v{v}.jpg"
-    # copies this script made for earlier versions: off the page and off the disk (the review exports themselves stay)
-    old = sorted(p.name for p in out.iterdir()
-                 if re.fullmatch(r"(video-v\d+\.mp4|thumbs-v\d+\.jpg|opt-v\d+-\d+\.(mp4|png|jpe?g))", p.name))
-    for name in old:
-        (out / name).unlink()
+    # copies this script made before: they leave with the old page, once the new one is in place
+    # (the review exports themselves stay)
+    old = sorted(p.name for p in out.iterdir() if p.name != "index.html" and re.fullmatch(MADE_VIDEO, p.name)) if out.exists() else []
 
+    final, out = out, building_folder(out)      # build beside the page; it takes the page's place at the end
+    try:
+        result = build_video_page(a, src, out, v, video, thumbs, beats, dur, w, h, ffmpeg, avconvert, old)
+        put_in_place(out, final)
+    except BaseException:       # any stop, a failed copy included: the last page stays as it was
+        shutil.rmtree(out, ignore_errors=True)
+        raise
+    result["out"] = str(final)
+    print(json.dumps(result))
+
+
+def build_video_page(a, src, out, v, video, thumbs, beats, dur, w, h, ffmpeg, avconvert, old):
+    """Make every file of the page in the building folder `out`. Returns what main prints."""
     how = compress(src, out / video, dur, w, ffmpeg, avconvert)
 
     frames = min(10, max(3, round(4.5 * h / w))) if w and h else 0
@@ -527,8 +629,15 @@ def main():
         if not label:
             sys.exit('--options needs --options-label, e.g. "The title card at 0:12"')
         items = build_options(a.options, out, v, ffmpeg)
-        # the id names this set of options in the page's database; a new set (new label or version) is a new pick
-        set_id = re.sub(r"[^a-z0-9]+", "-", f"v{v}-{label}".lower()).strip("-")[:60]
+        # The id names this set of options in the page's database. It carries the video's key, the version,
+        # the label and a mark worked out from the option files themselves, so a pick made for another set
+        # (another hook version, or new options under the same label) is never read as a pick for this one.
+        mark = hashlib.sha1()
+        for p in a.options:
+            mark.update(Path(p).expanduser().resolve().read_bytes())
+            mark.update(b"|")
+        set_id = (re.sub(r"[^a-z0-9]+", "-", f"{a.key}-v{v}-{label}".lower()).strip("-")[:70].strip("-")
+                  + "-" + mark.hexdigest()[:8])
         options = {"id": set_id, "label": label, "items": items}
 
     accent, on_accent, font = editing_style(a.config)
@@ -539,7 +648,7 @@ def main():
     font_import = f"@import url('https://fonts.googleapis.com/css2?family={font.replace(' ', '+')}:wght@400;600;800&display=swap');" if font else ""
     font_stack = f'"{font}", {SYSTEM_FONT}' if font else SYSTEM_FONT
 
-    page = TEMPLATE.read_text()
+    page = TEMPLATE.read_text(encoding="utf-8")
     fill = {
         "{{TITLE}}": html.escape(f"{a.title} review"),
         "{{H1}}": html.escape(a.title),
@@ -562,10 +671,10 @@ def main():
     if found != set(fill):
         sys.exit(f"template placeholders {sorted(found)} don't match what the script fills {sorted(fill)}")
     page = re.sub(r"\{\{[A-Z0-9_]+\}\}", lambda m: fill[m.group(0)], page)
-    (out / "index.html").write_text(page)
+    (out / "index.html").write_text(page, encoding="utf-8")
 
     files = ["index.html", video] + ([thumbs] if have_thumbs else []) + [i["src"] for i in (options or {}).get("items", [])]
-    print(json.dumps({
+    return {
         "out": str(out), "files": files, "duration": round(dur, 2), "video_mb": round(size_mb(out / video), 1),
         "made_with": how, "strip": "picture" if have_thumbs else "drawn by the page",
         "colours": "theirs" if accent != DEFAULT_ACCENT else "plain", "font": font or "plain",
@@ -574,7 +683,7 @@ def main():
         # every earlier version's files that could still be on the published page
         "remove_on_republish": sorted(set([n for i in range(1, v) for n in (f"video-v{i}.mp4", f"thumbs-v{i}.jpg")]
                                           + [n for n in old if n not in files])),
-    }))
+    }
 
 
 if __name__ == "__main__":

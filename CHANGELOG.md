@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.17.0 (2026-12-21)
+
+Safety fixes from a full code review. Nothing new to learn; a few things to do once.
+
+- Do once: replace the text of both daily routines with the new text (ask your Content Analyst for it). The old text could spend past your daily Apify number.
+- Apify spending is now counted before anything is bought. Each daily routine may use half your daily number. A reel is never bought twice. Apify charges for reels nobody speaks in, and those are now counted too.
+- Posting: right before a post is scheduled, the time is checked again. A time that has already passed is never sent, because it would publish at once.
+- Connecting Edits: your agent no longer runs a command you paste. It takes only the address and the access token from it, checks both, and builds the command itself.
+- Several agents and skills had a broken first few lines that could stop them loading. Fixed.
+- Your caption rules now live in `reference/posting/`, where an update never replaces them. They are carried over for you.
+- Updates no longer replace the map files inside your `content/`, `ads/` and `funnels/` folders. `apply` now needs a `plan` from the same day.
+- Saving a graphic or rebuilding a review page can no longer delete the old one before the new one is ready.
+- YouTube videos are no longer mixed up as one row in your content database.
+- A new version of a trial reel is its own item. The original posted video and its card are never moved.
+
 ## 0.16.0 (2026-12-21)
 
 - New in clipping: a review page. After the rough cuts, your clips land on one page where you watch each one, press Approve or Deny and leave a note. Type "read my review" and your notes are applied. You can also ask "put these on a review page so I can approve or deny them".

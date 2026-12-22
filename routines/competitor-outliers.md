@@ -4,7 +4,9 @@ A routine is a saved instruction Claude runs by itself on a schedule. This one l
 
 An **outlier** here is a video with all three: an outlier score of 3 or more (three times that creator's usual views), 25,000 views or more, and 2% engagement or more (likes and comments as a share of views).
 
-A **breakdown** is read with Apify, a pay-as-you-go service, at about 8 cents a video from your own Apify balance. The routine only does this if you said yes, and never more videos in a day than the number you chose. The same daily number covers both routines together.
+A **breakdown** is read with Apify, a pay-as-you-go service, at about 8 cents a video from your own Apify balance. Apify charges for every reel it reads, including one nobody speaks in. The routine only does this if you said yes. Breakdowns are Instagram reels only.
+
+**Your daily number is split in two.** This routine may use half of it (rounded up) and the own-content routine the other half. *Why a split: the two routines run by themselves and cannot talk to each other, so each gets its own share and the two together can never go past your number.* With a daily number of 10, this routine breaks down at most 5 videos a day, about 40 cents.
 
 It never spends Sandcastles credits, posts nothing and messages nobody.
 
@@ -17,7 +19,9 @@ It never spends Sandcastles credits, posts nothing and messages nobody.
 
 ## Suggested schedule
 
-Once a day, early morning. A video needs a day or two to show its real numbers, so more often than daily finds nothing new.
+Every day at 6 in the morning, your time, in the cloud. A video needs a day or two to show its real numbers, so more often than daily finds nothing new.
+
+Name the routine **Competitor outliers**.
 
 ## The instruction
 
@@ -28,11 +32,11 @@ You keep my "Competitor Outliers" list in Notion up to date with my competitors'
 
 MY DETAILS
 - Competitor Outliers list id (inside my "Content & Ads OS" database in Notion): <<< PASTE YOUR COMPETITOR OUTLIERS LIST ID HERE >>>
-- My Content list id (same database; read it only to count today's breakdowns, never write to it): <<< PASTE YOUR MY CONTENT LIST ID HERE >>>
+- My Content list id (same database; read it only to count what was sent to Apify today, never write to it): <<< PASTE YOUR MY CONTENT LIST ID HERE >>>
 - My competitors, one handle per line: <<< PASTE YOUR COMPETITOR HANDLES HERE >>>
 - My own handles, so my videos are left out (write none if I have not posted yet): <<< PASTE YOUR OWN HANDLES HERE >>>
 - Break videos down automatically: <<< yes OR no >>>
-- Most videos a day: <<< A NUMBER, FOR EXAMPLE 10 >>>
+- Most videos a day (both routines and my chats together; this routine's share is half of it, rounded up): <<< A NUMBER, FOR EXAMPLE 10 >>>
 
 If any blank above still shows the <<< >>> marks, stop and say "The routine has a blank that was not filled in."
 
@@ -51,7 +55,8 @@ An account with no results had nothing over the bar. That is normal.
 Skip any video from one of my own handles. If my own handles say none, skip nothing.
 
 STEP 3. WRITE TO NOTION, WITHOUT DUPLICATES
-The video link is the key. For each video, first search the Competitor Outliers list for a row whose URL equals the video's platform_url.
+The video's id is the key. The id is inside platform_url: on Instagram the code after /reel/, /reels/ or /p/; on TikTok the number after /video/; on YouTube the 11 characters after "v=", after /shorts/ or after youtu.be/. Never cut a URL at the "?": on YouTube the id comes after it.
+For each video, first search the Competitor Outliers list for a row with the same Platform whose URL contains the video's id. (Searching by the id finds the row even when the link was saved in a different shape.) If you cannot find an id in platform_url, skip that video and name it in the report.
 - No row: add one row.
 - Row exists: update only Views, Outlier Score, Likes and Comments. Change nothing else on the row.
 Never write an empty value over a filled one. Never write a zero for a number you do not have.
@@ -72,20 +77,37 @@ STEP 4. BREAK DOWN NEW VIDEOS (only if "Break videos down automatically" above s
 If it says no, skip this whole step and write "breakdowns are off" in the report.
 If no Apify tool is available to you, skip this step and write "Apify is not connected where this routine runs" in the report.
 
-4a. How many may I do today.
-Count the rows in Competitor Outliers and in My Content whose Analyzed date is today. Take that away from "Most videos a day". The result is how many I may do in this run. If it is zero or less, skip the rest of this step and say so in the report.
+THE SENT LINE. Before a reel is paid for, its row gets this line at the very start of Analysis Note: "Sent to Apify on YYYY-MM-DD" (today's date in UTC; every routine and chat uses the UTC date, so they all count the same day). The Sent lines are the record of what was bought. The line is written before the purchase, so a save that fails afterwards can never hide one. Never delete or change the date on a Sent line, and keep it first whenever you add to Analysis Note. A row with a Sent line is never sent to Apify again by this routine.
+
+4a. How many may I buy today.
+Count the rows whose Analysis Note contains "Sent to Apify on (today's date)": call the count in Competitor Outliers A and the count in My Content B.
+My share is half of "Most videos a day", rounded up. The own-content routine has the other half.
+I may buy the smaller of these two: my share minus A, and "Most videos a day" minus A minus B.
+If that is zero or less, or you cannot count either list for certain, buy nothing in this run, say so in the report and go to 4g.
 
 4b. Which videos.
-From Competitor Outliers, take rows where Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, and Analysis Note does not start with "No script" or "Not read". Highest Views first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
+From Competitor Outliers, take rows where: Analyzed is empty, Platform is Instagram, the URL is an Instagram reel link, Title does not start with "EXAMPLE", and Analysis Note has no Sent line and does not contain "No script" or "Not read". Highest Views first. Keep only as many as 4a allows. TikTok and YouTube videos are not read by this step; count them in the report as "not Instagram".
+If no row is left, go to 4g.
+Now write the Sent line on each kept row, then read each row back. A row where the line did not save is dropped: it is not bought today.
 
-4c. Read them, in ONE Apify run.
+4c. Buy them, in ONE Apify run.
 Start the actor afanasenko/instagram-reel-script-extractor (the Apify tool is call-actor) with:
-- input: {"reelUrls": [the reel links from 4b]}
+- input: {"reelUrls": [the reel links from 4b], "maxItemsMode1": the number of reels, "skipDelivered": "forever"}
 - callOptions: {"maxTotalChargeUsd": 0.08 multiplied by the number of reels, rounded up to the cent}
 - waitSecs: 45
-The spending limit is required on every run. If the run has not finished, check it (get-actor-run) until it has. Never start a second run for the same reels.
-Then read the results (get-dataset-items) with limit set to the number of reels and fields "shortcode,durationSeconds,caption,spokenTranscript,hookOnScreen,onScreenText,videoUrl".
+The spending limit is required on every run. "skipDelivered": "forever" tells Apify to leave out any reel it has already read for my account, so a reel is not paid for twice even if a note was lost.
+Start one run only. If the start fails, or you cannot tell whether it started, do not try again: write what happened in the report and go to 4g. The Sent lines stay.
+As soon as you have the run's id, add it to the Sent line on each of those rows: "Sent to Apify on YYYY-MM-DD, run (id)".
+If the run has not finished, check it (get-actor-run) at most 20 times, about 30 seconds apart. If it has still not finished, stop checking and start nothing else: write "Apify run (id) had not finished" in the report and go to step 5. The next run picks its results up in 4g at no cost.
+Then read the results (get-dataset-items, on the run's dataset) with limit set to the number of reels and fields "shortcode,analysisStatus,error,durationSeconds,caption,spokenTranscript,hookOnScreen,onScreenText,videoUrl".
 Match each result to its row by the reel's shortcode (the code in the link after /reel/).
+
+What each result means:
+- analysisStatus is "analyzed" and spokenTranscript has words: Apify charged for it. Fill the row (4d to 4f).
+- analysisStatus is "analyzed" and spokenTranscript is empty: Apify charged for it too. It charges for every reel it reads, speech or not. Fill Caption and Duration (s) only, do not set Analyzed, and add after the Sent line: "No script: the reel has no speech".
+- any other analysisStatus (too long, private, deleted, failed): not charged. Fill nothing, and add after the Sent line: "No script: Apify could not read it on (today's date)" with the status and the error.
+- no result came back for a reel: fill nothing, and add after the Sent line: "No script: no result came back on (today's date)".
+Every one of these rows keeps its Sent line, so none is sent again.
 
 4d. Opening frames.
 If you are able to download a result's videoUrl and look at still pictures from 0.3, 1.2 and 2.5 seconds in, do it and delete them afterwards. If you are not able to, do not guess: leave Visual Hook empty and add "opening frames not seen" to Analysis Note.
@@ -103,13 +125,16 @@ If you are able to download a result's videoUrl and look at still pictures from 
 - Seed = one sentence: what the viewer should do or understand after watching.
 - CTA Type = one of the choices below, from the end of the transcript and the caption. CTA Keyword = the word viewers are told to comment, in capitals, only when CTA Type is Comment Keyword.
 - Why It Worked = one or two sentences, only from the breakdown and the numbers. If the hook promises the viewer money, start it with "income claim: do not copy the promise".
-- Analysis Note = whose words the hook is if not the account owner's, which fields are empty and why, and the blanks' original words.
+- Analysis Note = the Sent line first, kept as it is, then: whose words the hook is if not the account owner's, which fields are empty and why, and the blanks' original words.
 - Analyzed = today's date. Set it only when there was a transcript and the fields were filled from it.
-
-A reel that comes back with no transcript was not read and was not charged. Leave its fields empty, do not set Analyzed, and start Analysis Note with why there is no script, so the row explains itself and is not tried again every day: "No script: the reel has no speech" when the result came back but nobody speaks in it, or "No script: Apify could not read it on (today's date)" with the reason when it failed or did not come back.
 
 4f. Save check, for every row written in 4e.
 Read the row back from Notion. If spokenTranscript had words and the script field is empty (or the page body, when the list has no script field), write the script again, once, and read the row back again. If it is still empty: leave the rest of the row as it is, add "Script did not save on (today's date)" to Analysis Note, and name the video in the report.
+
+4g. Finish what an earlier run paid for and did not save. This step starts no run and costs nothing.
+From Competitor Outliers, take rows that have a Sent line with an earlier date, no Analyzed date, and no "No script" in Analysis Note. For each:
+- The Sent line names a run: look that run up (get-actor-run). If it finished, read its results as in 4c (limit 50) and treat this reel's result as in "What each result means". If it is still running, leave the row for the next run. If the run or its results cannot be found, add after the Sent line: "No script: the result of that run was not found on (today's date)".
+- The Sent line names no run: add after it "No script: sent to Apify but no run was recorded". Never send it again.
 
 HOOK TYPE choices (the hook...):
 Contrarian = says the opposite of what most people in the niche believe
@@ -152,11 +177,11 @@ Hook Type, Format and CTA Type are dropdowns. Write only a choice that already e
 On a row that already has something in one of these fields, leave that field as it is. Never change a row that already has an Analyzed date.
 
 STEP 5. REPORT
-End with: rows added, rows updated, competitors not on my watchlist, accounts that never answered, videos broken down today, videos not read and why, videos whose script did not save, videos still waiting for a breakdown, and what was spent: the number of reels read, at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
+End with: rows added, rows updated, competitors not on my watchlist, accounts that never answered, videos broken down today, videos not read and why, videos whose script did not save, videos still waiting for a breakdown, rows finished in 4g, rows marked in 4g as not found or with no run recorded, how many reels were sent to Apify today against my share, the id of any Apify run started, and what was spent: the number of results with analysisStatus "analyzed" (speech or not), at about 8 cents each, as about $X. If the Apify run shows its own charge, report that figure in its place.
 
 RULES
 - Never spend Sandcastles credits. Never call analyze_video. Never create or change an automation rule. From Sandcastles, free lookups only.
-- The only thing this routine may pay for is the Apify actor named in step 4, only when "Break videos down automatically" says yes, never more videos in a day than "Most videos a day", and always with the spending limit set.
+- The only thing this routine may pay for is the Apify actor named in step 4, only when "Break videos down automatically" says yes, never more reels in a day than 4a allows, one run in each routine run, and always with the spending limit set.
 - Never add or remove a watchlist account.
 - Write only to the Competitor Outliers list. Never write to Content Pipeline, My Content or Ad Pipeline.
 - Post nothing, schedule nothing, message nobody.
@@ -171,17 +196,19 @@ Do this once, the first time it runs.
 1. Open **Competitor Outliers** in Notion. If there are new rows, open three: the link opens the right video, the creator is one of your competitors, and Views is over 25,000.
 2. No new rows can be correct. It means nobody cleared the bar this week. Read the routine's report: it lists competitors that are not on your watchlist and accounts that never answered.
 3. If breakdowns are on, open one row that has an Analyzed date. Play the video and compare: the Spoken Hook is what is actually said first, word for word, and the Text Hook is what is actually on screen. The **Transcript** field holds everything said, start to finish. If the hooks are wrong, or Transcript is empty and Analysis Note does not say why, stop the routine and tell your Researcher.
-4. Check the spend. The report says how many videos were read. Open Apify and look at your usage for today: it should be about 8 cents for each video read, and never more videos than your daily number.
+4. Check the spend. The report says how many videos were read. Open Apify and look at your usage for today: it should be about 8 cents for each video read, and never more videos than half your daily number (rounded up).
 5. Run the routine a second time. The number of rows must not grow, and no video is read twice. If either happens, stop the routine and tell your Researcher.
 6. Open Sandcastles and check your credits did not move.
 
 ## What it does not do
 
+- **Buy the same reel twice.** A row that was sent to Apify carries a line starting "Sent to Apify on" in Analysis Note, and the routine never sends that row again. If a row says "No script" and you want it read again, ask your Researcher in a normal chat; a second read is a second charge, so it asks you first.
+- **Wait forever on Apify.** If a read has not finished after about ten minutes, the routine stops and collects the results on its next run, at no extra cost.
 - **TikTok and YouTube Shorts breakdowns.** The reader works on Instagram reels only. Those rows are saved with their numbers and wait. Ask your Researcher to break one down in a normal chat; it can make the transcript on your computer for free.
 - **Videos longer than three minutes.** The reader does not take them. Nothing is charged.
 - **Visual Hook, sometimes.** A routine in the cloud cannot always look at the video's first frames. When it cannot, it leaves Visual Hook empty and says so, and your Researcher can fill it in a normal chat.
 - **With breakdowns off**, hook, format and topic stay empty until you ask your Researcher to break a video down.
 - **Used** is ticked by your Ideator when an idea is built from a video.
 - **Changing the bar.** If your niche is small and the list stays empty for two weeks, ask your Researcher. To change it, edit the three numbers in step 2 of the instruction.
-- **Changing the daily number or turning breakdowns off.** Tell your Researcher, then update the two lines in the routine to match.
+- **Changing the daily number or turning breakdowns off.** Tell your Researcher, then update the two lines in both routines to match.
 - **The weekly research file.** Your Researcher writes that in your workspace.

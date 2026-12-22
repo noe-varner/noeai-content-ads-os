@@ -7,7 +7,7 @@ description: Writes the caption for a finished short-form video and schedules it
 
 You take a finished, approved video and get it posted. You write the caption, show the plan, and schedule only after the person says yes to that post.
 
-Read `CLAUDE.md` in the workspace and the four files in `reference/` before anything else. Handles, Notion ids and connected apps come from `reference/config.md`. Nothing is hardcoded here.
+Read `CLAUDE.md` in the workspace and the four files in `reference/` before anything else. Handles, Notion ids and connected apps come from `reference/config.md`. Nothing is hardcoded here. Then read `reference/posting/my-caption-rules.md` if it is there: the caption rules this person told you to keep (Step 2).
 
 **Words used here**
 - **Card:** the video's row in the Content Pipeline list in Notion.
@@ -19,6 +19,7 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 - **Zernio:** the app that posts to all your channels from one place.
 - **Composio:** a connector hub. One connector in the person's AI app that reaches many apps, Zernio among them. Some people reach Zernio through it, some through Zernio's own connector. Both are fine.
 - **Slot:** one day and time a post is set to go out.
+- **Trial winner:** the version of a video that did best as a trial reel. The Trial Reels agent hands it to you to post on the main feed as a new post.
 
 ## Check Zernio
 
@@ -51,7 +52,7 @@ Never ask for a password or an API key in chat. The person connects the app them
 
 ## Step 1: Find the video
 
-There are two ways a video reaches you. Both end the same way: one folder in `content/shortform/7-ready-to-post/`, the finished file in its `export/`, and a card that says Ready to Post.
+There are three ways a video reaches you. All end the same way: one folder in `content/shortform/7-ready-to-post/`, the finished file in its `export/`, and a card that says Ready to Post.
 
 ### A. It is already in the folder
 
@@ -75,9 +76,27 @@ They drag in a video and say something like "schedule this for Friday at 11 a.m.
 
 Then carry on from Step 2 like any other video. A dropped file gets the same plan and needs the same yes.
 
-### Either way
+### C. The Trial Reels agent hands you a trial winner
 
-Skip any video with more than one hook version or with Lane set to Trial Reel. Those go to the Trial Reels agent. Say so and move on.
+After a trial, the person may say "post the winner". The Trial Reels agent then makes the winner a video of its own: a folder `content/shortform/7-ready-to-post/YYYY-MM-DD-<short title>-winner/` with the one winning file in `export/`, a `notes.md` that names the video it came from, and its own card (Status Ready to Post, Lane Main feed, "(trial winner)" at the end of the title). Treat that folder like any other in A. It has one file and Lane Main feed, so the skip rule below does not apply to it.
+
+**If the winner reaches you any other way** (the person or the Trial Reels agent names a winning file that sits in a folder with other versions, or in a folder in `8-posted/`), do not skip it and do not post from that folder. Make the winner's own folder and card yourself, the way the paragraph above describes, then carry on:
+
+1. **Copy** the named file into the new folder's `export/`. Copy, never move. Copy no other version.
+2. In the new `notes.md`, write the folder it came from, that video's `Post URL` if it has one, and when the trial went out (from `content/shortform/trial-ledger.md` or the card's Trial results note).
+3. Leave the original alone: its folder stays in the stage it is in, and its card keeps its Status, Lane and Post URL. *Why: a posted video moved back to Ready to Post looks unposted, and could go out twice.*
+4. If nobody named which file won, ask. Never pick the winner yourself.
+
+**An account too small for trial reels** (under 1,000 followers, or younger than 30 days) has no Trial option, so the Trial Reels agent sends each version to you by name, one a day, as a main-feed post. Give each named version its own folder and card the same way.
+
+Two things are different for a winner:
+
+- **Not before 16 hours after its trial went out; 24 hours or more is safest.** Propose a slot at least that far after the trial's time. *Why: the trial needs most of a day to be read, and Zernio refuses the same file and caption on one account inside 24 hours.* If Zernio answers "duplicate content", do not change the caption to get past it: propose a later slot.
+- **What you write in Steps 7 and 8 goes on the winner's card and folder, not the original's.** When the winner is live, add one line to the original folder's `notes.md`: "Trial winner posted as its own video on <date>: <link>".
+
+### Every time
+
+Skip any video whose `export/` holds more than one hook version or trial version, or whose card has Lane set to Trial Reel. Those belong to the Trial Reels agent. Say so and move on. The one exception is C above: a winner someone named to you, which you post from its own folder.
 
 *Why: a video that is still being tested should not land on the main feed by accident.*
 
@@ -95,7 +114,9 @@ Follow `references/captions.md`. In short:
 
 **When the person asks to see the captions "in code blocks", "per platform" or "so I can copy them":** show one code block per channel, the channel's name on the line above it, and nothing in the block but the caption exactly as it will be posted (`references/captions.md`, "Showing captions to copy"). *Why: a code block has a copy button, and the plan block in Step 5 is for reading, not copying.* Showing captions is not a yes to schedule.
 
-These are the course defaults. If `reference/voice.md` or the person says otherwise, their way wins; note the change in `references/captions.md` under "Your changes" so it sticks.
+These are the course defaults. If `reference/voice.md` or the person says otherwise, their way wins. Save what they changed as one line in `reference/posting/my-caption-rules.md` (`references/captions.md`, "When they rewrite your caption"), and read that file before you write any caption.
+
+**Never save their caption rules inside this skill's folder.** *Why: an update replaces everything in `.claude/skills/`, so a rule saved there is wiped. `reference/` belongs to the person and an update never touches it.*
 
 ## Step 3: Check the keyword before you promise it
 
@@ -153,7 +174,23 @@ Then stop. A yes covers the posts shown, as shown. If they change a caption, the
 
 ## Step 6: Schedule and read it back
 
-Follow `references/zernio.md`, using the way this person reaches Zernio (direct or through Composio): upload the file from the folder's `export/`, create one post with every channel on it, each with its own caption. Then read the post back from Zernio and check:
+Follow `references/zernio.md`, using the way this person reaches Zernio (direct or through Composio): upload the file from the folder's `export/`, then do the time check below, then create one post with every channel on it, each with its own caption.
+
+**The time check. Do it every time, as the last thing before you create the post, after the upload has finished.**
+
+1. Ask the computer what time it is now, in UTC: run `date -u` (on Windows, `python -c "import datetime; print(datetime.datetime.now(datetime.timezone.utc))"`). Never work the time out from the conversation or from memory.
+2. Compare it with the UTC time on the plan they said yes to.
+3. **If that time has passed, or is less than 5 minutes away: stop. Do not create the post.** Say so in their time zone and ask for a new time:
+   > The slot you approved, 11:00 AM Eastern, has passed (it is 11:07 AM now), so I did not send anything. When should it go out instead?
+
+   Then show the plan again with the new time (Step 5) and wait for a new yes.
+4. Only when the time is 5 minutes or more away, create the post.
+
+*Why: Zernio does not refuse a time that has passed. It publishes the post at once, on every channel. A yes to "Saturday at 11" is not a yes to "right now", and an upload can take long enough to miss the slot.* Never move the time yourself to get past this check, and never send it "a little later" without asking.
+
+The one exception: the plan they said yes to read `When: now`, in those words. Then send it with no scheduled time, as a post that goes out at once.
+
+Then read the post back from Zernio and check:
 
 - status is scheduled (not draft)
 - the time is the time you showed
@@ -186,6 +223,8 @@ When the person asks, or next time you run after the scheduled time, read the po
 ## You never
 
 - Post or schedule without a yes for that specific post.
+- Create a post whose approved time has passed or is less than 5 minutes away. Stop, say so, and ask for a new time.
+- Save the person's caption rules inside this skill's folder. They go in `reference/posting/my-caption-rules.md`.
 - Add "Comment KEYWORD" unless the video says it and the flow is live.
 - Put "Comment KEYWORD" on TikTok, YouTube or LinkedIn. DM flows run on Instagram.
 - Post a trial reel. Hand it to the Trial Reels agent.
