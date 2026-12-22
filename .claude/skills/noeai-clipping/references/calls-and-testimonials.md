@@ -36,6 +36,8 @@ Every candidate answers four questions. Check the frames, not only the words.
 
 Previews in `clips/` still show all of this, which is fine: they stay on the person's computer. Nothing that shows another person leaves that folder until the answer is yes.
 
+**The Heads up line belongs to one exact range.** When a clip's in or out moves later (a review note such as "add the question" or "start earlier"), answer the four questions again for the new range before cutting it: `review-page.md`, section 5b. A call's review page is made on the person's computer unless they ask for the online one (`review-page.md`, section 1).
+
 ## Testimonials
 
 A testimonial is a customer saying, in their own words, what changed for them. It is social proof: evidence from someone other than the person that what they sell works. People use it in posts and in ads. You find them when the person asks ("find testimonials in this call", "pull the testimonials", "find the wins in this call", "find social proof in this call") or when you hear one while clipping. It is the same command and the same steps as clipping; label them T1, T2, T3.

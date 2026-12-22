@@ -214,13 +214,15 @@ For each clip they picked, and only those:
    `<id>` is the clip's number or label in small letters (`4`, `q4`). Several ranges are joined in the order you give them. It keeps a sliver of time before and after each range so no word is clipped. Read the result: check `seconds` is what you expected.
 3. Check the first and last word are whole: run `clip.py transcript` on the rough cut itself and read its first and last line against the words you promised. (A picture cannot show a clipped word.) If one is clipped, widen the range and cut again.
 4. Mark each candidate "cut" in `candidates.md`.
-5. **Make the review page.** This is the default next step, every time; do not ask first. Follow `references/review-page.md`: write the list of clips, build the page, send the link, and stop. If the person asks for it in their own words ("can you queue up an artifact so I can approve or deny these", "put these on a review page so I can approve or deny them", "review page"), it is this same step.
+5. **Make the review page.** A review page is the next step every time; you do not ask whether they want one. What you do ask, once per recording and before anything is uploaded, is where it lives: the online page puts a copy of the clips on the person's Claude account, so it needs their yes (`references/review-page.md`, section 1). A recording with other people in it, or one the person called private, gets the page on their computer without asking. *Why: "cut the good ones" is a yes to cutting, not to uploading a coaching call.* Then follow `references/review-page.md`: write the list of clips, build the page, send the link, and stop. If the person asks for it in their own words ("can you queue up an artifact so I can approve or deny these", "put these on a review page so I can approve or deny them", "review page"), it is this same step.
 
-   The page cannot always be made online (no page tools in this chat, too many clips for the size limit, or clips that may not leave the computer). Then the same page is made as a file on their computer and you say so in one line. `references/review-page.md`, section 6.
+   The page cannot always be made online (the person said to keep it on this computer, no page tools in this chat, too many clips for the size limit, or clips that may not leave the computer). Then the same page is made as a file on their computer and you say so in one line. `references/review-page.md`, section 6.
 
 No folder in `content/shortform/` and no card yet. *Why: a card in the pipeline looks ready to everyone downstream. A clip the person has not watched does not belong there.*
 
-When they type **read my review** (or "notes are in", or paste their decisions): `references/review-page.md`, section 5. You say the decisions back, apply the notes by cutting again from the recording, and put the new cuts on the same link.
+When they type **read my review** (or "notes are in", or paste their decisions): `references/review-page.md`, section 5. You say the decisions back, apply only the notes you have not applied yet, by cutting again from the recording, and put the new cuts on the same link.
+
+**Any change to a clip's range gets the people check again, before you cut it.** Run section 5b of `references/review-page.md` on the new range: who speaks, who is named, who is on screen, whether a private screen shows, whether a customer's words came in. If someone new is in it, stop and ask. *Why: step 2 and the Heads up line checked the first range. "Add the question" can bring in an attendee who never agreed.*
 
 ### 10. Hand the chosen clips to the Editor
 
@@ -236,8 +238,9 @@ The person says which clips go: "send clips 4, 5 and 6 to the editor", "I like Q
 
 **Before anything moves**
 
-1. Read the review page once more (`references/review-page.md`, section 5, step 1), even if they did not ask. Apply every note on the clips being sent that you have not applied yet, and tell them what changed. *Why: "clip off the ends" typed on the page and then forgotten would reach the Editor as the old cut.* A note that is editing work (captions, framing, music) is not yours to apply: it goes into that clip's `notes.md` for the Editor.
-2. A clip that is held for someone's permission is never sent. Say which and why.
+1. Read the review page once more (`references/review-page.md`, section 5, step 1), even if they did not ask. Apply every note on the clips being sent that you have not applied yet, and tell them what changed. *Why: "clip off the ends" typed on the page and then forgotten would reach the Editor as the old cut.* A note that is editing work (captions, framing, music) is not yours to apply: it goes into that clip's `notes.md` for the Editor. A note already applied is not applied twice.
+2. Every clip whose range changed since its Heads up line was written has been through the check in section 5b of `references/review-page.md`, on the range being sent. If `candidates.md` has no "checked again" line for its newest round, do the check now. *Why: the hand-off is the last point where a person who never agreed can still be kept out of the pipeline.*
+3. A clip that is held for someone's permission is never sent. Say which and why.
 
 **The hand-off, for each clip** (the layout and the card are in `references/folders-and-card.md`):
 

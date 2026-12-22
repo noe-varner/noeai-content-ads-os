@@ -13,7 +13,7 @@ Accounts in your niche whose videos do well. Your Researcher asks for these the 
 -
 
 ## Research
-Set by your Researcher when you connect Apify.
+Set by your Researcher when you connect Apify. The daily routines carry their own copy of these two answers and cannot read this file: to change one, tell your agent, which changes the routines too.
 - Analyse outliers automatically:
 - Most videos a day:
 

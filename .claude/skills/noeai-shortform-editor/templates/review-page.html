@@ -207,6 +207,7 @@ function change(id, value){
   pending.set(id, value);
   notes = value === DEL ? notes.filter(o => o.id !== id) : (notes.some(o => o.id === id) ? notes.map(o => o.id === id ? value : o) : [...notes, value]);
   render();
+  if (!db && connecting) { msg.textContent = 'Not saved yet. Saving once your notes finish loading…'; return; }
   if (!db) { msg.textContent = 'This note is on this screen only. Open the page signed in to Claude so your Editor can read it, or type the note in chat.'; return; }
   if (!loaded) { msg.textContent = 'Saving once your notes finish loading…'; return; }
   sync(id);
@@ -221,7 +222,8 @@ document.getElementById('save').onclick = () => {
   saveNote({ id, t: Math.round(t * 10) / 10, text, done: false, fixed: 0, created: new Date().toISOString() });
 };
 // Options of one graphic: shown side by side; the pick is saved for the Editor to read.
-let picked = 0;
+let picked = 0, pickWaiting = 0;      // pickWaiting: a pick made here that the database does not hold yet
+let connecting = !!(window.claude && window.claude.use);   // true while the page is still reaching its database
 const optsMsg = document.getElementById('optsMsg');
 function drawOptions(){
   if (!OPTIONS || !OPTIONS.items || !OPTIONS.items.length) return;
@@ -238,20 +240,25 @@ function drawOptions(){
   }));
 }
 async function pick(n){
-  picked = n; drawOptions();
+  picked = n; pickWaiting = n; drawOptions();
   const say = 'Then tell your Editor in chat: option ' + n + '.';
+  if (!db && connecting) { optsMsg.textContent = 'Option ' + n + ' is picked. Not saved yet: keep this page open while it finishes loading.'; return; }
   if (!db) { optsMsg.textContent = 'Option ' + n + ' is picked on this screen only. ' + say; return; }
   try {
     await db.doc('picks/' + OPTIONS.id).set({ option: n, label: OPTIONS.label, video: KEY, created: new Date().toISOString() });
+    if (pickWaiting !== n) return;     // a newer pick was made meanwhile; its own write reports
+    pickWaiting = 0;
     optsMsg.textContent = 'Option ' + n + ' saved. Go back to the chat and type: notes are in.';
-  } catch (e) { optsMsg.textContent = 'Could not save the pick. ' + say; }
+  } catch (e) { if (pickWaiting === n) optsMsg.textContent = 'Option ' + n + ' is not saved. Press it again, or: ' + say; }
 }
 drawOptions();
 tick(); render();
 (async () => {
   try {
     if (!window.claude || !window.claude.use) return;
-    db = await window.claude.use('db'); if (!db) return;
+    db = await window.claude.use('db'); connecting = false;
+    if (!db) { if (pickWaiting) pick(pickWaiting); if (pending.size) msg.textContent = 'Your notes are on this screen only. Type them to your Editor in chat.'; return; }
+    if (pickWaiting) pick(pickWaiting);      // a pick made while the page was loading is written now
     const timer = setTimeout(() => { msg.textContent = 'Notes are slow to load. You can still add new ones.'; }, 10000);
     db.collection('notes').onSnapshot(snap => {
       clearTimeout(timer);
@@ -265,6 +272,7 @@ tick(); render();
       const d = snap.docs.find(x => x.id === OPTIONS.id), x = d ? d.data() : null;
       // a pick only counts for this video and this set of options
       const n = x && String(x.video || '') === KEY ? Number(x.option) || 0 : 0;
+      if (pickWaiting) return;             // never put an older saved pick over one made here and not yet saved
       if (n && n !== picked) { picked = n; drawOptions(); optsMsg.textContent = 'Option ' + n + ' is your pick. Change it any time before your Editor places it.'; }
     }, () => {});
     // The Editor writes status/review when the person says "approved" in chat.
@@ -273,7 +281,7 @@ tick(); render();
       const ok = !!(x && x.approved && String(x.video || '') === KEY);
       chip.textContent = ok ? 'Approved' : 'In review'; chip.className = 'chip' + (ok ? ' ok' : '');
     }, () => {});
-  } catch (e) { msg.textContent = 'Notes work on this screen only. Type them to your Editor in chat.'; }
+  } catch (e) { connecting = false; msg.textContent = 'Notes work on this screen only. Type them to your Editor in chat.'; }
 })();
 }
 </script>

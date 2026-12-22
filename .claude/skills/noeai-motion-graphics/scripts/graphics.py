@@ -543,6 +543,19 @@ def cmd_options(args):
 WORKSPACE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 
 
+def is_saved_graphic(path):
+    """True for a folder `save` made: a real folder holding the about.md that `save` writes."""
+    about = os.path.join(path, "about.md")
+    if os.path.islink(path) or not os.path.isdir(path) or os.path.islink(about) or not os.path.isfile(about):
+        return False
+    try:
+        with open(about, encoding="utf-8", errors="replace") as fh:
+            text = fh.read(4000)
+    except OSError:
+        return False
+    return "- Kind: " in text and "- Made from: " in text
+
+
 def cmd_save(args):
     """Copy a graphic the person liked into reference/editing/graphics/<name>/ (theirs; an update never replaces it)."""
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", args.name):
@@ -555,6 +568,18 @@ def cmd_save(args):
     workspace = os.path.abspath(os.path.expanduser(args.workspace)) if args.workspace else WORKSPACE
     bank = os.path.join(workspace, "reference", "editing", "graphics")
     dest = os.path.join(bank, args.name)
+    # The bank is a real folder inside this workspace. A link anywhere on the way to it, or in place of
+    # the saved graphic, could send the save (and with --replace, a delete) to some other folder.
+    step = workspace
+    for part in ("reference", "editing", "graphics", args.name):
+        step = os.path.join(step, part)
+        if os.path.islink(step):
+            print("'%s' is a link to somewhere else, not a real folder in this workspace, so nothing was saved or "
+                  "replaced. Tell the person; the bank has to be a plain folder at reference/editing/graphics." % step)
+            return 2
+    if not inside(os.path.realpath(workspace), os.path.join(bank, "x")):
+        print("The bank is not inside this workspace, so nothing was saved.")
+        return 2
     if os.path.exists(dest) and not args.replace:
         print("There is already a saved graphic called '%s'. Pick another name, or add --replace if the person "
               "wants this one to take its place." % args.name)
@@ -580,6 +605,11 @@ def cmd_save(args):
         return 2
     if not inside(bank, dest):
         print("That name would save outside the bank, so nothing was saved.")
+        return 2
+    if os.path.exists(dest) and not is_saved_graphic(dest):
+        print("reference/editing/graphics/%s is there but is not a graphic this script saved (it has no about.md "
+              "of the kind `save` writes), so it was not replaced. Nothing was changed. Save under another name, "
+              "or ask the person what that folder is." % args.name)
         return 2
     # Nothing that is being copied may sit in the folder that is being replaced, or in the way of it.
     for one in (folder or src, shown, props):

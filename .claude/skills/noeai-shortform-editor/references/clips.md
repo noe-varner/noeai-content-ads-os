@@ -1,6 +1,8 @@
 # Shorts from a long recording
 
 > The Clipping Agent (`noeai-clipping`) finds, scores and rough-cuts clips, shows them to the person on its own review page, and sends you the ones they chose. You start from its rough cut in the video folder's `raw/` and its note in `notes.md`: the folder and the card already exist. When the person types **edit the new clips**, these are the folders in `content/shortform/5-editing/` whose `notes.md` has a "Clipped from" line and whose `export/` is empty. Use the parts below about finishing a clip; skip the parts about finding one.
+>
+> **A rough cut is its own raw.** The file in `raw/` is already cut down to the clip, so its clock starts at 0. Run `cut_plan.py` on that file with no `--keep`, so it uses all of it. The "Ranges" line in `notes.md` gives times in the long recording: they say where the clip came from, and they are not times in the rough cut. Never pass them to `--keep` on the rough cut. If you need to trim the rough cut further, give times counted from its own start (for example `--keep 0.4-44.8`).
 
 
 For a podcast, a client or group call, a workshop or a long video: find the moments that work as shorts on their own, get the person's pick, then edit each pick as its own short.
@@ -64,7 +66,9 @@ They will cut some, stretch others and ask for more. Keep going until they pick.
 
 Each picked clip becomes its own video:
 1. Make a video folder in `content/shortform/5-editing/` (`YYYY-MM-DD-short-title`), and a card on the Content Pipeline with **Lane** set to Clip, Status Editing, the Topic, and the text hook options. Copy the recording into its `raw/` (or note the source file and the range).
-2. Edit it with the normal steps in SKILL.md, from step 3: one ChatCut project per clip, the dead-space cut on the picked range (`cut_plan.py --keep <in>-<out> --fps <timeline fps>`), cut the head filler, check, review, Edits, the three files.
+2. Edit it with the normal steps in SKILL.md, from step 3: one ChatCut project per clip, the dead-space cut on the picked range, cut the head filler, check, review, Edits, the three files.
+   - **Working straight from the full recording** (you found the clip yourself, and the recording is the file in `raw/`): `cut_plan.py <recording> --keep <in>-<out> --fps <timeline fps>`, with the in and out times in the recording. Times can be seconds (`2472.4`), minutes:seconds (`41:12.4`) or hours:minutes:seconds (`0:41:12.4`).
+   - **Working from a rough cut the Clipping Agent sent**: `cut_plan.py <the rough cut> --fps <timeline fps>`, with no `--keep`. See the note at the top of this page.
 3. A wide recording (16:9) gets cropped to 9:16 with the speaker's face centred. Check a few frames: people move.
 
 Record why they killed the ones they didn't pick, one word each, in the recording's `notes.md`. It makes the next list better.

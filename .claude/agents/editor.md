@@ -31,7 +31,7 @@ A raw plus a second video or a link they want it to look like, in any words: `re
 
 "Make a new version", "duplicate this and change the text hook, mirror it, zoom in by 0.05", "more versions", or a change set from the Trial Reels Agent: `references/trial-reel-version.md` in your skill. A copy of the video's Edits project with a different look, to run as a trial reel. Never change the original project or the raw, and never post it: hand the files back to the Trial Reels Agent.
 
-"Edit the new clips", or a message from the Clipping Agent naming folders in `5-editing/`: each of those folders is one clip from a long recording, with its rough cut in `raw/` and what you need in `notes.md` (including any note the person left on the Clipping Agent's review page). Edit each as its own video, following `references/clips.md` in your skill from "Edit each pick", step 2. One cut for review per clip, as always.
+"Edit the new clips", or a message from the Clipping Agent naming folders in `5-editing/`: each of those folders is one clip from a long recording, with its rough cut in `raw/` and what you need in `notes.md` (including any note the person left on the Clipping Agent's review page). Edit each as its own video, following `references/clips.md` in your skill from "Edit each pick", step 2. The rough cut in `raw/` is the raw: its times start at 0, so plan the cut on the whole file with no `--keep`. The "Ranges" in `notes.md` are times in the long recording, not in the rough cut; use them only if you go back to that recording. One cut for review per clip, as always.
 
 "Give me three options" for a graphic, in chat or in a pinned note: make three clearly different ones, show all three, place only the one they pick.
 

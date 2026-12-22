@@ -27,7 +27,7 @@ ChatCut (sourceIn in microseconds, startFrame, durationFrames).
 Needs only Python 3 (macOS asks to install Apple's free Command Line Tools
 the first time you run python3). No other installs.
 """
-import argparse, array, json, math, os, shutil, subprocess, sys, tempfile, wave
+import argparse, array, json, math, os, re, shutil, subprocess, sys, tempfile, wave
 
 SR = 16000
 WIN = 0.05     # window for finding speech
@@ -177,11 +177,15 @@ def check(spans, fine, thr, max_gap):
 
 
 def parse_time(t):
-    t = t.strip()
-    if ":" in t:
-        m, sec = t.split(":", 1)
-        return int(m) * 60 + float(sec)
-    return float(t)
+    """Seconds from '75.5', '1:15.5' (minutes:seconds) or '0:01:15.5' (hours:minutes:seconds)."""
+    parts = t.strip().split(":")
+    if not 1 <= len(parts) <= 3 or any(not re.fullmatch(r"\d+", p.strip()) for p in parts[:-1]) \
+            or not re.fullmatch(r"\d+(\.\d*)?|\.\d+", parts[-1].strip()):
+        raise ValueError(t)
+    seconds = 0.0
+    for p in parts:
+        seconds = seconds * 60 + float(p)
+    return seconds
 
 
 def parse_ranges(s, total):
@@ -196,9 +200,13 @@ def parse_ranges(s, total):
             a, b = part.split("-")
             a, b = parse_time(a), parse_time(b)
         except ValueError:
-            sys.exit("Could not read the range '%s'. Write it as start-end in seconds (14.5-61) or minutes:seconds (0:14.5-1:01)." % part.strip())
+            sys.exit("Could not read the range '%s'. Write it as start-end in seconds (14.5-61), minutes:seconds (0:14.5-1:01) or hours:minutes:seconds (0:41:12.4-0:41:58)." % part.strip())
         if b <= a:
             sys.exit("The range '%s' ends before it starts." % part.strip())
+        if a >= total:
+            sys.exit("The range '%s' starts after the end of this file, which is %.1f s long. If this file is a rough cut "
+                     "from a longer recording, its times start at 0: leave --keep out to use all of it, or give times "
+                     "counted from the start of this file, not of the recording." % (part.strip(), total))
         out.append((a, b))
     return out
 

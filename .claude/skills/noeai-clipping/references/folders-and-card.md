@@ -83,14 +83,14 @@ content/shortform/5-editing/YYYY-MM-DD-short-title/     (today's date)
 # <the clip in a few plain words>
 - Card: <link, or "no card: Notion not linked">
 - Clipped from: content/longform/<recording folder>/source/<file>
-- Ranges: 0:41:12.4 → 0:41:58.0 [, second range]   (the rough cut keeps about a quarter of a second of extra time around each)
+- Ranges in the full recording: 0:41:12.4 → 0:41:58.0 [, second range]   (where the clip came from. The rough cut keeps about a quarter of a second of extra time around each. These are not times in the rough cut, which starts at 0)
 - Picture: <wide 16:9, face on the left third / shared screen, no face / sound only>
 - Opening line: "<word for word>"
 - Text hook options: "<...>" / "<...>" / "<...>"   (picked: <the one they chose, if they chose>)
 - Cover or cut before posting: <nothing / the attendee tiles top right all through / the name said at 0:14>
 - Permission: <only the person is in it / [who] agreed, as recorded in the recording's candidates.md>
 - From the review page: <"approved" and any note that is editing work, in their words / "not reviewed on a page">
-- To move a cut point, go back to the full recording at the ranges above.
+- The rough cut in `raw/` is the Editor's raw: edit the whole file, and count any further trim from its own start (0). Only to move a cut point outward, go back to the full recording at the ranges above.
 
 ## Words
 <the clip's exact words>

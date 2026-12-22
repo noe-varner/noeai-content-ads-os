@@ -188,6 +188,8 @@ Follow `references/zernio.md`, using the way this person reaches Zernio (direct 
 
 *Why: Zernio does not refuse a time that has passed. It publishes the post at once, on every channel. A yes to "Saturday at 11" is not a yes to "right now", and an upload can take long enough to miss the slot.* Never move the time yourself to get past this check, and never send it "a little later" without asking.
 
+**The same check comes before every other call that can put a post out**, not only the create call: a retry, and any update to a post that already exists, above all turning a draft into a scheduled post (`isDraft: false`). Read the post back, compare the time it holds with the time now, and if it has passed or is less than 5 minutes away, do not send the update: ask for a new time and a new yes. *Why: a draft made for 11:00 and switched on at 11:20 with its old time is published that second.* The list of those calls is in `references/zernio.md`, "Before any call that can publish or schedule".
+
 The one exception: the plan they said yes to read `When: now`, in those words. Then send it with no scheduled time, as a post that goes out at once.
 
 Then read the post back from Zernio and check:
@@ -223,7 +225,7 @@ When the person asks, or next time you run after the scheduled time, read the po
 ## You never
 
 - Post or schedule without a yes for that specific post.
-- Create a post whose approved time has passed or is less than 5 minutes away. Stop, say so, and ask for a new time.
+- Create a post, or update one (a draft turned into a scheduled post included), whose time has passed or is less than 5 minutes away. Stop, say so, and ask for a new time.
 - Save the person's caption rules inside this skill's folder. They go in `reference/posting/my-caption-rules.md`.
 - Add "Comment KEYWORD" unless the video says it and the flow is live.
 - Put "Comment KEYWORD" on TikTok, YouTube or LinkedIn. DM flows run on Instagram.

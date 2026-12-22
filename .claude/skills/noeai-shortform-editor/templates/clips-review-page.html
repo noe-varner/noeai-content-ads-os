@@ -85,6 +85,8 @@ const msg = document.getElementById('msg'), count = document.getElementById('cou
 const state = {};            // id -> {decision:'approve'|'deny'|'', note, applied}
 CLIPS.forEach(c => state[c.id] = { decision: '', note: '', applied: 0 });
 let db = null, loaded = false;
+// True while the page is still reaching its database. A change made in that time is kept, not dropped.
+let connecting = !PAGE.local && !!(window.claude && window.claude.use);
 const dirty = new Set(), timers = {}, busy = new Set(), sent = {};
 const secs = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m ? m + ' min ' + (s % 60) + ' s' : s + ' s'; };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -135,21 +137,23 @@ function paint(id) {
   count.textContent = a + ' approved · ' + d + ' denied · ' + (CLIPS.length - a - d) + ' to go' + (PAGE.pages > 1 ? ' · page ' + PAGE.page + ' of ' + PAGE.pages : '');
 }
 function decide(id, d) { const s = state[id]; s.decision = s.decision === d ? '' : d; paint(id); touch(id, 0); }
-function keepLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+function keepLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); localStorage.setItem(LS + ':unsaved', JSON.stringify([...dirty])); } catch (e) {} }
+function unsaved() { if (dirty.size && (db || connecting)) msg.textContent = 'Not saved yet (' + dirty.size + '). Keep this page open.'; }
 function touch(id, wait) {
   dirty.add(id); keepLocal();
   clearTimeout(timers[id]); timers[id] = setTimeout(() => save(id), wait);
 }
 async function save(id) {
-  if (!db) { dirty.delete(id); msg.textContent = PAGE.local ? 'Kept on this screen. Press "Copy my decisions" when you finish.' : 'Kept on this screen only. Press "Copy my decisions" and paste it in the chat, or open the page signed in to Claude.'; return; }
+  if (!db && connecting) { unsaved(); return; }      // still reaching the database: the change waits, and is written after the first load
+  if (!db) { dirty.delete(id); keepLocal(); msg.textContent = PAGE.local ? 'Kept on this screen. Press "Copy my decisions" when you finish.' : 'Kept on this screen only. Press "Copy my decisions" and paste it in the chat, or open the page signed in to Claude.'; return; }
   if (!loaded) { msg.textContent = 'Saving once your earlier decisions finish loading…'; return; }
   if (busy.has(id)) { timers[id] = setTimeout(() => save(id), 400); return; }
   busy.add(id);
   const c = CLIPS.find(x => x.id === id), s = state[id], wrote = JSON.stringify([s.decision, s.note]);
   try {
     await db.doc('decisions/' + id).set({ decision: s.decision, note: s.note, applied: s.applied || 0, label: c.label, title: c.title, round: c.round, updated: new Date().toISOString() });
-    if (JSON.stringify([state[id].decision, state[id].note]) === wrote) dirty.delete(id); else touch(id, 0);
-    if (!dirty.size) msg.textContent = 'Saved.';
+    if (JSON.stringify([state[id].decision, state[id].note]) === wrote) { dirty.delete(id); keepLocal(); } else touch(id, 0);
+    if (!dirty.size) msg.textContent = 'Saved.'; else unsaved();
   } catch (e) {
     msg.textContent = 'Could not save, trying again. If this stays, press "Copy my decisions" and paste it in the chat.';
     timers[id] = setTimeout(() => save(id), 4000);
@@ -166,11 +170,15 @@ document.getElementById('copy').onclick = async () => {
 };
 // What was kept on this screen last time (also the only memory when the page is a local file).
 try { const old = JSON.parse(localStorage.getItem(LS) || '{}'); for (const id in old) if (state[id]) { const o = old[id] || {}; state[id].decision = o.decision === 'approve' || o.decision === 'deny' ? o.decision : ''; state[id].note = typeof o.note === 'string' ? o.note : ''; } } catch (e) {}
+// Changes that had not reached the database when the page was last closed: still waiting, so the first load does not undo them.
+try { for (const id of JSON.parse(localStorage.getItem(LS + ':unsaved') || '[]')) if (state[id]) dirty.add(id); } catch (e) {}
 CLIPS.forEach(c => paint(c.id));
 (async () => {
   try {
     if (!window.claude || !window.claude.use) return;
-    db = await window.claude.use('db'); if (!db) return;
+    unsaved();
+    db = await window.claude.use('db'); connecting = false;
+    if (!db) { for (const id of [...dirty]) save(id); return; }      // no database after all: say so, as for a page with none
     const timer = setTimeout(() => { msg.textContent = 'Your earlier decisions are slow to load. You can still decide.'; }, 10000);
     db.collection('decisions').onSnapshot(snap => {
       clearTimeout(timer);
@@ -178,6 +186,7 @@ CLIPS.forEach(c => paint(c.id));
       const seen = new Set();
       for (const d of snap.docs) {
         const id = d.id, x = d.data(); seen.add(id);
+        if (state[id] && dirty.has(id) && x.note === state[id].note) state[id].applied = Number(x.applied) || 0;   // the agent's own mark is kept
         if (!state[id] || dirty.has(id)) continue;      // never write over something typed and not yet saved
         state[id].decision = x.decision === 'approve' || x.decision === 'deny' ? x.decision : '';
         state[id].note = typeof x.note === 'string' ? x.note : '';
@@ -194,7 +203,7 @@ CLIPS.forEach(c => paint(c.id));
     db.collection('status').onSnapshot(snap => {
       for (const d of snap.docs) { const x = d.data(); sent[d.id] = String((x && x.text) || ''); if (state[d.id]) paint(d.id); }
     }, () => {});
-  } catch (e) { msg.textContent = 'Decisions are kept on this screen only. Press "Copy my decisions" when you finish.'; }
+  } catch (e) { connecting = false; msg.textContent = 'Decisions are kept on this screen only. Press "Copy my decisions" when you finish.'; }
 })();
 }
 </script>

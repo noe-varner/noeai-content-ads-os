@@ -54,7 +54,9 @@ Then run the plan, so you can tell them exactly what an update would touch:
 python3 .claude/skills/noeai-update/scripts/update.py plan
 ```
 
-It downloads the latest version once, compares, and keeps that download in `.noeai-backup/pending/` for step 4. It returns the system files that are new, the ones that would be replaced, and any new empty folders. It changes nothing of theirs.
+It downloads the latest version once, compares, and keeps that download in `.noeai-backup/pending-<plan id>/` for step 4. It returns a `plan_id`, the system files that are new, the ones that would be replaced, and any new empty folders. It changes nothing of theirs. Keep the `plan_id`: it names the plan you are about to show them, and step 4 needs it.
+
+**If the plan stops and names a link:** a system file, a folder on its path, or `.noeai-backup` is a link to somewhere else (a shortcut that points at another file or folder). The update never writes or deletes through a link. Tell the person which one, in plain words, and let them decide what to do with it. Do not remove it for them without a yes.
 
 **If the plan lists `map_files_left_alone`:** the latest version has a newer map file for one of their own folders. The update will not replace it. Tell them in one line, for example: "There is a newer map for your content folder. I leave yours as it is; the new one will be kept beside the backup if you want to see it." Never copy it in yourself. *Why: it sits in their folder, and they may have changed it.*
 
@@ -69,12 +71,14 @@ Ask once: "Want me to bring you up to date? It adds the new parts and replaces t
 On a yes:
 
 ```
-python3 .claude/skills/noeai-update/scripts/update.py apply
+python3 .claude/skills/noeai-update/scripts/update.py apply <plan_id>
 ```
+
+Use the `plan_id` of the plan you showed them, not a later one.
 
 It installs the same download the plan looked at, so they get exactly what they said yes to, even if a newer version came out in the meantime. It copies every file it is about to replace into `.noeai-backup/<old version>-<date>/`, then adds and replaces system files only. Read the result back to them in one or two lines. If it lists `map_files_left_alone`, say where the newer copies are (`newer_map_files_kept_in`) and that theirs were not changed.
 
-If it answers "Run `plan` first" or "The plan is more than a day old": run the plan again, tell them what it shows now, and ask again. *Why: a yes covers the plan they were shown, not a later one.*
+If it stops and asks for a new plan (no kept plan with that id, the plan is more than a day old, or files changed after the plan was made): run the plan again, tell them what it shows now, and ask again. When it lists `files_that_differ`, name those to the person: one of them was edited after they said yes. *Why: a yes covers the plan they were shown, not a later one.*
 
 If they named files to leave alone, do not run `apply`. Copy the other files across yourself from the plan's list, one by one, backing each up first.
 

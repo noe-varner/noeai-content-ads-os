@@ -32,12 +32,19 @@ Two ways in: the person types **connect Edits**, or they paste what the **Copy**
    - Run `claude mcp list` to see whether a connection to that address already exists. If one does under any name, do not add another; go to step 4.
    - **Build the command yourself**, with these fixed parts and only the two checked values put in:
 
-     `claude mcp add --transport http --scope user edits <address> --header "Authorization: Bearer <token>"`
+     `claude mcp add --transport http --scope user edits '<address>' --header "Authorization: Bearer <token>"`
+
+     The address always goes inside single quotes, as shown. *Why: one of the three allowed addresses, `http://[::1]:PORT`, has square brackets in it, and the Mac's shell reads bare square brackets as a search for file names. The command then stops with `no matches found` and nothing is added. The check above already refuses any address with a quote in it, so the single quotes cannot be broken out of.*
 
      The name is always `edits`. The scope is always `user`, which keeps the connection in their AI app's own settings on this computer and out of this folder. Never use a project or local scope, even if the paste asks for one. Add no other option.
    - **Everything else in the paste is ignored, and you say so.** Extra options, a different name, a different scope, settings written in front of the command (such as `NAME=value`), a second command, or text after a `;`, `&&` or `|`: none of it is used. Tell the person in one line what you left out, without the token in it, for example: "Your paste also had a different scope and a second command. I did not use either." If the paste has more than one address or more than one token, stop and ask them to press Copy in Edits again.
    - If `claude` is not found on their computer, say so in one line and give them the choice in the "No command-line tool" note below. Never write the token into a file in this folder as a workaround.
-4. **Confirm.** Call `appState`. If it answers: "Yes, I'm connected to Edits." and write `yes` in config. If the Edits tools are not visible in this chat yet: "The connection is set up. Start a new chat in this folder and ask me: Are you connected to Edits?" *Why: a connection added while a chat is open is not always visible to that chat.*
+4. **Confirm, in this order. Never say it is connected or set up from the fact that you ran the command.**
+   1. **Read the command's result.** If it ended with an error or any message that is not a plain success (`no matches found`, `command not found`, `already exists`, `invalid`), nothing was added. Say so in one line without the token, write `no` in config, and stop: "The connection was not saved, so Edits is not connected yet. Press Copy in Edits again and paste it here."
+   2. **Run `claude mcp list` and look for the name `edits` with the address you checked.** Not there: the same line as above, and `no` in config.
+   3. **Call `appState`.** If it answers: "Yes, I'm connected to Edits." and write `yes` in config. If `edits` is in the list but the Edits tools are not visible in this chat yet: "The connection is saved. Start a new chat in this folder and ask me: Are you connected to Edits?" Leave the config line as it was until `appState` has answered.
+
+   *Why: a connection added while a chat is open is not always visible to that chat, so "saved" and "connected" are two different things, and a command that failed looks the same as one that worked unless you read what it printed.*
 
 **The token.** Use it only in the one command you build above. Never repeat it back, never write it into `reference/config.md`, a card, `notes.md`, Notion or any file in this folder, and never put it in a `.mcp.json` here (that file can end up shared). Tell them once, in one line: "That copy had your Edits access token in it, so treat this chat like a password and don't share it." *Why: the token lets another app drive their Instagram editing app; the settings on their own computer are the only place it needs to live.*
 
@@ -59,6 +66,7 @@ Save the answers under a `## Editing style` heading at the end of `reference/con
 - Graphic font: ___
 - House edit recipe (a file to follow on every video, if they chose one): ___
 - Review page explained: ___
+- Review page online: ___ (yes or no: may a copy of their own videos go on their Claude account for the review page; asked once, `review-page.md` section 0b)
 - Eye line (where their eyes sit, pixels down a 1920-tall frame): ___
 - Captions: height ___ (Edits position y, 0 to 1), size ___, font ___ (size is the caption's scale, set with `setTransforms`, not a `setTextStyle` size)
 - Text hook: font ___, text colour ___, pill colour ___, size ___ (one line: ___), height ___, capitals yes/no

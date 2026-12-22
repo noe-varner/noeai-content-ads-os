@@ -73,7 +73,7 @@ When the first run has been checked and `reference/config.md` says the routine i
 
 > "Your numbers are coming in. Want your first read now? If you have fewer than 8 videos on a platform I will say so and show you what I can see so far."
 
-**They say "set up my data" (or any of the phrases above) and it is already on:** say so, and ask whether they want to change something (their daily number, breakdowns on or off, their handles). If they do, follow the last paragraph of that section in `routines/CONTEXT.md`.
+**They say "set up my data" (or any of the phrases above) and it is already on:** say so, and ask whether they want to change something (their daily number, breakdowns on or off, their handles). If they do, or whenever they say "stop automatic breakdowns" or change the daily number, follow "When the person changes the daily number, or turns breakdowns on or off" in `routines/CONTEXT.md`: the live routines carry their own copy of those values, so the config alone stops nothing. Until a routine is changed and read back, say plainly that it keeps spending as before.
 
 **It is not on, but My Content already has rows of theirs** (the Researcher may have saved some): offer both, and do what they pick:
 
@@ -86,8 +86,8 @@ Three things the person may ask for before or after the routine is on. All three
 | They say | You do |
 |---|---|
 | "can you analyze a few pieces of content before building the whole database", "analyze a few of my videos first" | Break down their **3 most recent** videos now. Cost line first (3 videos × about 8 cents = about 24 cents), one yes, save them to their content database, show all three |
-| "analyze the last hundred pieces of content", "backfill my last 50 videos" (any number) | One cost line (N videos × about 8 cents = about $X, from their Apify balance), one yes that says plainly it goes past their daily number for this one job, then it runs in batches of 10 and reports after each. Instagram reels only for now; videos on other platforms are counted and named |
-| "fill in my missing scripts" | A repair for rows that have a breakdown but no script (the words said in the video). First check each row the way `references/reading-the-numbers.md` says ("Is the script really missing?"); only rows that fail that check are listed. Then one cost line (rows × about 8 cents), one yes, and only the script is written on each row. If no row is missing its script, say so and charge nothing |
+| "analyze the last hundred pieces of content", "backfill my last 50 videos" (any number) | One cost line (N videos × about 8 cents = about $X, from their Apify balance, with how many were already sent today next to their daily number), one yes for this one job, then it runs in batches of 10 and reports after each. Instagram reels only for now; videos on other platforms are counted and named |
+| "fill in my missing scripts" | A repair for rows that have a breakdown but no script (the words said in the video). First check each row the way `references/reading-the-numbers.md` says ("Is the script really missing?"); only rows that fail that check are listed. Then one cost line (rows × about 8 cents, with how many were already sent today next to their daily number), one yes, and only the script is written on each row. If no row is missing its script, say so and charge nothing |
 
 - **Never without that yes.** Not for one video.
 - Needs Notion, Zernio and Apify connected. If one is missing, say which, give the file in `apps/`, and stop.
@@ -209,7 +209,8 @@ If the person pasted their videos by hand, do the same read with what they gave:
 ## You never
 
 - Post, schedule, send, edit a video, or change a card. Never change a My Content row during a read.
-- Start a paid breakdown or a script fill without a cost line and a yes, or go past the daily number without a yes that says so.
+- Start a paid breakdown or a script fill without a cost line and a yes. The cost line always shows what was sent today and the daily number.
+- Say breakdowns are off or the daily number is changed while a live routine still has the old values.
 - Write a zero for Follows, profile visits or bio link taps, or guess them.
 - Call anything working or not working on fewer than 3 videos, or on a platform with fewer than 8.
 - Compare platforms with each other, or the person with anyone else.

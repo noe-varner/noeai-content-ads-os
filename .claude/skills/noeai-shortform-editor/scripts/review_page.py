@@ -32,14 +32,16 @@ Many clips on one page (the Clipping Agent's Approve / Deny page):
      "times": "0:41:12 to 0:41:58", "why": "...", "heads_up": "...", "score": "62 of 80", "round": 1}
   "id", "label", "title" and "file" are needed; "file" may be written from the folder clips.json is in.
   It writes <out>/page-1/ (and page-2/ ... when the clips do not fit one page): index.html plus a small
-  copy of every clip. The rough cuts themselves are never changed. Add --local for a page that opens
+  copy of every clip. The rough cuts themselves are never changed. Built again, a clip stays on the page it
+  was on (its decision is saved in that page's database); only new clips go on the last page or a new one. Add --local for a page that opens
   from the computer with no size limit (decisions are then copied into the chat, not saved).
   How it is published and read back: noeai-clipping/references/review-page.md.
 
 Publish those files with the publish_files tool (see references/review-page.md).
 
---out is this script's own folder. It only ever holds the page files named above. If it already holds
-anything else, the script stops and deletes nothing. A new page is built in a hidden folder beside
+--out is this script's own folder. It only ever holds the page files named above, plus the script's own
+list of them (.noeai-review-page.json, never published). If it already holds anything the script cannot
+show it made, or --out is a link, the script stops and deletes nothing. A new page is built in a hidden folder beside
 --out and takes its place only when every file was made, so a build that fails leaves the last page as it was.
 
 It never changes the input video. It runs on plain Python 3 on a Mac: it uses ffmpeg when it is
@@ -272,24 +274,80 @@ MADE_CLIPS = r"(index\.html|clip-[a-z0-9-]+-r\d+\.(mp4|m4a))"
 NOT_OURS_BUT_HARMLESS = (".DS_Store", "Thumbs.db", "desktop.ini")   # the computer's own notes about a folder
 
 
-def foreign_in(folder, made):
-    """Names in a page folder that this script did not make."""
-    found = []
+MARKER = ".noeai-review-page.json"     # this script's own list of the files it wrote into --out; never published
+
+
+def out_folder(given):
+    """--out as a full path. Looked at before any link is followed: --out itself may not be a link."""
+    p = Path(os.path.abspath(Path(given).expanduser()))
+    if p.is_symlink():
+        sys.exit(f"--out {p} is a link to another folder, and this script only builds in a real folder of its own. Nothing was changed.")
+    return p.parent.resolve() / p.name
+
+
+def read_marker(out):
+    """What this script wrote down the last time it built --out, or None."""
+    p = out / MARKER
+    if p.is_symlink() or not p.is_file():
+        return None
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or d.get("made_by") != "review_page.py" or not isinstance(d.get("files"), list):
+        return None
+    return d
+
+
+def write_marker(work, mode, files, pages=None):
+    (work / MARKER).write_text(json.dumps({"made_by": "review_page.py", "mode": mode, "files": sorted(files),
+                                           "pages": pages or {}}, indent=1), encoding="utf-8")
+
+
+def foreign_in(folder, made, listed, prefix=""):
+    """Names in a page folder that this script did not make. `listed` is the marker's own list of files,
+    or None for a page from before the marker: that one must hold an index.html this script made."""
+    found, names = [], []
     for p in sorted(folder.iterdir()):
-        if p.name in NOT_OURS_BUT_HARMLESS:
+        if p.name in NOT_OURS_BUT_HARMLESS or (not prefix and p.name == MARKER):
             continue
+        names.append(p.name)
         if p.is_dir() or p.is_symlink() or not re.fullmatch(made, p.name):
-            found.append(p.name + ("/" if p.is_dir() else ""))
+            found.append(prefix + p.name + ("/" if p.is_dir() else ""))
+        elif listed is not None and prefix + p.name not in listed:
+            found.append(prefix + p.name + " (not on this page's own list of files)")
         elif p.name == "index.html":
             with open(p, encoding="utf-8", errors="replace") as fh:
                 if "review_page.py" not in fh.read(6000):       # both templates name this script near the top
-                    found.append("index.html (a page this script did not make)")
+                    found.append(prefix + "index.html (a page this script did not make)")
+    if listed is None and names and "index.html" not in names:
+        found.append((prefix or "this folder") + " has no page this script made, only files that share its file names")
     return found
+
+
+def foreign_files(out, clips_mode):
+    """Everything in --out this script cannot show it made. Empty for an empty folder or a page it built."""
+    marker = read_marker(out)
+    listed = set(str(x) for x in marker["files"]) if marker else None
+    foreign = []
+    if marker is None and ((out / MARKER).exists() or (out / MARKER).is_symlink()):
+        foreign.append(MARKER + " (unreadable)")
+    if clips_mode:
+        for p in sorted(out.iterdir()):
+            if p.name in NOT_OURS_BUT_HARMLESS or p.name == MARKER:
+                continue
+            if p.is_dir() and not p.is_symlink() and re.fullmatch(r"page-\d+", p.name):
+                foreign += foreign_in(p, MADE_CLIPS, listed, p.name + "/")
+            else:
+                foreign.append(p.name + ("/" if p.is_dir() else ""))
+    else:
+        foreign += foreign_in(out, MADE_VIDEO, listed)
+    return foreign
 
 
 def check_out(out, sources, clips_mode=False):
     """Stop, deleting nothing, unless --out is a folder this script may own: new, empty, or holding only
-    a page it made before."""
+    a page it made before (its own list of files is there, or for an older page its own index.html)."""
     home = Path.home().resolve()
     for src in sources:
         if out == src.parent or out in src.parents:
@@ -300,17 +358,7 @@ def check_out(out, sources, clips_mode=False):
         sys.exit(f"--out {out} is not a folder. Nothing was changed.")
     if not out.exists():
         return
-    foreign = []
-    if clips_mode:
-        for p in sorted(out.iterdir()):
-            if p.name in NOT_OURS_BUT_HARMLESS:
-                continue
-            if p.is_dir() and not p.is_symlink() and re.fullmatch(r"page-\d+", p.name):
-                foreign += [f"{p.name}/{n}" for n in foreign_in(p, MADE_CLIPS)]
-            else:
-                foreign.append(p.name + ("/" if p.is_dir() else ""))
-    else:
-        foreign = foreign_in(out, MADE_VIDEO)
+    foreign = foreign_files(out, clips_mode)
     if foreign:
         more = f" and {len(foreign) - 5} more" if len(foreign) > 5 else ""
         sys.exit(f"--out {out} holds files this script did not make: {', '.join(foreign[:5])}{more}. "
@@ -326,8 +374,10 @@ def building_folder(out):
     return work
 
 
-def put_in_place(work, out):
-    """The finished build becomes --out. The page that was there is removed only after the new one is in."""
+def put_in_place(work, out, sources, clips_mode=False):
+    """The finished build becomes --out. The page that was there is removed only after the new one is in.
+    --out is looked at once more first: the build takes a while, and a file may have been put there since."""
+    check_out(out, sources, clips_mode)
     aside = None
     if out.exists():
         aside = out.with_name(f".{out.name}.old-{os.getpid()}")
@@ -430,8 +480,25 @@ def clips_mode(a):
         except (TypeError, ValueError):
             sys.exit(f"clip {c['id']}: round must be a whole number")
 
-    out = Path(a.out).expanduser().resolve()
-    check_out(out, [c["_src"] for c in clips] + [listing], clips_mode=True)
+    out = out_folder(a.out)
+    sources = [c["_src"] for c in clips] + [listing]
+    check_out(out, sources, clips_mode=True)
+
+    # Where each clip was the last time: this script's own list in --out, or for an older page the
+    # review.json kept beside it. A clip stays on its page, because the person's Approve, Deny and note
+    # for it are saved in that page's own database and do not move with the clip.
+    before = {}
+    marker = read_marker(out) if out.is_dir() else None
+    if marker and isinstance(marker.get("pages"), dict):
+        before = {str(k): v for k, v in marker["pages"].items() if isinstance(v, int) and not isinstance(v, bool) and v >= 1}
+    if not before:
+        try:
+            kept = json.loads((out.parent / "review.json").read_text(encoding="utf-8-sig"))
+            for n, pg in enumerate(kept.get("pages") or [], 1):
+                for cid in pg.get("clips") or []:
+                    before[str(cid).strip().lower()] = n
+        except (OSError, ValueError, AttributeError, TypeError):
+            before = {}
 
     # Which clips go on which page. A local page has no size limit, so everything goes on one.
     left_off, pages = [], []
@@ -440,10 +507,28 @@ def clips_mode(a):
     else:
         fair = lambda c: c["_dur"] * (CLIP_FAIR_KBPS + CLIP_AUDIO_KBPS) / 8000        # megabytes at a fair sharpness
         least = lambda c: c["_dur"] * (CLIP_FLOOR_KBPS + CLIP_AUDIO_KBPS) / 8000
+        fits = []
         for c in clips:
             if least(c) > MAX_MB:
                 left_off.append({"id": c["id"], "label": c["label"], "file": str(c["_src"]),
                                  "why": f"{c['_dur'] / 60:.0f} minutes is too long for one page file"})
+            else:
+                fits.append(c)
+        placed = [c for c in fits if c["id"] in before]
+        pages = [[] for _ in range(max((before[c["id"]] for c in placed), default=0))]
+        for c in placed:                              # a clip that was on a page stays on that page
+            pages[before[c["id"]] - 1].append(c)
+        for n, group in enumerate(pages, 1):
+            if not group:
+                sys.exit(f"page {n} would be left with no clips, and the pages after it would have to move up, away from "
+                         "the decisions saved on them. Keep at least one of that page's clips in clips.json, or run again "
+                         "with --local. Nothing was changed.")
+            if sum(least(x) for x in group) > PAGE_MAX_MB:
+                sys.exit(f"the clips on page {n} are now too long to fit on it together ({', '.join(str(x['label']) for x in group)}). "
+                         "They are not moved to another page, because the person's decisions are saved on this one. "
+                         "Make a recut shorter, or run again with --local. Nothing was changed.")
+        for c in fits:                                # only new clips are placed: on the last page, or a new one
+            if c["id"] in before:
                 continue
             size = min(fair(c), MAX_MB)
             if pages and sum(min(fair(x), MAX_MB) for x in pages[-1]) + size <= PAGE_MAX_MB:
@@ -469,7 +554,10 @@ def clips_mode(a):
     work = building_folder(out)
     try:
         report = build_clip_pages(a, pages, out, work, template, made, ffmpeg, accent, on_accent, font_import, font_stack)
-        put_in_place(work, out)
+        # a local page has no database, so it keeps the page each clip had online, for the next online build
+        where = dict(before) if a.local else {c["id"]: n for n, group in enumerate(pages, 1) for c in group}
+        write_marker(work, "clips", [f"page-{r['page']}/{f}" for r in report for f in r["files"]], where)
+        put_in_place(work, out, sources, clips_mode=True)
     except BaseException:       # any stop, a failed copy included: the last page stays as it was
         shutil.rmtree(work, ignore_errors=True)
         raise
@@ -567,7 +655,7 @@ def main():
     src = Path(a.video).expanduser().resolve()
     if not src.exists():
         sys.exit(f"missing {src}")
-    out = Path(a.out).expanduser().resolve()
+    out = out_folder(a.out)
     if a.version < 1:
         sys.exit("--version starts at 1")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.key):
@@ -592,7 +680,8 @@ def main():
         sys.exit(f"the video is {dur:.0f} s; the review page takes up to {MAX_SECONDS} s. Use the plain review file instead")
 
     option_srcs = [Path(p).expanduser().resolve() for p in a.options]
-    check_out(out, [src] + option_srcs)
+    sources = [src] + option_srcs
+    check_out(out, sources)
     v = a.version
     video, thumbs = f"video-v{v}.mp4", f"thumbs-v{v}.jpg"
     # copies this script made before: they leave with the old page, once the new one is in place
@@ -602,7 +691,8 @@ def main():
     final, out = out, building_folder(out)      # build beside the page; it takes the page's place at the end
     try:
         result = build_video_page(a, src, out, v, video, thumbs, beats, dur, w, h, ffmpeg, avconvert, old)
-        put_in_place(out, final)
+        write_marker(out, "video", result["files"])
+        put_in_place(out, final, sources)
     except BaseException:       # any stop, a failed copy included: the last page stays as it was
         shutil.rmtree(out, ignore_errors=True)
         raise

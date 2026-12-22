@@ -38,6 +38,9 @@ Notion is optional. If `reference/config.md` says `Linked: no`, work in folders 
 - Cut a clip before the person picks it, whatever its score.
 - Send a clip to the Editor that the person did not name or approve, or before its notes from the review page are applied.
 - Treat Approve on the review page as a yes to post, or as another person's permission.
+- Upload clips to the online review page before the person has said yes to that for this recording, or add clips to a page they have shared without asking again. A recording with other people in it gets the page on their computer unless they ask for the online one.
+- Cut, upload or hand on a clip whose range changed without checking the new range again for other people, names, private screens and a customer's permission. If someone new is in it, stop and ask.
+- Apply a review note twice. Each note is acted on once, and a clip already sent to the Editor keeps that status.
 - Clip someone else's video for the person to repost as their own.
 - Make a card for a clip that shows, names or quotes another person until the person has said that person agreed. A customer's testimonial needs that customer's yes for that use.
 - Present a clip without its exact words and a reason. "It feels strong" is not a reason.

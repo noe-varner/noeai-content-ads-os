@@ -62,22 +62,27 @@ Tool names below are what Composio's search returned when this page was written.
 
 1. **Get an upload address:** `POST /api/v1/media/presign` with `{"filename": "<name>.mp4", "contentType": "video/mp4"}`. The answer has `uploadUrl` (good for one hour) and `publicUrl`.
 2. **Send the file** from the folder's `export/` to `uploadUrl`, with content type `video/mp4`. Then check that the size at `publicUrl` equals the file's size. *Why: a cut-off upload schedules fine and fails when it is time to post.*
-3. **Check the time, then create.** First do the time check in "Before you create a post" below. Then `POST /api/v1/posts` with the fields under "The post" below, and a header `Idempotency-Key` set to a random id (a UUID) that you write in the folder's `notes.md` **before** you send. *Why: if you ever have to send the same request again, the same key makes Zernio answer with the first post and not make a second one. Zernio remembers a key for 24 hours (docs).*
+3. **Check the time, then create.** First do the time check in "Before any call that can publish or schedule" below. Then `POST /api/v1/posts` with the fields under "The post" below, and a header `Idempotency-Key` set to a random id (a UUID) that you write in the folder's `notes.md` **before** you send. *Why: if you ever have to send the same request again, the same key makes Zernio answer with the first post and not make a second one. Zernio remembers a key for 24 hours (docs).*
 4. **Read back:** `GET /api/v1/posts?status=scheduled`, or the posts get tool with the new post's id.
 
 If you cannot send the file from this computer, use the upload link tool: give the person the link, wait for them to say it is uploaded, read the status tool, and use the public link it returns.
 
-## Before you create a post
+## Before any call that can publish or schedule
 
-This is the last thing you do before any create call, on either route, after the upload has finished.
+This is the last thing you do before **every** call that can put a post out or set it to go out, on either route, after any upload has finished. Those calls are:
+
+- creating a post;
+- a retry of a create call;
+- **updating a post that already exists**: turning a draft into a scheduled post (`isDraft: false`), changing its `scheduledFor`, or any other update sent while the post has a time on it;
+- any "publish now" or "activate" tool the connector offers.
 
 1. Ask the computer for the time now in UTC: `date -u` (on Windows, `python -c "import datetime; print(datetime.datetime.now(datetime.timezone.utc))"`). Never work it out from the conversation.
-2. Compare it with the `scheduledFor` time on the plan the person said yes to.
-3. **Passed, or less than 5 minutes away: do not create the post.** Tell the person the slot has passed, in their time zone, and ask for a new time. Show the plan again and wait for a new yes (SKILL.md, Step 6).
+2. Compare it with the time the call will carry. For a create call that is the `scheduledFor` on the plan the person said yes to. For an update, read the post back first and use the `scheduledFor` it holds now, or the new one you are about to send.
+3. **Passed, or less than 5 minutes away: do not send the call.** Tell the person the slot has passed, in their time zone, and ask for a new time. Show the plan again and wait for a new yes (SKILL.md, Step 6). Then send the update or the create with the new time.
 
-*Why: Zernio does not refuse a `scheduledFor` in the past. It publishes the post at once, in the same request, on every channel (docs). Nobody said yes to that.*
+*Why: Zernio does not refuse a `scheduledFor` in the past. It publishes the post at once, in the same request, on every channel (docs). Nobody said yes to that. A draft is the easy one to miss: it was made for 11:00, someone notices at 11:20 that it never went out, and switching it on with its old time posts it that second.*
 
-A retry counts as a create call: check the time again before it.
+The check is new each time. A time that passed it ten minutes ago has not passed it now.
 
 ## The post
 
@@ -103,7 +108,7 @@ Check `status` is `scheduled`, `scheduledFor` is right, and every channel is pre
 
 | What you see | What it means | What to do |
 |---|---|---|
-| status `draft` | it will not post | tell the person; with a yes, update the post to `isDraft: false` with the same time, then read back |
+| status `draft` | it will not post | tell the person. With a yes, first do the time check above on the time the draft holds. 5 minutes or more away: update the post to `isDraft: false` with the same time, then read back. Passed or closer than that: do not update it; ask for a new time, get a yes to the new plan, then send `isDraft: false` and the new time in one update |
 | 409 / "duplicate content" | same caption and file already on that account within 24 hours | find the existing post. Do not change the caption just to get past it |
 | 5xx on create | may have worked | list scheduled posts and look for it first |
 | one channel failed | the others are live | report it. A fix is a new post with only the failed channel, after a yes |

@@ -22,6 +22,22 @@ If they are missing, if the script in section 1 stops with an error, or if any c
 
 If a different artifact tool is all you have, read its own description. Use it only if it can publish files from disk (the video is too big to paste into a page) and keep data for the page. Otherwise, the line above.
 
+## 0b. Ask before the first upload
+
+Making the page uploads a copy of the video to the person's own Claude account. It is private to them, and it is still a copy leaving their computer, so they say yes first.
+
+Look for a line `Review page online:` under `## Editing style` in `reference/config.md`.
+
+- **No such line:** ask once, before the first `publish_files` call you ever make for this person, and wait:
+
+  > This puts a copy of your video on your Claude account so you can review it on a page. Only you can see it unless you share it. Go ahead, or keep the review on this computer?
+
+  Write the answer as `Review page online: yes` or `Review page online: no` under `## Editing style`. *Why once: it is their own video of themselves, and the answer is the same next week. Asking every time teaches people to stop reading the question.*
+- **`yes`:** make the page, for videos where the person alone is seen, heard and named.
+- **`no`:** never upload. Use the one line in section 0 (the file's path, notes typed in chat). If they later ask for a page in their own words, that is a new yes: change the line.
+
+**Ask again, whatever the line says,** when this video shows, names or quotes another person, shows a private screen (messages, revenue, payments, emails, an ad account), or the person called it private; and when a clip came from the Clipping Agent with a Heads up that is not "none". The same question, for that video only; do not change the line in the config. *Why: the saved yes was for videos of themselves alone.*
+
 ## 1. Build the page files
 
 Run this on the review copy you just exported:
@@ -35,6 +51,7 @@ python3 .claude/skills/noeai-shortform-editor/scripts/review_page.py \
   --beats '[[0,"Hook"],[3.8,"Screenshot"]]' --config reference/config.md
 ```
 
+- Publish only the page's files. `.noeai-review-page.json` stays on the computer: it is the script's own record of what it made.
 - `--out` holds only the page's files. If anything else is in it, the script stops and deletes nothing. *Why: it rebuilds that folder, and your other files must never be in the way.*
 - `--out` stays inside the video's folder. *Why: the publishing tool can refuse files from outside the folder you are working in.*
 - `--beats`: seconds on the finished cut, one per visual change. Read them off the timeline: start frame ÷ the timeline's frames per second (in Edits, `elements` gives each start in seconds already). No overlays means just `[[0,"Hook"],[<body start>,"Body"]]`.

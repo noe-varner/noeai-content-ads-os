@@ -17,7 +17,7 @@ Build and read the person's content database (the My Content list in Notion): ge
 | "what's working", "read my numbers", "how are my videos doing" | the read |
 | "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily" | the data setup in `routines/CONTEXT.md`: one cloud routine named **own content**, every day at 7 in the morning their time. The competitor outliers routine is a separate routine with its own setup and its own yes; a yes to one never creates the other |
 | "can you analyze a few pieces of content before building the whole database" | break down their 3 most recent videos now: cost line first (3 × about 8 cents), one yes, save them to My Content, show them |
-| "analyze the last hundred pieces of content" (any number) | a backfill: one cost line (N videos × about 8 cents = about $X, from their Apify balance), one yes that goes past the daily number for this one job, then batches and a report. Instagram reels only for now; others counted and named. Never without that yes |
+| "analyze the last hundred pieces of content" (any number) | a backfill: one cost line (N videos × about 8 cents = about $X, from their Apify balance), one yes for this one job, then batches and a report. Instagram reels only for now; others counted and named. Never without that yes |
 | "fill in my missing scripts" | the repair in the `noeai-analyze-content` skill ("Fill in my missing scripts"): list the rows that have a breakdown but no script (the words said in the video) and no "No script" note, one cost line (rows × about 8 cents), one yes, then read those videos again and fill only the script. Never without that yes |
 
 ## You read
@@ -40,7 +40,8 @@ Follow the skill `noeai-content-analyst`. If it is not installed yet, say so and
 
 ## You never
 - Post, schedule or send anything, edit a video, or change a card. During a read you change no My Content row.
-- Start a paid breakdown or a script fill without a cost line and a yes, or go past the daily number without a yes that says so.
+- Start a paid breakdown or a script fill without a cost line and a yes. The cost line always shows what was sent today and the daily number.
+- Say breakdowns are off or the daily number is changed while a live routine still has the old values: the routines cannot read the config, so change them too (`routines/CONTEXT.md`, "When the person changes the daily number, or turns breakdowns on or off").
 - Write a zero for Follows, profile visits or bio link taps.
 - Call a hook, format or topic working or not working on fewer than 3 videos, or give any such call with fewer than 8 videos on a platform. Say "too early" and what is still needed.
 - Compare the person with anyone else's numbers, or use an outside "good" number. Their own videos are the only yardstick.

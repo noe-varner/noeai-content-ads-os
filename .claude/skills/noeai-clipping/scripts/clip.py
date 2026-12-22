@@ -168,19 +168,34 @@ def existing_media(path):
 
 
 def probe(ffmpeg, path):
-    """Length, and whether it has picture and sound, read from ffmpeg's own report."""
+    """Length, and whether it has picture and sound, read from ffmpeg's own report.
+    "size" is the picture as it is shown: a phone recording stored on its side is given turned upright,
+    and pixels that are not square are counted at the width they are shown at."""
     report = run_quiet([ffmpeg, "-hide_banner", "-i", path]).stderr
     duration = None
     match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", report)
     if match:
         duration = int(match.group(1)) * 3600 + int(match.group(2)) * 60 + float(match.group(3))
-    has_video, size = False, None
+    has_video, size, in_first, turned = False, None, False, False
     for line in report.splitlines():
+        if "Stream #" in line:
+            in_first = False
         if "Video:" in line and "attached pic" not in line:
             has_video = True
             found = re.search(r"(\d{2,5})x(\d{2,5})", line)
             if found and not size:
                 size = [int(found.group(1)), int(found.group(2))]
+                in_first = True
+                shape = re.search(r"\bSAR (\d+):(\d+)", line)
+                if shape and int(shape.group(1)) > 0 and int(shape.group(2)) > 0:
+                    size[0] = int(round(size[0] * int(shape.group(1)) / float(int(shape.group(2)))))
+        elif in_first:
+            # how far the picture is turned when played: "rotation of -90.00 degrees", or "rotate : 90" in older reports
+            turn = re.search(r"rotation of (-?\d+(?:\.\d+)?) degrees", line) or re.search(r"^\s*rotate\s*:\s*(-?\d+)", line)
+            if turn and int(round(abs(float(turn.group(1))))) % 180 == 90:
+                turned = True
+    if size and turned:
+        size = [size[1], size[0]]
     if path.lower().endswith(AUDIO_EXTS):
         has_video = False
     return {"duration": duration, "has_video": has_video,
@@ -575,12 +590,15 @@ def cmd_cut(args):
         if args.wide and facts["size"]:
             # A longer video is 16:9. Fit the picture inside a 16:9 frame and fill the rest with black:
             # nothing is cropped, because a call's shared screen often has what matters at its edges.
+            # facts["size"] is the picture as shown, which is also what the filters below are handed:
+            # ffmpeg turns a sideways phone recording upright before them.
             width, height = facts["size"]
             if abs(width / float(height) - 16 / 9.0) > 0.01:
                 frame_w = int(max(width, height * 16 / 9.0) / 2 + 0.5) * 2
                 frame_h = int(frame_w * 9 / 16.0 / 2 + 0.5) * 2
                 frame_w, frame_h = max(frame_w, width + width % 2), max(frame_h, height + height % 2)
-                scale = "pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1" % (frame_w, frame_h)
+                scale = "scale=%d:%d,setsar=1,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black" % (
+                    width + width % 2, height + height % 2, frame_w, frame_h)
                 if args.preview:
                     scale += ",scale=-2:720"
                 wide_frame = [frame_w, frame_h]
@@ -600,6 +618,10 @@ def cmd_cut(args):
         finish({"ok": False, "error": "cut_failed", "detail": (result.stderr or "").strip()[-400:],
                 "say": "The clip could not be cut."}, 1)
     made = probe(ffmpeg, out)
+    if args.wide and facts["has_video"] and not (made["size"] and abs(made["size"][0] / float(made["size"][1]) - 16 / 9.0) <= 0.02):
+        os.remove(out)
+        finish({"ok": False, "error": "not_wide", "detail": "the cut came out %s" % (made["size"] or "with no readable picture size"),
+                "say": "The cut did not come out wide (16:9), so I removed it rather than hand you the wrong shape."}, 1)
     finish({"ok": True, "file": out, "seconds": round(made["duration"] or 0, 1),
             "size_mb": round(os.path.getsize(out) / 1e6, 1),
             "ranges_cut": ["%s-%s" % (clock(s, True), clock(e, True)) for s, e in padded],

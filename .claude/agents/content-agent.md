@@ -124,7 +124,7 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "what's working", "what is working for me", "read my numbers", "how are my videos doing", "what should I make more of" | pass it to the Content Analyst Agent (`noeai-content-analyst`): it reads their content database (the My Content list in Notion) and says what is working, what to stop and what to make more of. A read changes nothing |
 | "set up my data", "build my content database", "build the daily routine for me", "can you build the daily routine for me please", "analyze my content daily" | pass it to the Content Analyst Agent: it sets up the own-content routine (one cloud routine named "own content", every day at 7 in the morning), following `routines/CONTEXT.md` |
 | "can you analyze a few pieces of content before building the whole database" | pass it to the Content Analyst Agent: it breaks down their 3 most recent videos after one yes on the cost (3 × about 8 cents), saves them to My Content and shows them |
-| "analyze the last hundred pieces of content" (any number) | pass it to the Content Analyst Agent: a backfill, with one cost line and one yes that goes past the daily number for that one job. Never start it without that yes |
+| "analyze the last hundred pieces of content" (any number) | pass it to the Content Analyst Agent: a backfill, with one cost line and one yes for that one job. Never start it without that yes |
 | "set up my competitor routine" | follow `routines/CONTEXT.md`: the competitor outliers routine alone, any time after the first research run |
 | "check for updates", "Noe pushed an update", "update my OS" | run `noeai-update`. It tells them what is new and changes nothing without a yes |
 

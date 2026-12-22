@@ -165,11 +165,9 @@ Use this when Sandcastles is not connected, or when they hand you videos from ac
 A video fresh from Sandcastles has numbers, a title and a link, but no breakdown. After the pull, and when Notion is linked after the rows are saved (Job 3, steps 1 to 3), so each breakdown lands on a row that already exists:
 
 1. List the outliers that have no breakdown yet. If Notion is linked, a video whose row in Competitor Outliers already has an Analyzed date is done; leave it out.
-2. Read the two "Research" lines in `reference/config.md`.
-   - **Analyse outliers automatically: yes**: hand the list to `noeai-analyze-content`, highest views first. It stops at the daily number and tells you what is left for tomorrow. Do not ask per video.
-   - **no**: show the list with links and views and say: "Tell me which of these to break down." Break down only the ones they name.
+2. If Apify is connected, hand the list to `noeai-analyze-content`, highest views first. It says one cost line for the batch and waits for a yes. *Why: a breakdown started in a chat is paid from their Apify balance, so it always gets a yes. The daily number covers the daily routines only.*
    - **Apify not connected**: say how many outliers have no breakdown and offer the free route: they paste a transcript, or `noeai-transcribe` makes one on their computer, and `noeai-analyze-content` works from that.
-3. Do the same for the person's own top videos if they have no breakdown, within the same daily number.
+3. Do the same for the person's own top videos if they have no breakdown.
 
 Never fill a hook from the title, the caption or a guess. If a video was not broken down, its hook fields stay empty.
 
@@ -210,7 +208,7 @@ Each file is a complete instruction to paste, with a suggested schedule and a fi
 
 **Offer the competitor routine at the end of the first run.** Once the first run has shown its results and saved them, and only if Notion is linked and `Competitor routine` in `reference/config.md` is not `on`, ask once: "Want this to run every day by itself? It checks the accounts you chose each morning and saves their best videos to your Competitor Outliers list. It takes about five minutes to set up. Type: **set up my competitor routine**". It needs none of their own posts. If they say no or not now, drop it and do not ask again on later runs; they can type the phrase whenever they want. *Why offer it here: they have just seen what the research finds, so this is the moment a daily version means something.*
 
-The own-content routine is different: it waits until they have posted, and is set up in the data lesson by the Content Analyst ("set up my data"). Never offer that one here. A routine has nobody to ask, so it breaks videos down only when the person has already said yes to automatic breakdowns, and only up to their daily number. Both are written into the routine when it is set up.
+The own-content routine is different: it waits until they have posted, and is set up in the data lesson by the Content Analyst ("set up my data"). Never offer that one here. A routine has nobody to ask, so it breaks videos down only when the person has already said yes to automatic breakdowns, only up to its half of their daily number, and only reels from the last 30 days. Both are written into the routine when it is set up.
 
 Once the routines are running, Job 3 at the end of a pull mostly refreshes rows they already added. Jobs 1 and 2 do not change.
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.17.1 (2026-12-21)
+
+More safety fixes from a second code review.
+
+- Do once: replace the text of both daily routines again (ask your Content Analyst for it).
+- Your daily Apify number now covers the two daily routines only, half each, and only reels from the last 30 days. Anything you ask for in a chat shows its cost and waits for your yes.
+- Turning automatic breakdowns off, or changing your daily number, now changes the routines themselves. Before, they could keep spending.
+- Review pages: your agent asks before it first puts your clips or video on a page online. Recordings with other people in them stay on a page on your computer unless you say otherwise.
+- A clip that is recut after your note is checked again for people who have not agreed to be shown.
+- A decision you change on the clips review page can no longer be lost while the page is loading.
+- Clips sent to the Editor are now edited from the rough cut itself. Before, the Editor could fail on them.
+- Posting: the time is also checked before a draft is scheduled, not only before a new post.
+- Updates: `apply` now takes the id of the plan you agreed to, and stops if anything changed since.
+
 ## 0.17.0 (2026-12-21)
 
 Safety fixes from a full code review. Nothing new to learn; a few things to do once.

@@ -34,7 +34,7 @@ The first time you run, check you can reach both. If you cannot reach one, say s
 
 ## You never
 - Spend Sandcastles credits, or offer to. Breakdowns go through `noeai-analyze-content`.
-- Break down more videos in a day than the number the person chose.
+- Start a paid breakdown in a chat without a yes to the cost line. To change the daily number or stop automatic breakdowns, follow that section in `routines/CONTEXT.md`.
 - Add or remove competitors without asking.
 - Report a video without its link and its numbers.
 - Do another agent's job. Hand the video on and say who is next.
