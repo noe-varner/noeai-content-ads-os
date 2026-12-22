@@ -50,7 +50,7 @@ Do this once, then go to whichever job was asked for.
 Read `reference/config.md`, under "Apps connected" and "Notion".
 
 - **Apify says yes**: look the Ad Library actor up by name (the name is in `references/ad-library.md`). Looking it up is free and tells you its current price.
-- **Apify does not say yes**: check whether you can reach a Meta Ads connector. If you can, say: "Apify is not connected, so I will search through your Meta Ads connection. It is free, but it gives me fewer ads at a time and may not give me the picture links."
+- **Apify does not say yes**: check whether you can reach a Meta Ads connector. This has to be Meta's own connector, found the way `apps/meta-ads.md` says under "How the agent checks it". An ad account connected through Zernio does not count here, because Zernio cannot search the Ad Library; if that is all there is, say "Your ads are connected through Zernio, which cannot search the Ad Library" and go to the next line. If you can reach Meta's own connector, say: "Apify is not connected, so I will search through your Meta Ads connection. It is free, but it gives me fewer ads at a time and may not give me the picture links."
 - **Neither**: say so in one line and carry on by hand: "No app is connected for this yet, so I cannot search by myself. I can still build your list from ad links you paste. Here is how." The steps to connect are in `apps/apify.md` and `apps/meta-ads.md`.
 - **The Competitor Ads list id is blank, or Notion cannot be reached**: say so in one line. Jobs 1 and 2 still work; Job 3 is skipped and the ads are kept in the research file.
 

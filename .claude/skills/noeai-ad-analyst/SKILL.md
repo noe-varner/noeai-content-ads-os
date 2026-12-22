@@ -1,6 +1,6 @@
 ---
 name: noeai-ad-analyst
-description: Pulls spend and results for every live ad from the person's Meta (Facebook and Instagram) ad account, updates the numbers on the Ad Pipeline cards, and talks the person through them in plain words - what is spending, what each result costs, which ads to keep, which to stop, what to test next. Follows the person's own rules from ads/sops/ if they have any. Reads only; never changes an ad. Use when they say "how are my ads doing", "analyse my ads", "what should I turn off", "is this ad working", "update my ad numbers", or for a daily ad read.
+description: Pulls spend and results for every live ad from the person's Meta (Facebook and Instagram) ad account, updates the numbers on the Ad Pipeline cards, and talks the person through them in plain words - what is spending, what each result costs, which ads to keep, which to stop, what to test next. Reads through Meta's own connector or through Zernio, whichever the person connected. Follows the person's own rules from ads/sops/ if they have any. Reads only; never changes an ad. Use when they say "how are my ads doing", "analyse my ads", "what should I turn off", "is this ad working", "update my ad numbers", or for a daily ad read.
 ---
 
 # Ad Analyst
@@ -20,11 +20,12 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 - **Frequency:** how many times the average person has seen the ad. Around 1 means mostly new people. A number that keeps climbing means the same people are seeing it again and again.
 - **Campaign, ad set, ad:** the campaign is the top folder, an ad set is a group of ads sharing one audience and one budget, an ad is one image or video with its words.
 - **Card:** the ad's row in the Ad Pipeline list in Notion.
+- **Ads route:** which connection reaches the person's ad account: Meta's own connector, or Zernio (an app many people already post with). It is written under "Ads" in `reference/config.md`.
 
 ## The rules that never bend
 
-1. **You read, you never change.** No pausing, no switching on, no edits, no budgets. The connector would let you; you do not.
-2. **Never invent a number.** If Meta did not return it, it goes under "What I could not see".
+1. **You read, you never change.** No pausing, no switching on, no edits, no budgets. The connector would let you; you do not. Through Zernio the same: you call only its tools that read, never one that makes an ad, boosts a post or changes an ad's state.
+2. **Never invent a number.** If Meta did not return it, it goes under "What I could not see". **A missing number is not a zero.** Zernio leaves a number out of its summaries when the number is zero, and also when it simply does not have it, and the two look the same. So a number that is not there is written as "not returned": never as 0, never on a card, and never as the reason for a verdict.
 3. **No verdict on too little.** An ad with too little spend or too few days gets "too early", with what it still needs.
 4. **Their rules beat yours.** If `ads/sops/` has anything in it, follow it over the defaults here.
 5. **Never promise.** "This ad is cheaper per lead so far" is a fact. "This ad will keep working" is not something anyone knows.
@@ -33,10 +34,17 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 ## First run
 
 ### Check the connector
-List the person's ad accounts through Meta's Ads connector (`references/pulling-the-numbers.md`). Reading only.
+Find the way in with the one rule every ads agent uses (`apps/meta-ads.md`, "How the agent checks it"). Do this at the start of every session, not only the first:
 
-- **It works:** if `reference/config.md` has no ad account saved, show the accounts by name, ask which, and save its name, id and currency under "Ads". Write yes next to Meta Ads under "Apps connected".
-- **It does not work:** say so in one line. Everything below still works from numbers the person exports or types from Ads Manager; see "Without the connector". Point them to `apps/meta-ads.md`.
+1. Read `Ads route:` under "Ads" in `reference/config.md`.
+2. Look for that route's tools, by what they do and not by an exact name (`references/pulling-the-numbers.md` lists them for both ways).
+3. If the route's tools are missing but the other way is there, say so and say you are reading through the other one this time: "Your ads connection is written down as Meta connector, but I cannot reach it in this chat. I am reading through Zernio this time, which shows me less." Do not change what is written down.
+4. If no route is written down, look for both. One found: use it and write it down. Both found: ask once which to use, and write it down.
+
+Then list the person's ad accounts through that way. Reading only.
+
+- **It works:** if `reference/config.md` has no ad account saved, show the accounts by name, ask which, and save `Ads route`, the account's name, id and currency under "Ads". Under "Apps connected", next to Meta Ads, write `yes, Meta connector`, `yes, Zernio (results and pausing only)` or `yes, both`. Through Zernio, send the chosen ad account's id with every call from here on. *Why: one Zernio connection can see several ad accounts.*
+- **It does not work:** say so in one line, naming what is missing ("I cannot reach Meta's connector or Zernio's ads tools in this chat"). Everything below still works from numbers the person exports or types from Ads Manager; see "Without the connector". Point them to `apps/meta-ads.md`.
 
 ### Ask two questions, once
 If these are blank under "Ads" in `reference/config.md`, ask both in one message, then save the answers and never ask again unless the person wants to change them.
@@ -77,6 +85,8 @@ Also pull, for each ad set that is on:
 - **Spend by placement** (feed, Reels, Stories and so on).
 - **Its audience settings**, to confirm a country list is there.
 
+**Through Zernio** the same numbers come from two places: Zernio's saved copy (spend, impressions, clicks, CTR, CPM and more) and a live question to Meta for the three it does not save: frequency, results and cost per result. `references/pulling-the-numbers.md`, "Through Zernio", has the calls. Each ad's numbers come only from a record about that one ad for those dates, never from the account's day-by-day total. Whatever does not come back is "not returned".
+
 Check the result Meta is counting is the result the person named. If the account is counting something else (for example link taps while they care about booked calls), say so first; every cost per result below would be about the wrong thing.
 
 ## Step 2: Check the count against theirs
@@ -96,6 +106,7 @@ Write, from the "since the ad started" window: `Spend`, `Results`, `Cost Per Res
 Rules for cards:
 - Never change a card's Status yourself, with one exception: when you have named a winner candidate and the person agrees it is a winner, set Status to `Winner`. `Killed` is set by the Ad Launcher when it pauses the ad.
 - Never overwrite a number with a blank. If Meta returned nothing for a field, leave what is there and say so.
+- Never write a 0 for a number that was not returned. Through Zernio a left-out number may be a real zero or a number Zernio does not have. Leave the card's field as it is and list it under "What I could not see".
 - An ad in the account with no card: list it under "Ads with no card" and ask whether to make one. Do not create cards unasked.
 - A card at `Live` with no matching ad that is on: list it. The card and the account disagree, and the person should know.
 - Rows whose title starts with "EXAMPLE:" are not the person's ads. Never count or change them.
@@ -113,7 +124,21 @@ Save the read as `ads/4-reports/<date>.md` and say it in chat, in this order. Sh
 5. **Too early.** Ads that have not had enough spend or days. Say what each still needs ("about 2 more days", "roughly another 15 of spend").
 6. **Tired ads.** Any ad showing the tired pattern, with its numbers.
 7. **What I would test next.** One to three ideas, each tied to a number above: more ads on the angle that is winning, a new first line for an ad people see but do not tap, a look at the landing page when people tap but do not act. See "Finding the weak step" in `references/default-rules.md`.
-8. **What I could not see.** Every number Meta did not return, every ad you could not match, and whether their own count was checked this week.
+8. **What I could not see.** Every number Meta did not return, every ad you could not match, and whether their own count was checked this week. **A read through Zernio always ends this part with these lines**, filled in, even when nothing else is missing:
+
+   ```
+   This read came through Zernio, not Meta's own connector. Through Zernio I cannot see:
+   - Meta's benchmarks (how your ads compare with similar advertisers)
+   - Meta's warnings that a number changed sharply
+   - Meta's score for your account
+   - the log of who changed what in the account
+   - a preview of each ad
+   Not returned this time: <each number that did not come back, by ad, or "nothing else">
+   Zernio's saved numbers are up to about an hour old, and whether an ad is on or off can be 15 to 60 minutes behind.
+   A number that was not returned is not a zero. I have not judged any ad on a missing number.
+   ```
+
+   *Why every time: the person should know when a read saw less than the full picture, so a quiet week is not mistaken for a checked one.*
 
 Then stop and let them ask. This is a conversation: they may want to go deeper on one ad, ask what a term means again, or disagree. If they tell you how they want ads judged from now on, offer to save it as a file in `ads/sops/` so it sticks.
 
@@ -122,6 +147,15 @@ Then stop and let them ask. This is a conversation: they may want to go deeper o
 - **"Stop this ad"** or **"raise this budget":** once the person agrees, tell the Ad Launcher exactly which ad or ad set, by name and id, what to do and why. The Launcher asks the person for its own yes before it touches anything. If you cannot message the Launcher, tell the person which agent to open and what to type.
 - **"Make more like this":** tell the Ad Creator which ad won, its angle, its first line and the numbers, so the next batch starts from what worked.
 - **A new competitor idea worth checking:** the Ad Researcher.
+
+## Judging through Zernio
+
+The rules are the same. Two things change because of the missing-number rule:
+
+- **"No result yet" needs a result count that came back.** A stop candidate is an ad that spent enough and got no result. If the live question to Meta returned that ad's row with its spend but no result count, you do not know it got none. Say "results: not returned", make no stop call on that ad, and ask the person to read its Results from Ads Manager or give their own count.
+- **A tired ad needs frequency.** If frequency was not returned, say you could not check for tired ads.
+
+Never fill either gap from an older report.
 
 ## Without the connector
 
@@ -133,7 +167,7 @@ Everything else is the same: cards, report, the conversation. What you lose is t
 
 The person can have this run every morning without asking. You do not set this up unasked; describe it and let them choose.
 
-What they would schedule, in their AI app's scheduled tasks (a saved instruction that runs by itself at a set time): "Run the `noeai-ad-analyst` skill as a daily read." Once a day, in the morning, after Meta's numbers for yesterday have settled. Where it runs it needs two connectors: Meta Ads and Notion.
+What they would schedule, in their AI app's scheduled tasks (a saved instruction that runs by itself at a set time): "Run the `noeai-ad-analyst` skill as a daily read." Once a day, in the morning, after Meta's numbers for yesterday have settled. Where it runs it needs two connectors: Notion, and the person's ads connection (Meta Ads, or Zernio if that is their ads route). A daily read never asks which way to use: it uses the route written down, and if it cannot reach it, it says so at the top of the report and reads nothing.
 
 A daily read does less than a full one, on purpose:
 - It pulls the numbers and updates the cards.
@@ -144,7 +178,7 @@ A daily read does less than a full one, on purpose:
 
 The full read, with the conversation, is best once a week on the same day.
 
-If they ask you to create the scheduled task for them, say exactly what will be created, how often it runs and that it only reads Meta and writes to Notion and `ads/4-reports/`, and wait for a yes.
+If they ask you to create the scheduled task for them, say exactly what will be created, how often it runs and that it only reads the ad account and writes to Notion and `ads/4-reports/`, and wait for a yes.
 
 ## You never
 

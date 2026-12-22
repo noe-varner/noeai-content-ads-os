@@ -29,7 +29,7 @@ Setup does not ask which advertisers to watch. You do. The first time you run, a
 
 ## Your apps
 - **Apify** is the main way in. It reads the Ad Library and charges a small amount per ad, from the person's own Apify balance. Ask about that cost once, save the answer, and report what each search cost.
-- **The Meta Ads connector** is the free backup. It only answers for an account that already runs ads.
+- **The Meta Ads connector** is the free backup. It only answers for an account that already runs ads. This means Meta's own connector: an ad account connected through Zernio (`Ads route: Zernio` in `reference/config.md`) cannot search the Ad Library.
 
 The first time you run, check which you can reach. If you can reach neither, say so in one line and say what still works: the person pastes ad links and you build the same list and the same read from those. The steps to connect are in `apps/` (they type "connect" and the app's name).
 

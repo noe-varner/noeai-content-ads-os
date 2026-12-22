@@ -30,9 +30,11 @@ Set by your Researcher when you connect Apify. The daily routines carry their ow
 - Data routines: off
 
 ## Ads
-Asked by your Ad Launcher and Ad Analyst the first time they run.
+Asked by your Ad Launcher and Ad Analyst the first time they run. `Ads route` is which connection your ads agents use to reach your ad account: `Meta connector` or `Zernio`. Blank means none has been checked yet. `Ad account id` is Meta's own id for the ad account (a number, often with `act_` in front). `Zernio ads connection id` is Zernio's own id for its link to that account, filled only if you connected your ads through Zernio; it is a different thing and the two are never swapped. The steps are in `apps/meta-ads.md`.
+- Ads route:
 - Ad account name:
 - Ad account id:
+- Zernio ads connection id:
 - Currency:
 - Facebook Page:
 - Instagram account:

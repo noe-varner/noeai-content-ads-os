@@ -63,6 +63,16 @@ evidence/
 
 **Copy the video into `final/`; never move it.** Name the copy after the ad and keep the original's ending: a `.mov` stays `.mov`. Check the copy is the same size as the original. If a file with that name is already there, pick another name. Everything after this step works on the copy, and every command and every line on the card uses the copy's real file name.
 
+**Take the video's fingerprint now, before you check anything.** Make the new folder `<batch folder>/evidence/<video file>/`, run `python3 <this skill's folder>/scripts/cover_frame.py fingerprint --file "<batch folder>/final/<video file>"`, and write the answer in two places: a new file `evidence/<video file>/checked-file.md`, and `brief.md`.
+
+```
+Video checked: <video file>
+bytes <n>  sha256 <code>
+Fingerprint taken: YYYY-MM-DD HH:MM, before the transcript and the frames
+```
+
+This is **the checked fingerprint**. Everything you find out about the video from here on is about the file with this fingerprint and no other. *Why now and not at approval: a file can be replaced under the same name at any moment. A fingerprint taken at the end would describe whatever is there then, not the video you read.*
+
 **One evidence folder per video.** Each hook version, and each corrected version that comes back from the Editor, is a different video with its own file in `final/` and its own new folder in `evidence/`. *Why: a transcript or a set of frames read for the wrong video is how a bad line gets through.*
 
 ## Step 3. Get the words said, and the frames
@@ -78,7 +88,7 @@ Both are free and run on the person's computer.
 
 Run each check again afterwards. On a no, or if an install fails, see "By hand".
 
-**1. The transcript, with times.** Make the new folder `<batch folder>/evidence/<video file>/`.
+**1. The transcript, with times.** It goes in this video's evidence folder, made in step 2.
 - If `.claude/skills/noeai-clipping/scripts/clip.py` exists: `python3 .claude/skills/noeai-clipping/scripts/clip.py transcript "<batch folder>/final/<video file>" --out-dir "<batch folder>/evidence/<video file>"`. It writes one line per phrase with its time.
 - If it does not exist: run `noeai-transcribe` on the same file with `--out-dir "<batch folder>/evidence/<video file>"`. It gives the words without times, and you find the time of a line from the frames.
 
@@ -96,16 +106,24 @@ It saves a small picture every half second, each named by its time. *Why so many
 
 Read the answer:
 - `video` must be the video you are checking.
-- **`whole_video_covered` must be true.** If it is false, `gaps` lists the moments that were not saved. Run the command once more into a new folder (`frames-2`). If there are still gaps, the on-screen check is not complete: say so, and the ad cannot pass on the frames alone (see "By hand").
+- **`video_fingerprint` must be the same as the checked fingerprint from step 2**, size and code. If it differs, the file changed after you started: stop, take a new checked fingerprint in a new evidence folder, and do the transcript and the frames again from the start.
+- **`whole_video_covered` must be true.** If it is false, `gaps` lists the moments that were not saved, or `length_trusted` is false, which means the video runs longer than it reports and its end was not saved. Run the command once more into a new folder (`frames-2`). If it is still false, the on-screen check is not complete: say so, and the ad cannot pass on the frames alone (see "By hand").
 
-Write in `brief.md` which video the transcript and frames belong to: its file name and the `video_fingerprint` from the answer.
+**Write down which folder to read.** The answer's `folder` line is the frames folder for this video: the one from the run that came back with `whole_video_covered` true, which may be `frames-2` and not `frames`. Add to `checked-file.md` and to `brief.md`:
+
+```
+Transcript read: <the exact text_file path the transcript command returned>
+Frames read: <the exact folder the successful frames command returned>
+```
+
+Every later step reads those two paths and nothing else. A folder from a run that had gaps is not read for the check; leave it where it is.
 
 ## Step 4. Check the video itself, before writing a word
 
 Run the check in [compliance.md](compliance.md) on two things:
 
 - **What is said.** Read the whole transcript, from the file the command named.
-- **What is on screen.** Open every picture in this video's `frames/` folder, in order, and read every word in it: the text hook, captions, cards, lists, screenshots, numbers. Read the captions too; do not assume they say the same as the voice. Also look at the pictures themselves for lines 3, 7 and 8 of the check (bodies, fake buttons or notifications, someone else's logo or face). If a frame has words too small to read, save that moment full size with `cover_frame.py options --at <seconds>` and read that.
+- **What is on screen.** Open every picture in the folder written on the `Frames read:` line (never a folder from an earlier run with gaps), in order, and read every word in it: the text hook, captions, cards, lists, screenshots, numbers. Read the captions too; do not assume they say the same as the voice. Also look at the pictures themselves for lines 3, 7 and 8 of the check (bodies, fake buttons or notifications, someone else's logo or face). If a frame has words too small to read, save that moment full size with `cover_frame.py options --at <seconds>` and read that.
 
 Do not sample. If there are too many frames to read in one go, read them in groups and keep a note in `brief.md` of the time you have reached.
 
@@ -150,7 +168,7 @@ python3 <this skill's folder>/scripts/cover_frame.py set \
 
 That saves `final/<video name>-cover.jpg`: the video's own name, without its ending, with `-cover.jpg` added, in the same folder. For `calendar-full.mov` the cover is `calendar-full-cover.jpg`. **The Ad Launcher looks for exactly that name in exactly that place**, so never rename it. The script makes sure it is a real JPG (a PNG is converted) and refuses a file that is not a picture.
 
-**Check the cover that was saved, whoever made it.** Open `final/<video name>-cover.jpg` and run the check in `compliance.md` on it as a picture: every word on it (lines 1, 2 and 5), no before and after body (line 3), nothing fake such as a play button drawn on (line 7), nothing borrowed (line 8). A picture the person supplied gets exactly the same check as a frame. If it fails, say which line and why, and ask for another; it does not become the cover. Write the answers in `brief.md`.
+**Check the cover that was saved, whoever made it.** Open `final/<video name>-cover.jpg` and run the check in `compliance.md` on it as a picture: every word on it (lines 1, 2 and 5), no before and after body (line 3), nothing fake such as a play button drawn on (line 7), nothing borrowed (line 8). A picture the person supplied gets exactly the same check as a frame. If it fails, say which line and why, and ask for another; it does not become the cover. Write the answers in `brief.md`, with the `cover_fingerprint` from the `set` command's answer: that is the cover you checked.
 
 ## Step 7. The brief, the card, and the ask
 
@@ -180,6 +198,8 @@ The organic card is read, never written.
 
 If Notion is not linked, skip the card and say so in one line. The folder and `brief.md` are complete without it.
 
+**Check the file is still the one you checked.** Run `cover_frame.py fingerprint` on the video and the cover. The video's has to equal the checked fingerprint from step 2; the cover's has to equal the `cover_fingerprint` you wrote down when you checked the cover in step 6. If either differs, do not ask for approval: say "The <video / cover> file changed after I checked it, so I am checking it again", and redo the checks for that file from the start (a changed video: step 2 on, in a new evidence folder; a changed cover: step 6).
+
 **Then ask, in two parts.** First what only the person can do:
 
 > "Before I mark this ready, please watch the ad's video once, start to finish, with the sound on: the file is `<video file>` in the batch's `final` folder. I read the words said and a picture every half second, but a person watching catches what that can miss. Tell me: did you watch it all, and does anything said or shown promise the viewer a result?"
@@ -201,8 +221,8 @@ All of these have to be true:
 
 Then, in this order:
 
-1. Run `python3 <this skill's folder>/scripts/cover_frame.py fingerprint --file "<batch folder>/final/<video file>" --file "<batch folder>/final/<video name>-cover.jpg"`.
-2. Write in `brief.md`, and at the end of the card's page:
+1. Run `python3 <this skill's folder>/scripts/cover_frame.py fingerprint --file "<batch folder>/final/<video file>" --file "<batch folder>/final/<video name>-cover.jpg"`. **Compare before you write anything:** the video's size and code have to equal the checked fingerprint from step 2, and the cover's have to equal the one written at step 6. If either differs, the person approved something you did not check. Do not mark it ready: say which file changed, redo that file's checks from the start, and ask for "approved" again.
+2. Only when both match, write in `brief.md`, and at the end of the card's page:
 
    ```
    Approved: YYYY-MM-DD
@@ -212,7 +232,7 @@ Then, in this order:
 
 3. Set the card's Status to `Ready to Launch`, write `ready: yes` in `brief.md`, and say: "This ad is ready. The Ad Launcher is next; nothing is live and nothing has been spent on ads."
 
-*Why the fingerprints: the Ad Launcher compares them with the files before it builds anything, so it can never launch a video or a cover that is not the one the person approved.*
+*Why the fingerprints: the approved lines are the same numbers as the checked ones, so "approved" always means the file that was read and looked at. The Ad Launcher compares them with the files before it builds anything, so it can never launch a video or a cover that is not that one.*
 
 ## A change after approval
 
@@ -251,6 +271,8 @@ Every run ends with one line starting `RESULT=`. Read it; do not show it.
 |---|---|---|
 | `missing_tools` | Something is not installed. The `missing` list says what | Step 3's table, or go by hand |
 | `folder_not_empty` | That frames folder was already used | Use a new evidence folder for this video |
+| `creative_folder_is_a_link`, `no_batch_folder` | `ads/2-creative` is a link to another place, or the batch folder has not been made | Make the batch folder first. If `ads/2-creative` is a link, stop and tell the person; do not save anywhere else |
+| `not_a_picture` | The picture is broken, cut off, or not a picture | Ask for another |
 | `link_refused`, `file_exists` | A link, or another file, is sitting where a file would be saved | Do not remove it. Use a new folder or a new name, and tell the person if a link is in their batch folder |
 | `whole_video_covered: false` | Some moments were not saved as frames | Run again into a new folder; if it stays false, the on-screen check is not complete |
 | `cover_not_saved` | The new cover could not be made. The old one is still in place | Try another picture |

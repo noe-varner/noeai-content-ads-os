@@ -38,7 +38,9 @@ Commands
 What it will not do
     - Read or write outside the workspace. Every path is checked after links are followed.
     - Write anywhere but a batch folder inside ads/2-creative/.
-    - Write through a link. A link sitting where a file would be saved is refused.
+    - Write through a link. A link sitting where a file would be saved is refused, and so is
+      an ads/2-creative folder that is itself a link to somewhere else.
+    - Call a picture good without opening it. A cover is decoded whole before it is accepted.
     - Change, move or delete the video, or delete anything in the workspace. A file that is
       already there is never written over: a new file gets a new name, and with --replace an
       old cover is renamed and kept, and only after the new one is known to be good.
@@ -127,7 +129,15 @@ def taken(path):
 
 
 def creative_folder(workspace):
-    return real(workspace / "ads" / "2-creative")
+    """The real ads/2-creative folder. Refused if it, or ads/, is a link to somewhere else."""
+    ads = workspace / "ads"
+    creative = ads / "2-creative"
+    if os.path.islink(str(ads)) or os.path.islink(str(creative)) or real(creative) != creative \
+            or not creative.is_dir():
+        refuse("creative_folder_is_a_link",
+               "ads/2-creative in this workspace is a link to another place, not a plain folder, "
+               "so I will not save anything through it.")
+    return creative
 
 
 def need_inside_workspace(path_text, workspace, what):
@@ -151,6 +161,11 @@ def need_in_batch(path_text, workspace, what):
         refuse("outside_ads_creative",
                "The %s has to be inside a batch folder in ads/2-creative/, not %s." % (what, batch),
                path=path_text)
+    batch_folder = creative / batch
+    if os.path.islink(str(batch_folder)) or not batch_folder.is_dir():
+        refuse("no_batch_folder",
+               "The %s has to be inside a batch folder that already exists in ads/2-creative/. "
+               "Make the batch folder first." % what, path=path_text)
     return path
 
 
@@ -193,34 +208,77 @@ def free_path(path):
     refuse("too_many_files", "That folder already holds too many files with this name.")
 
 
+def stage(source, dest, workspace):
+    """Write the whole file next to where it will live, under a temporary name, and check it.
+    Returns (staged path, '') or (None, the name of the problem). Nothing is at dest yet."""
+    if os.path.islink(str(dest)):
+        return None, "link_refused"
+    parent = dest.parent
+    if real(parent) != parent or not is_inside(parent, creative_folder(workspace)):
+        return None, "outside_ads_creative"
+    staged = parent / (".%s.part-%d" % (dest.name, os.getpid()))
+    made = False
+    try:
+        data = Path(source).read_bytes()
+        if not data:
+            return None, "not_made"
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+        handle = os.open(str(staged), flags, 0o644)  # fails if anything, even a link, is there
+        made = True
+        with os.fdopen(handle, "wb") as out:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+        if staged.stat().st_size != len(data) or not looks_whole_jpeg(staged):
+            raise OSError("the file did not arrive whole")
+        return staged, ""
+    except OSError:
+        if made:
+            discard(staged)
+        return None, "write_failed"
+
+
+def discard(staged):
+    """Remove this script's own temporary file. Never anything else."""
+    try:
+        if staged and ".part-" in staged.name and staged.name.startswith("."):
+            staged.unlink()
+    except OSError:
+        pass
+
+
+def commit(staged, dest):
+    """Give the finished file its real name. Never over anything: it fails if dest is taken.
+    The file is already complete, so a half-written file can never appear at dest."""
+    if taken(dest):
+        discard(staged)
+        return "link_refused" if os.path.islink(str(dest)) else "file_exists"
+    try:
+        try:
+            os.link(str(staged), str(dest))  # all or nothing, and refuses a name that is taken
+            discard(staged)
+        except (OSError, NotImplementedError, AttributeError):
+            if taken(dest):
+                raise OSError("taken")
+            os.rename(str(staged), str(dest))  # for drives that cannot make a second name
+        return ""
+    except OSError:
+        discard(staged)
+        return "file_exists" if taken(dest) else "write_failed"
+
+
 def install(temp_file, dest, workspace):
     """Save a finished file into the workspace. Never through a link, never over anything.
     Returns '' when it worked, or the name of the problem."""
-    if os.path.islink(str(dest)):
-        return "link_refused"
     if taken(dest):
-        return "file_exists"
-    parent = dest.parent
-    if real(parent) != parent or not is_inside(parent, creative_folder(workspace)):
-        return "outside_ads_creative"
-    try:
-        data = Path(temp_file).read_bytes()
-    except OSError:
-        return "not_made"
-    if not data:
-        return "not_made"
-    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
-    try:
-        handle = os.open(str(dest), flags, 0o644)  # fails if anything, even a link, is there
-    except OSError:
-        return "file_exists"
-    with os.fdopen(handle, "wb") as out:
-        out.write(data)
-    return ""
+        return "link_refused" if os.path.islink(str(dest)) else "file_exists"
+    staged, problem = stage(temp_file, dest, workspace)
+    return problem or commit(staged, dest)
 
 
 def picture_kind(path):
-    """'jpeg', 'png' or '' from the file's first bytes, whatever its name says."""
+    """'jpeg', 'png' or '' from the file's first bytes, whatever its name says. A first look
+    only: decodes() is what proves a picture is whole."""
     try:
         with open(str(path), "rb") as handle:
             head = handle.read(8)
@@ -231,6 +289,36 @@ def picture_kind(path):
     if head == PNG_START:
         return "png"
     return ""
+
+
+def looks_whole_jpeg(path):
+    """Starts and ends the way a JPG does, and is not tiny. Cheap; used on every frame."""
+    try:
+        size = path.stat().st_size
+        with open(str(path), "rb") as handle:
+            head = handle.read(3)
+            handle.seek(max(0, size - 2))
+            tail = handle.read(2)
+    except OSError:
+        return False
+    return size > 200 and head == JPEG_START and tail == bytes([0xFF, 0xD9])
+
+
+def decodes(path, temp_folder):
+    """True only if a program can open and read the whole picture without a complaint."""
+    ffmpeg = find_ffmpeg()
+    if ffmpeg:
+        got = run([ffmpeg, "-hide_banner", "-v", "error", "-xerror", "-i", str(path),
+                   "-frames:v", "1", "-f", "null", "-"])
+        return got.returncode == 0 and not got.stderr.strip()
+    if shutil.which("sips"):  # the picture tool that comes with every Mac
+        probe_out = Path(temp_folder) / "decode-check.png"
+        if probe_out.exists():
+            probe_out.unlink()  # this script's own temporary file
+        got = run(["sips", "-s", "format", "png", str(path), "--out", str(probe_out)])
+        return got.returncode == 0 and probe_out.is_file() and probe_out.stat().st_size > 0 \
+            and not got.stderr.strip()
+    return False
 
 
 def fingerprint(path):
@@ -247,16 +335,64 @@ def run(cmd, binary=False):
     return subprocess.run(cmd, capture_output=True, text=not binary)
 
 
+def find_ffprobe(ffmpeg):
+    name = "ffprobe.exe" if os.name == "nt" else "ffprobe"
+    beside = Path(ffmpeg).parent / name
+    if beside.exists():
+        return str(beside)
+    return shutil.which("ffprobe")
+
+
 def probe(ffmpeg, video):
-    """(length in seconds, has a picture) from ffmpeg's own report."""
+    """(length in seconds, has a picture, where the length came from).
+    ffprobe's own structured answer when it is there. Otherwise ffmpeg's report, reading only
+    the one line ffmpeg itself prints for the file, never words inside a title or comment."""
+    ffprobe = find_ffprobe(ffmpeg)
+    if ffprobe:
+        got = run([ffprobe, "-v", "error", "-show_entries",
+                   "format=duration:stream=codec_type,duration,disposition", "-of", "json",
+                   str(video)])
+        try:
+            data = json.loads(got.stdout) if got.returncode == 0 else {}
+        except ValueError:
+            data = {}
+        lengths, has_picture = [], False
+        for stream in data.get("streams") or []:
+            if stream.get("codec_type") != "video":
+                continue
+            if (stream.get("disposition") or {}).get("attached_pic"):
+                continue
+            has_picture = True
+            try:
+                lengths.append(float(stream.get("duration")))
+            except (TypeError, ValueError):
+                pass
+        try:
+            lengths.append(float((data.get("format") or {}).get("duration")))
+        except (TypeError, ValueError):
+            pass
+        lengths = [x for x in lengths if x > 0]
+        if lengths:
+            return max(lengths), has_picture, "ffprobe"
     report = run([ffmpeg, "-hide_banner", "-i", str(video)]).stderr
-    found = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", report)
+    found = re.findall(r"(?m)^  Duration: (\d+):(\d\d):(\d\d(?:\.\d+)?), start: ", report)
     length = None
-    if found:
-        length = int(found.group(1)) * 3600 + int(found.group(2)) * 60 + float(found.group(3))
-    has_picture = any("Video:" in line and "attached pic" not in line
+    if len(found) == 1:  # more than one such line means it cannot be trusted
+        h, m, sec = found[0]
+        length = int(h) * 3600 + int(m) * 60 + float(sec)
+    has_picture = any(re.match(r"\s+Stream #\S+.*: Video: ", line) and "attached pic" not in line
                       for line in report.splitlines())
-    return length, has_picture
+    return length, has_picture, "ffmpeg report"
+
+
+def picture_after(ffmpeg, video, at, temp_folder):
+    """True if the video still has a picture at this moment. Used to catch a wrong length."""
+    temp = Path(temp_folder) / "after.jpg"
+    if temp.exists():
+        temp.unlink()  # this script's own temporary file
+    got = run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % at,
+               "-i", str(video), "-frames:v", "1", "-q:v", "2", str(temp)])
+    return got.returncode == 0 and temp.is_file() and temp.stat().st_size > 0
 
 
 def pauses(ffmpeg, video):
@@ -304,8 +440,8 @@ def save_frame(ffmpeg, video, at, path, workspace, temp_folder, width=None):
            "-frames:v", "1", "-q:v", "2"]
     if width:
         cmd += ["-vf", "scale=%d:-2" % width]
-    run(cmd + [str(temp)])
-    if not temp.is_file() or picture_kind(temp) != "jpeg":
+    got = run(cmd + [str(temp)])
+    if got.returncode != 0 or not temp.is_file() or not looks_whole_jpeg(temp):
         return "not_made"
     return install(temp, path, workspace)
 
@@ -325,7 +461,7 @@ def start(args):
                missing=["ffmpeg"])
     video = need_video(args.video, workspace)
     out = need_out_folder(args.out, workspace)
-    length, has_picture = probe(ffmpeg, video)
+    length, has_picture, args.length_from = probe(ffmpeg, video)
     if not has_picture or not length or length <= 0:
         refuse("not_a_video_file", "That file has no picture in it, or it could not be read.",
                path=args.video)
@@ -435,22 +571,31 @@ def cmd_frames(args):
                                   "at_seconds": t})
             if not failed:
                 break
+        # If the video still has a picture well past the length it reported, the length is wrong
+        # and frames are missing from the end. Then nothing here may be called complete.
+        length_trusted = not picture_after(ffmpeg, video, length + max(1.0, every), temp_folder)
     saved.sort(key=lambda f: f["at_seconds"])
     # Coverage is counted from the frames that were really saved, never from the ones asked for.
     last = saved[-1]["at_seconds"] if saved else None
-    whole = bool(saved) and not failed and not cut_short and last + every >= length
+    whole = (bool(saved) and not failed and not cut_short and length_trusted
+             and last + every >= length)
     result = {"ok": bool(saved), "video": str(video.relative_to(workspace)),
               "video_fingerprint": fingerprint(video),
               "folder": str(out.relative_to(workspace)),
               "frames_saved": len(saved), "frames_wanted": wanted,
               "every_seconds": round(every, 2), "video_length": clock(length),
+              "length_read_from": args.length_from, "length_trusted": length_trusted,
               "first": saved[0]["file"] if saved else None,
               "last": saved[-1]["file"] if saved else None,
               "covered_to": clock(last) if saved else None,
               "gaps": [{"at": clock(t), "at_seconds": t} for t in sorted(failed)],
               "stopped_early_at_most": cut_short,
               "whole_video_covered": whole}
-    if not whole:
+    if not length_trusted:
+        result["say"] = ("The video goes on past the length it reports, so I cannot tell how "
+                         "long it is and frames are missing from the end. What is on screen has "
+                         "not been fully checked. Do not pass the check on this.")
+    elif not whole:
         result["say"] = ("Not every moment of the video was saved as a frame, so what is on "
                          "screen has not been fully checked. Do not pass the check on this.")
     finish(result, 0 if saved else 1)
@@ -476,21 +621,29 @@ def cmd_set(args):
     if os.path.islink(str(cover)):
         refuse("link_refused", "A link is sitting where the cover goes, so I left it alone.",
                cover=str(cover.relative_to(workspace)))
-    if taken(cover):
-        if not cover.is_file():
-            refuse("cover_exists", "Something that is not a picture is where the cover goes.",
-                   cover=str(cover.relative_to(workspace)))
-        if picture == cover:
+    same_file = taken(cover) and picture == cover
+    if taken(cover) and not cover.is_file():
+        refuse("cover_exists", "Something that is not a picture is where the cover goes.",
+               cover=str(cover.relative_to(workspace)))
+
+    kept = None
+    with tempfile.TemporaryDirectory(prefix="noeai-cover-") as temp_folder:
+        # 0. Open the picture and read all of it. A cut-off or broken file stops here.
+        if not decodes(picture, temp_folder):
+            if not find_ffmpeg() and not shutil.which("sips"):
+                refuse("missing_tools", "Nothing on this computer can open that picture to "
+                       "check it. Nothing was changed.", missing=["ffmpeg"])
+            refuse("not_a_picture", "That picture is broken or cut off, so I did not use it. "
+                   "Nothing was changed.", path=args.source)
+        if same_file and kind == "jpeg":
             finish({"ok": True, "cover": str(cover.relative_to(workspace)), "unchanged": True,
                     "cover_fingerprint": fingerprint(cover)})
-        if not args.replace:
+        if taken(cover) and not same_file and not args.replace:
             refuse("cover_exists", "This video already has a cover. Say so if you want it "
                    "replaced; the old one is kept under another name.",
                    cover=str(cover.relative_to(workspace)))
 
-    kept = None
-    with tempfile.TemporaryDirectory(prefix="noeai-cover-") as temp_folder:
-        # 1. Make the new cover somewhere else and prove it is a real JPG. Nothing has moved yet.
+        # 1. Make the new cover somewhere else as a real JPG, and read all of it back.
         temp = Path(temp_folder) / "cover.jpg"
         if kind == "jpeg":
             shutil.copyfile(str(picture), str(temp))
@@ -499,22 +652,28 @@ def cmd_set(args):
             if ffmpeg:
                 run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(picture),
                      "-frames:v", "1", "-q:v", "2", str(temp)])
-            elif shutil.which("sips"):  # the picture tool that comes with every Mac
-                run(["sips", "-s", "format", "jpeg", str(picture), "--out", str(temp)])
             else:
-                refuse("missing_tools", "That picture is a PNG and nothing on this computer can "
-                       "save it as a JPG. Give me a JPG. Nothing was changed.",
-                       missing=["ffmpeg"])
-        if not temp.is_file() or picture_kind(temp) != "jpeg":
+                run(["sips", "-s", "format", "jpeg", str(picture), "--out", str(temp)])
+        if not temp.is_file() or not looks_whole_jpeg(temp) or not decodes(temp, temp_folder):
             refuse("cover_not_saved", "The new cover could not be made, so nothing was changed.")
 
-        # 2. Only now move the old one aside. It is kept, never deleted.
-        if taken(cover):
-            kept = free_path(cover.with_name("%s-old-%s.jpg" % (cover.stem,
-                                                               datetime.now().strftime("%H%M%S"))))
-            cover.rename(kept)
-        # 3. Save the new one. If that fails, the old one goes back where it was.
-        problem = install(temp, cover, workspace)
+        # 2. Write it, whole, beside where it will live. The old cover has still not moved.
+        staged, problem = stage(temp, cover, workspace)
+        if problem:
+            refuse("cover_not_saved", "The new cover could not be written (%s), so nothing was "
+                   "changed." % problem)
+
+        # 3. Move the old one aside (kept, never deleted), then give the new one its name.
+        #    If anything fails here the old one goes straight back.
+        try:
+            if taken(cover):
+                kept = free_path(cover.with_name("%s-old-%s.jpg" % (
+                    cover.stem, datetime.now().strftime("%H%M%S"))))
+                cover.rename(kept)
+            problem = commit(staged, cover)
+        except OSError:
+            problem = "write_failed"
+            discard(staged)
         if problem:
             if kept and not taken(cover):
                 kept.rename(cover)

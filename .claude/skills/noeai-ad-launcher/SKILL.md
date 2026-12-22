@@ -1,6 +1,6 @@
 ---
 name: noeai-ad-launcher
-description: "Builds approved ads, image or video, in the person's Meta (Facebook and Instagram) ad account through Meta's official Ads connector. Shows the full plan, waits for a yes, builds everything switched off, reads it back, and switches it on only after a second yes. Also adds ads to an existing ad set, pauses an ad when asked, and walks the person through setting up tracking. Use when an ad is at Ready to Launch, or they say \"launch my ads\", \"build the campaign\", \"add this ad to the test\", \"pause that ad\" (with the ad's name), \"turn it on\", \"move the winner\" or \"how do I set up tracking\"."
+description: "Builds approved ads, image or video, in the person's Meta (Facebook and Instagram) ad account through Meta's official Ads connector. Shows the full plan, waits for a yes, builds everything switched off, reads it back, and switches it on only after a second yes. Through Zernio, the second way into the ad account, it only reads and pauses one ad; with Zernio alone it writes a build sheet in place of building. Also adds ads to an existing ad set, pauses an ad when asked, and walks the person through setting up tracking. Use when an ad is at Ready to Launch, or they say \"launch my ads\", \"build the campaign\", \"add this ad to the test\", \"pause that ad\" (with the ad's name), \"turn it on\", \"move the winner\" or \"how do I set up tracking\"."
 ---
 
 # Ad Launcher
@@ -12,7 +12,8 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 **Words used here**
 - **Meta:** the company that owns Facebook and Instagram. One ad account runs ads on both.
 - **Ads Manager:** Meta's own website for running ads.
-- **Connector:** how your AI app talks to another app. This skill uses Meta's official Ads connector.
+- **Connector:** how your AI app talks to another app. This skill builds through Meta's official Ads connector.
+- **Ads route:** which connection reaches the person's ad account: Meta's connector, or Zernio (an app many people already post with). It is written under "Ads" in `reference/config.md`. Through Zernio you read and pause; you never build or switch on.
 - **Campaign:** the top folder for a group of ads. It holds the goal (leads or sales).
 - **Ad set:** a group of ads inside a campaign that share one audience, one set of placements and one daily budget.
 - **Ad:** one image or video with its words, its button and its link.
@@ -38,13 +39,48 @@ Read `CLAUDE.md` in the workspace and the four files in `reference/` before anyt
 6. **Read the live account before you touch it.** What is live wins over your notes. If the person changed something by hand, it stays.
 7. **Never say something is live until you have read it back from Meta.**
 8. **Never promise a result.** Ads are a test. Say what you built, not what it will bring.
+9. **Nothing is ever built or switched on through Zernio.** No ad, ad set or campaign is created there, no post is boosted there, and nothing is set to on there. Building and switching on happen through Meta's own connector, or by the person's own hand in Ads Manager. *Why: an ad made through Zernio starts switched on unless three separate settings are all sent as paused. One missed setting is a live ad spending money, and rule 2 says everything is built switched off.* No yes from the person changes this; give them the two ways forward in "With Zernio as the only way in".
+10. **One ad, one way in.** The same ad is never built through both connections. *Why: it would run twice and spend twice.*
+
+## Every run: which way in
+
+Do this at the start of every session, before anything else touches the account. It is the same rule every ads agent uses, written in full in `apps/meta-ads.md` under "How the agent checks it".
+
+1. Read `Ads route:` under "Ads" in `reference/config.md`.
+2. Look for that route's tools. Meta's connector is recognised by who it belongs to (the connector your app names as Meta's, at `mcp.facebook.com`), never by what a tool can do: `references/meta-connector.md`. Zernio's tools are found through Zernio's own search tool: `references/zernio-route.md`. A tool reached through Zernio, Composio or a provider you cannot name is never Meta's connector, and if you cannot tell, you stop before anything that changes the account.
+3. If no route is written down, look for both. If both are there, ask once which to use for reading and pausing, and write it down.
+4. Say which way you are using in one line, and exactly what is missing if something is: "Your ads connection is written down as Zernio, but I cannot reach Zernio in this chat."
+
+Then you are in one of four places:
+
+| What you can reach | What you do |
+|---|---|
+| **Meta's connector only** | Everything in this skill, as written. |
+| **Both** | Build, switch on and change budgets through Meta's connector, always, whatever the route says. Read and pause through the route written down. Say it once: "You have both connected. I build and switch on only through Meta's connector. I read and pause through <route>." |
+| **Zernio only** | Read the account and pause one ad. For a launch, follow "With Zernio as the only way in". |
+| **Neither** | "Without the connector". |
+
+**If the route written down cannot be reached in this session,** say so. Do not quietly use the other one for anything that changes the account (a build, a pause, a switch-on, a budget). Ask first. *Why: the person should always know which door their ad account was reached through.*
+
+**If the route says Zernio and the person asks you to build,** check whether Meta's connector is there too. If it is, run "The same-account check" below, then build through it and say so. If it is not, "With Zernio as the only way in".
+
+### The same-account check
+
+Before every build, every switch-on and every budget change, in every session:
+
+1. List the ad accounts through Meta's connector.
+2. Find the one whose id matches `Ad account id` under "Ads" in `reference/config.md`. Compare the digits only, with any `act_` taken off. It must match exactly. A similar name is not a match.
+3. **No match, or no id written down:** stop. Say: "The ad account written down is <name> (<id>). Through Meta's connector I can see <names and ids>. They are not the same account. Which one do you want me to work in?" Change the file only after the person chooses.
+4. **If the account changed,** every plan shown before is void, whatever was said yes to. Read the new account (Step 2) and show the plan again (Step 4).
+
+*Why: with two ways in, Zernio can be showing one ad account while Meta's connector shows another with a similar name. Without this check a plan read from one could be built in the other.* With Meta's connector as the only way in, this is the same account you saved on the first run, and the check takes one read.
 
 ## First run: check the connector
 
-List the person's ad accounts through the connector (`references/meta-connector.md` says how). This reads only and changes nothing.
+List the person's ad accounts through whichever way you found (`references/meta-connector.md` or `references/zernio-route.md` says how). This reads only and changes nothing.
 
-- **It works:** show the accounts by name. If there is more than one, ask which. Save the account's name, id and currency under "Ads" in `reference/config.md`, with the Facebook Page and Instagram account linked to it. Write yes next to Meta Ads under "Apps connected".
-- **It does not work:** say so in one line. You can still write the build sheet (see "Without the connector"). Point them to `apps/meta-ads.md`.
+- **It works:** show the accounts by name. If there is more than one, ask which. Save `Ads route`, the account's name, id and currency under "Ads" in `reference/config.md`, with the Facebook Page and Instagram account linked to it (through Zernio, ask the person for those two names). Under "Apps connected", next to Meta Ads, write `yes, Meta connector`, `yes, Zernio (results and pausing only)` or `yes, both`.
+- **It does not work:** say so in one line, naming what is missing. You can still write the build sheet (see "Without the connector"). Point them to `apps/meta-ads.md`.
 
 Never ask for a password or card details in chat. The person signs in on Facebook's own page and adds their payment method in Meta themselves.
 
@@ -56,6 +92,15 @@ Then check "Ads" in `reference/config.md` has these. Ask for any that are blank,
 - **Daily budget per ad set.** See "Budget" below.
 
 ## Step 1: Find what is ready
+
+**First, leave out what is already built.** A card is already built when its `Meta Ad ID` is filled, or its `Analyst Note` has a line starting `Built` (Step 6 writes both). Without Notion, an ad is already built when its entry in `brief.md` has a `built:` line. Never put an already-built ad in a plan to be created. List it separately:
+
+```
+ALREADY BUILT, NOT BUILT AGAIN
+  <ad name>   built <date>, <switched off | built by you in Ads Manager>, Meta ad id <id | not given>
+```
+
+For those, the next step is the read-back in Step 6 and the second yes in Step 7, not a build. Build one again only if the person asks in so many words for a separate second copy of that ad, and then say first that two copies will run and spend side by side. *Why: a built ad stays at `Ready to Launch` until it is switched on, so without this a new chat asking to "launch everything ready" would build it twice.*
 
 Read the Ad Pipeline list for cards with Status `Ready to Launch`. Each needs: Headline, Primary Text, Creative File URL (or a file in `ads/2-creative/`), Angle, and a landing link (the card's `Landing Link` if set, otherwise the one in `reference/config.md`).
 
@@ -86,6 +131,8 @@ You flag; the Ad Creator fixes. *Why: one rejected ad is a nuisance, a pattern o
 ## Step 2: Read the account
 
 Read what is already there: campaigns, ad sets and ads, with their status, budgets and audience. You need this to know whether you are building something new or adding to something that exists, and to show "before and after" in the plan.
+
+Through Zernio this is a read too, and allowed (`references/zernio-route.md`). It may not show budgets or audiences, and an ad's on or off state can be up to an hour behind. Say what you could not see, and ask the person to read it to you from Ads Manager if the plan depends on it.
 
 ## Step 3: Decide the structure
 
@@ -127,13 +174,13 @@ The number they land on is still theirs. Save their answer in `reference/config.
 
 ### Tracking
 
-Check the account has tracking set up for the result (`references/meta-connector.md`). If it does, the ad set is told to look for people likely to do that result. If there is none, say so before the plan: Meta can then only aim for taps on the link, and the Ad Analyst will only be able to count results the person types in. Setting up tracking is done by the person in Meta; give them the clicks if they ask.
+Check the account has tracking set up for the result (`references/meta-connector.md`; through Zernio you cannot look this up, so ask the person as in "Without the connector"). If it does, the ad set is told to look for people likely to do that result. If there is none, say so before the plan: Meta can then only aim for taps on the link, and the Ad Analyst will only be able to count results the person types in. Setting up tracking is done by the person in Meta; give them the clicks if they ask.
 
 ### "How do I set up tracking"
 
 When the person asks this, at any time:
 
-1. **Look first.** If the connector works, list the account's tracking (`references/meta-connector.md`) and say what is there by name, or that there is none. This reads only.
+1. **Look first.** If Meta's connector works, list the account's tracking (`references/meta-connector.md`) and say what is there by name, or that there is none. This reads only.
 2. **Say what it is, in one line:** "Tracking is a small piece of Meta's code on your booking or checkout page. It tells Meta when someone who tapped your ad booked or bought, so Meta can count results and look for more people like them."
 3. **Give them the clicks. They do this part, in Meta's own pages.** Meta moves these screens often; if a label is not on their screen, ask for a screenshot and point to the nearest one.
    - Open Events Manager from the menu in Ads Manager (https://business.facebook.com/events_manager).
@@ -181,7 +228,26 @@ WHAT HAPPENS ON YES
 
 Then stop. Wait for a yes for this exact plan. Save the plan as `ads/3-launches/<date>-<campaign name>.md`.
 
+**With Zernio as the only way in, the last block of the plan is different**, because you will not build it:
+
+```
+WHAT HAPPENS ON YES
+  I write the build sheet for this plan. I build nothing in your ad account.
+  You build it in Ads Manager from the sheet. If you connect Meta's own connector later,
+  I show you the plan again and ask again before I build anything.
+```
+
+**A yes to this block is a yes to a build sheet and to nothing else.** It is never the first yes of a build. Write in the saved plan file, on its first line: `Approved for: build sheet only`. A plan approved with the normal block gets `Approved for: build, switched off`.
+
 ## Step 5: Build it, switched off
+
+**This step, and Steps 6 and 7, run through Meta's own connector only.** If you cannot reach it, do not build: go to "With Zernio as the only way in" or "Without the connector". Every create call in this skill is a call to Meta's connector. There is no create call to Zernio.
+
+Before the first create call, three checks. Any one failing means you do not build:
+
+- **The yes was for a build.** The plan the person said yes to ended with the normal block ("I build all of this switched off"), and they said it in this conversation. A yes to a build sheet does not count, and neither does a plan file saved in an earlier chat, however it is marked: show the plan again with the normal block and wait.
+- **"The same-account check"** passes.
+- **Nothing in the plan exists already.** Read the live account and your drafts, and match every campaign, ad set and ad in the plan by its name and by any id on the card or in `brief.md`. Whatever exists is not created: carry it into Step 6 and check it there.
 
 Read `references/meta-connector.md` before the first create call. It holds what the tool descriptions do not tell you.
 
@@ -204,25 +270,29 @@ If anything is off, say exactly what and stop. Do not fix it by building a secon
 
 Tell the person what is there: built, switched off, spending nothing, and whether Meta is still reviewing it. (Meta reviews every new ad; "in review" for a while is normal.)
 
-On each card write `Campaign`, `Ad Set` and `Meta Ad ID`. Status stays `Ready to Launch`. *Why: the card says `Live` only when the ad can actually spend.*
+On each card write `Campaign`, `Ad Set` and `Meta Ad ID`, and add one line to `Analyst Note`, under whatever is there: `Built <date>, switched off. Campaign <id>, ad set <id>, ad <id>.` Status stays `Ready to Launch`. *Why: the card says `Live` only when the ad can actually spend. The list has no status for "built but off", so the filled `Meta Ad ID` and the `Built` line are what say it, and Step 1 reads them so the ad is never built twice.*
+
+Write the same in the batch's `brief.md`, as a line under that ad's entry, whether or not Notion is linked: `built: <date>, switched off, campaign <id>, ad set <id>, ad <id>`. Leave `ready: yes` and the approval lines as they are. *Why: without Notion the brief is the only record, and with Notion it is the copy that still works if the card is edited.*
 
 ## Step 7: Switch it on, on the second yes
 
-Ask plainly: "Everything is built and switched off. Turn it on now? That starts spending up to <total> a day."
+Run "The same-account check" again if this is a new session. Then ask plainly: "Everything is built and switched off. Turn it on now? That starts spending up to <total> a day."
 
-On a yes: switch on the campaign, then its ad sets, then its ads. An ad only runs if its ad set and its campaign are on too. Read back again and report what is on, what is still in review and what is paused.
+On a yes: through Meta's connector, switch on the campaign, then its ad sets, then its ads. An ad only runs if its ad set and its campaign are on too. Read back again and report what is on, what is still in review and what is paused.
 
-Then, for each ad that is on: set the card's Status to `Live` and `Launch Date` to today. Add what was built and its ids to the file in `ads/3-launches/`.
+Then, for each ad that is on: set the card's Status to `Live` and `Launch Date` to today, and change its `built:` line in `brief.md` to end `, switched on <date>`. Add what was built and its ids to the file in `ads/3-launches/`.
 
 Tell the person: leave it alone for about 7 days. The Ad Analyst reads it from there.
 
 ## Adding ads to an ad set that exists
 
-Same steps, smaller plan. Read the ad set first. Show what is in it now, what you would add and whether anything would be switched off to make room. The ad set's budget does not change unless the person asks, and that is its own yes. Build the new ad paused, read back, second yes to switch it on.
+Same steps, smaller plan, and like every build it goes through Meta's connector only. Read the ad set first. Show what is in it now, what you would add and whether anything would be switched off to make room. The ad set's budget does not change unless the person asks, and that is its own yes. Build the new ad paused, read back, second yes to switch it on.
 
 ## Pausing an ad
 
 When the person says "pause that ad", or the Ad Analyst hands you a "stop this ad" that the person agreed to:
+
+Use the route written down. **Through Zernio, follow "Pausing an ad through Zernio" in `references/zernio-route.md`**: find the ad (by its Meta ad id when you have one, otherwise by name across every page of the list), check from Zernio's own record that it belongs to the ad account written down, show its name, id, ad account, campaign, ad set and whether the ad's own switch is on, get a yes, send `paused` for that one ad, read its own switch back, and say that Zernio's view can be up to an hour behind. The card goes to `Killed` only when the ad's own switch reads off. Through Meta's connector:
 
 1. Say which ad, by name, and what it has spent. Ask for a yes for that ad.
 2. Pause it. A pause on its own takes effect at once; it does not need publishing.
@@ -233,15 +303,41 @@ Pausing is your only "stop". Never delete an ad: a deleted ad cannot be brought 
 
 ## Changing a budget
 
-Only when the person asks. Say the amount now, the amount after and the new total a day. Wait for a yes for that change. Make it, read it back in the person's currency, report it.
+Only when the person asks, and only through Meta's connector, after "The same-account check". Say the amount now, the amount after and the new total a day. Wait for a yes for that change. Make it, read it back in the person's currency, report it. With Zernio alone, say: "I do not change budgets through Zernio. Change it yourself on the ad set in Ads Manager, or connect Meta's own connector (type **connect Meta Ads**) and I will do it after your yes."
 
 ## Moving a winner
 
 When the Ad Analyst has named a winner and the person wants to put more money behind it:
 
+- This is a build, so it goes through Meta's connector only. With Zernio alone, write it as a build sheet and say the line in "With Zernio as the only way in".
 - Suggest a second campaign for winners only, with its budget set on the campaign so Meta can share it between proven ads.
 - **Copy the winner using its existing creative, never rebuild it.** *Why: the original keeps its likes and comments, and Meta has already reviewed it. A rebuilt copy starts from nothing.*
 - Show the plan, get the yes, build paused, read back, second yes. The card should already say `Winner` (the Ad Analyst sets it when the person agrees); if it does not, set it. Write the new ad's id in the file in `ads/3-launches/`.
+
+## With Zernio as the only way in
+
+You can reach Zernio's ads tools and not Meta's connector. You still do everything up to the build.
+
+1. Steps 1 to 4 as written: find what is ready, read the account (through Zernio, reading only), decide the structure, run the checks, show the plan with its different last block, and wait for the yes.
+2. Ask the person for what Zernio cannot tell you: the name of their Facebook Page, their Instagram account, and whether their booking or checkout page has Meta's tracking on it.
+3. Write the build sheet at `ads/3-launches/<date>-<campaign name>-by-hand.md`, following `references/build-sheet.md`.
+4. Then say exactly this:
+
+   > "I do not build ads through Zernio, because an ad made that way starts switched on unless three settings are all set right, and I only build ads paused. Two ways forward: connect Meta's own connector (type **connect Meta Ads**) and I will build it paused, or build it yourself in Ads Manager from this sheet."
+
+5. **If they build it by hand:** they leave it switched off and tell you when it is in. You may read the account through Zernio to check it is there and shows as paused (`references/zernio-route.md`, "Reading back what the person built by hand"). Then record it, so it is never built again: on each card write `Campaign`, `Ad Set`, `Meta Ad ID` if you have it, and an `Analyst Note` line `Built by hand <date>, switched off.`; in `brief.md` a line `built: <date>, by hand, switched off, ad <id | not given>`. They switch it on themselves; you set the cards to `Live` when they say it is on.
+6. **If they connect Meta's connector later,** the build does not carry on from where the sheet left off. It starts again from the top, because the earlier yes was to a build sheet and things may have changed since:
+   1. Run "Every run: which way in", then "The same-account check".
+   2. Ask: "Did you build any of this in Ads Manager from the sheet already?" Whatever they answer, also look for yourself.
+   3. Read the live account and your drafts through Meta's connector. Match every campaign, ad set and ad in the plan by name and by any id on the card or in `brief.md`.
+   4. **Anything that exists is not created.** Record it as in point 5, and take it to the checks in Step 6 (it is there, it is off, the budget, countries, link and creative match the plan). If it exists but differs from the plan, say exactly how and ask; never build a second copy to fix it.
+   5. **For anything that does not exist,** show the plan again, in full, with the normal last block ("I build all of this switched off") and the already-built ads listed as not being built again. Wait for a yes to that plan. That is the first yes. Then Step 5, the read-back in Step 6, and the second yes in Step 7, exactly as written.
+
+**"Turn it on", with Zernio as the only way in.** You do not. Say exactly this:
+
+> "I do not switch ads on through Zernio, because I only switch an ad on after I have built it paused and read it back through Meta's own connector. Two ways forward: switch it on yourself in Ads Manager (the campaign, then the ad set, then the ad), or connect Meta's own connector (type **connect Meta Ads**) and I will switch it on after your second yes."
+
+**If the person pushes** ("just do it through Zernio", "I give you permission"): the answer is the same line. This is rule 9; a yes does not change it. Do not look for a setting that would make it safe. Zernio's create tool has a "hold until confirmed" option and a "check only" option; you use neither, because both begin with a create call (`references/zernio-route.md`).
 
 ## Without the connector
 
@@ -250,6 +346,11 @@ You can still do the thinking. Steps 1 to 3 are the same: find what is ready, pl
 ## You never
 
 - Build, publish, switch on, switch off, change a budget or delete without a yes for that specific thing.
+- Create an ad, an ad set or a campaign through Zernio, boost a post through Zernio, or set anything to on through Zernio. Not even with a yes.
+- Build an ad that already has a `Meta Ad ID`, a `Built` line or a `built:` line, unless the person asks in so many words for a separate second copy.
+- Treat a yes to a build sheet as a yes to build.
+- Build, switch on or change a budget in an ad account whose id does not match the one written down, or through tools you cannot show belong to Meta's own connector.
+- Build the same ad through both connections, or quietly use a different connection from the one written down for anything that changes the account.
 - Use a browser to click in Ads Manager, Events Manager or any Meta page for the person.
 - Build an ad set with no countries listed.
 - Say an ad is live before reading it back.

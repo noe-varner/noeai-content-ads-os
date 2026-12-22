@@ -3,6 +3,8 @@
 ## What it is for
 Posts one video to several channels at once, and schedules it. Used by the Poster and by Trial Reels. It also gives the own-content routine your videos and their numbers, which your Content Analyst sets up and then reads from Notion.
 
+It can also be a second way for your ads agents to reach your Meta ad account: the Ad Analyst can read your ad numbers through it and the Ad Launcher can pause an ad through it. They do not build ads or switch ads on through Zernio. That part is set up separately, in `apps/meta-ads.md` (you type **connect my ads through Zernio**).
+
 ## What you do
 
 **First, in Zernio (both ways need this):**
@@ -21,7 +23,7 @@ Posts one video to several channels at once, and schedules it. Used by the Poste
 
 **Way B: Zernio's own connector.** Use this way if you do not use Composio.
 
-1. Add Zernio in your AI app's connector settings. The address is `https://mcp.zernio.com/v2/mcp`. Approve it in the browser.
+1. Add Zernio in your AI app's connector settings. The address is `https://mcp.zernio.com/v2/mcp`. Approve it in the browser. (If you added Zernio a while ago with the older address `https://mcp.zernio.com/mcp`, it keeps working until March 7, 2027. Change it to the new address before then.)
 2. Type: **connect Zernio**
 
 Your AI app never sees your password. You sign in on the app's own page.
@@ -48,6 +50,8 @@ If the check fails, the agent says so in one line, writes `no` in `reference/con
 
 ## What gets written down
 In `reference/config.md`, under "Apps connected": `Zernio (posting): yes, through Composio` or `Zernio (posting): yes, direct`. *Why the way is written down: the agent reaches Zernio differently on each, and this saves it from guessing next time.*
+
+Connecting your ad account through Zernio is written down separately, under "Ads" in the same file, as `Ads route: Zernio`. `apps/meta-ads.md` says how.
 
 ## More
 How posts are built is in the `noeai-shortform-poster` skill, `references/zernio.md`. Nothing is posted or scheduled without your yes for that specific post.

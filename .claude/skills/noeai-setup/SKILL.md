@@ -136,7 +136,7 @@ That is all for this step. Do not ask for competitors or other accounts in their
      | DM flow lesson | Boosend | connect Boosend |
      | End of the research lesson | the daily competitor routine | set up my competitor routine |
      | Data lesson, after they have posted | the own-content routine, set up by your Content Analyst, then your first read of what is working | set up my data, then: what's working |
-     | Ads lessons | Meta Ads, then KIE.ai | connect Meta Ads, then connect KIE |
+     | Ads lessons | Meta Ads (through Meta's own connector, or through Zernio for reading results and pausing only), then KIE.ai | connect Meta Ads (or: connect my ads through Zernio), then connect KIE |
 
    - the one thing to do next: paste a video that did well in their niche and type **script this**
 

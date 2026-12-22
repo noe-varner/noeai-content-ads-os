@@ -1,6 +1,6 @@
 # The build sheet: launching by hand
 
-Use this when the connector is missing, or when it cannot do one part (an upload, a special audience). You write the sheet; the person types it into Ads Manager at https://business.facebook.com . You never open Ads Manager for them.
+Use this when Meta's connector is missing (including when Zernio is the only way into the ad account, because you never build through Zernio), or when it cannot do one part (an upload, a special audience). You write the sheet; the person types it into Ads Manager at https://business.facebook.com . You never open Ads Manager for them.
 
 Write it in the order Ads Manager asks for things, so they can go top to bottom without jumping around. Ads Manager's screens change; if a label below is not on their screen, ask them to paste a screenshot and point them to the nearest one.
 
@@ -58,8 +58,9 @@ Before you start: press Create in Ads Manager. Leave everything switched OFF unt
 ## After they build it
 
 - Write `Campaign` and `Ad Set` on each card from what they tell you. `Meta Ad ID` stays empty unless they give it (it shows in Ads Manager if they add the "Ad ID" column).
+- Record that it is built, so it is never built a second time: on the card, an `Analyst Note` line `Built by hand <date>, switched off.`; in the batch's `brief.md`, under that ad, `built: <date>, by hand, switched off, ad <id | not given>`.
 - When they say it is on, set Status to `Live` and `Launch Date` to today.
-- If the connector is added later, read the account and fill in the ids.
+- If the connector is added later, read the account and fill in the ids. With Zernio connected you can do this read straight away (`zernio-route.md`).
 
 ## Pausing by hand
 

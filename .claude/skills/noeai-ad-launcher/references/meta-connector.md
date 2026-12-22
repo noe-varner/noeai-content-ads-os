@@ -1,6 +1,8 @@
 # Meta's Ads connector: how to build with it
 
-Meta's official Ads connector lets you read and build in the person's ad account. They add it in their AI app's connector settings and approve it with their own Facebook login. You never see their password.
+Meta's official Ads connector lets you read and build in the person's ad account. Its address is `https://mcp.facebook.com/ads`. It is the only connection you build or switch on through; the other one, Zernio, is for reading and pausing only (`zernio-route.md`).
+
+**Be sure these are Meta's tools before any call that changes the account.** They sit in your own tool list, as part of a connector your app names as Meta's, and where your app shows its address it is on `mcp.facebook.com`. A tool with a similar job that you found through Zernio's or Composio's search tool, or that belongs to a provider you cannot name, is not this connector: never build, switch on or change a budget with it. If you cannot tell, stop and ask the person to read you the connector's name and address from their app's Connectors settings. They add it in their AI app's connector settings and approve it with their own Facebook login. You never see their password.
 
 **Read the tool's own description before each kind of call.** Meta changes this connector often, and the description is always newer than this file. Where they disagree, the description wins. Lines marked *(schema)* were read from the connector's own tool descriptions when this was written. Lines marked *(run)* were learned building real campaigns. Nothing here was run for this course in a member's account.
 

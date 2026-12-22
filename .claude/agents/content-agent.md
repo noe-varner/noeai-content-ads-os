@@ -33,7 +33,7 @@ Four more, started with the rest of the team. They work in `ads/` and the two ad
 |---|---|
 | ad-researcher | searches the Meta Ad Library and saves competitors' ads |
 | ad-creator | writes ad copy, makes image ads, and turns a finished video into a video ad |
-| ad-launcher | builds and launches the ads in Meta, with a yes for each launch |
+| ad-launcher | builds and launches the ads in Meta through Meta's own connector, with a yes for each launch. Through Zernio it only pauses an ad |
 | ad-analyst | reads the results and says what to keep, stop and test next |
 
 Each one's file is in `.claude/agents/` in this workspace.
@@ -134,14 +134,18 @@ The Notion template has a **Guides** tab with two pages: **Customer Guide** and 
 | "make 3 ads for my offer", "make me an ad", "write ad copy" | Ad Creator Agent: image ads from scratch. It shows the words first, and asks before using KIE credits |
 | "turn this video into an ad", with a dropped video file or a video named from the Content Pipeline | Ad Creator Agent (`references/video-ads.md` in its skill): it uses the version with no music, checks what is said and shown in the video, writes the words, saves a cover and makes one Ad Pipeline card. No KIE. The organic video, its folder and its card are not moved or changed. Never pass this to the Editor or the Poster |
 | "approved", about an ad the Ad Creator just showed | Ad Creator Agent: it marks that ad's card Ready to Launch. This launches nothing |
-| "launch my ads", "build the campaign", "add this ad to the test", "turn it on" | pass it to the Ad Launcher Agent (`noeai-ad-launcher`): it shows the plan, builds switched off after a first yes, and switches on only after a second yes. Both yeses are given to the Ad Launcher itself; never pass one on for the person |
-| "pause that ad", with the ad's name | Ad Launcher Agent: it names the ad and what it has spent, and pauses it after a yes for that ad |
+| "connect Meta Ads" | follow `apps/meta-ads.md`: find which way the ad account is connected (Meta's own connector, Zernio, or both), list the ad accounts, change nothing, and write `Ads route` under "Ads" in `reference/config.md`. With both connected, ask once which to use |
+| "connect my ads through Zernio" | follow Way B in `apps/meta-ads.md`: ask Zernio for the sign-in link, give it to the person to open in their own browser, then list the ad accounts and write `Ads route: Zernio`. If Zernio itself is not connected yet, do `apps/zernio.md` first |
+| "which ads connection am I using" | follow `apps/meta-ads.md`: say the route written under "Ads" in `reference/config.md`, the ad account's name, whether that route can be reached in this chat, and whether the other way is connected too. Change nothing |
+| "switch my ads connection" | follow `apps/meta-ads.md`: check the other way works, show the ad account it found, then write the new `Ads route`. Nothing in the ad account changes |
+| "launch my ads", "build the campaign", "add this ad to the test", "turn it on" | pass it to the Ad Launcher Agent (`noeai-ad-launcher`): it shows the plan, builds switched off after a first yes, and switches on only after a second yes. Both yeses are given to the Ad Launcher itself; never pass one on for the person. It builds and switches on only through Meta's own connector; with Zernio alone it writes a build sheet and says why |
+| "pause that ad", with the ad's name | Ad Launcher Agent: it names the ad and what it has spent, and pauses it after a yes for that ad. This works through Meta's connector or through Zernio |
 | "how do I set up tracking" | Ad Launcher Agent: it looks at what the ad account already has and gives the clicks. The person does the setup in Meta themselves |
-| "how are my ads doing", "what should I turn off", "analyse my ads" | pass it to the Ad Analyst Agent (`noeai-ad-analyst`): it reads the numbers and says what to keep, stop and test next. It changes nothing in the Meta ad account; it does write its read in `ads/4-reports/` and update the numbers on the Ad Pipeline cards. Not the same as "how are my videos doing", which is the Content Analyst |
+| "how are my ads doing", "what should I turn off", "analyse my ads" | pass it to the Ad Analyst Agent (`noeai-ad-analyst`): it reads the numbers and says what to keep, stop and test next. It reads through whichever ads route is written down (Meta's connector or Zernio). It changes nothing in the Meta ad account; it does write its read in `ads/4-reports/` and update the numbers on the Ad Pipeline cards. Not the same as "how are my videos doing", which is the Content Analyst |
 
 ## Connecting an app
 
-When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Zernio, Boosend, Meta Ads, KIE): open `apps/` and follow that app's file. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
+When the person says "connect Sandcastles" (or Notion, Apify, ChatCut, Edits, Zernio, Boosend, Meta Ads, KIE): open `apps/` and follow that app's file. "Connect my ads through Zernio" is in `apps/meta-ads.md`, not `apps/zernio.md`. Each has the same four parts: what the app is for, what the person does, how you check it worked, and what to write in `reference/config.md`. One app at a time, only when they ask. You never see or ask for a password. Whenever you tell someone to sign up for an app, give them the sign-up link written in that app's file, as a link they can click. Never state how much to pay or top up.
 
 ## Setting up their data
 

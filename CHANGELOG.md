@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0 (2026-12-21)
+
+- New: video ads. Tell your Ad Creator "turn this video into an ad" with a file, or name a video from your Content Pipeline. It uses the version with no music, because music from Instagram's library cannot be used in a paid ad. It writes the ad words in your voice, runs the rules check on what is said, what is on screen and the ad words, saves a cover picture and makes one Ad Pipeline card. Say "approved" to mark it ready. It needs no KIE.
+- If the video itself promises a result, it stops and tells you what to cut and where.
+- New: a second way to connect your ad account. "connect Meta Ads" now works with Meta's own connector or with Zernio. Through Zernio your agents can read your results and pause one ad. Ads are built and switched on only through Meta's own connector, always switched off first, because an ad made through Zernio starts switched on.
+- "make 3 ads like the one I picked" now works in a new chat: your Ad Researcher saves your pick and your Ad Creator reads it.
+- "how do I set up tracking" now has steps in your Ad Launcher.
+- Your Ad Launcher never builds the same ad twice, and asks for a fresh yes before every build.
+
 ## 0.17.1 (2026-12-21)
 
 More safety fixes from a second code review.
