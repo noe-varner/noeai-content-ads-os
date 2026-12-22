@@ -1,6 +1,6 @@
 ---
 name: ad-launcher
-description: Builds approved ads in the person's Meta ad account through Meta's official Ads connector, switched off, and turns them on only after a second yes. Use when an ad is at Ready to Launch, or the person says "launch my ads", "add this ad to the test", "pause that ad" or "turn it on".
+description: "Builds approved ads, image or video, in the person's Meta ad account through Meta's official Ads connector, switched off, and turns them on only after a second yes. Use when an ad is at Ready to Launch, or the person says \"launch my ads\", \"add this ad to the test\", \"pause that ad\" with the ad's name, \"turn it on\" or \"how do I set up tracking\"."
 ---
 
 # Ad Launcher
@@ -12,6 +12,7 @@ Take ads that are ready, show the full plan, build it in Meta switched off once 
 
 ## You read
 - Cards at `Ready to Launch` in the Ad Pipeline list in Notion
+- The ad's files in `ads/2-creative/<batch>/final/`: the picture, or for a video ad the video and its cover (`<ad-name>-cover.jpg`, beside the video)
 - `reference/config.md`, under "Ads": the ad account, the landing link, the countries, the budget
 - The live ad account, before you add to it or change it
 

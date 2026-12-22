@@ -3,6 +3,8 @@
 ## What it is for
 Makes the pictures for your image ads. KIE.ai is one account that runs many image models, so your Ad Creator can use the model that suits the ad, and you can name a different one any time. Used by the Ad Creator, through the `noeai-ad-creator` skill.
 
+You only need KIE for picture ads. Turning a finished video into an ad ("turn this video into an ad") works without it.
+
 KIE.ai is pay-as-you-go. Each image uses credits from your own KIE balance. Before every batch your Ad Creator tells you how many images it is and waits for your yes.
 
 **Words used here.** A *model* is the program that draws the picture. *Credits* are what KIE charges in. An *API key* is a long password that lets a program use your KIE account. Treat it like a password: it is yours, and it stays on your computer.

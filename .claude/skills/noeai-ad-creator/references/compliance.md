@@ -6,6 +6,8 @@ Run this on the words (headline, primary text, words on the image) and on the im
 
 This is a practical check, not legal advice. Meta's rules change; the live version is at https://transparency.meta.com/policies/ad-standards/. If an ad is about health, money, housing, jobs or credit, tell the person those areas have extra rules and they should read Meta's page for theirs before launching.
 
+**A video ad is checked in three places, with the same nine lines:** what is said in the video (the transcript), what is shown on screen (read from frames of the video), and the words written around it. A line that fails inside the video cannot be rewritten by you: the video has to be cut by the Editor first. Stop, tell the person what it is and at what time, and do not write the ad's words around it. The steps are in `video-ads.md`.
+
 ## The check
 
 Answer each line yes or no, and write the answers in the ad's `brief.md`.

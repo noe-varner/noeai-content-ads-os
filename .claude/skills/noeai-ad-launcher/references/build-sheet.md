@@ -36,6 +36,7 @@ Before you start: press Create in Ads Manager. Leave everything switched OFF unt
    Instagram account        <account name>
    Format                   <Single image | Single video>
    Creative                 <file name, and where it is saved>
+   Cover (video only)       <the -cover.jpg file beside the video. Upload it as the video's thumbnail when Ads Manager offers to change it>
    Primary text             <full text, ready to paste>
    Headline                 <full text>
    Description              <text | leave empty>

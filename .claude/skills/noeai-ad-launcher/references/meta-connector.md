@@ -80,7 +80,7 @@ The image or video has to be in the ad account before an ad can use it.
 - *(run)* Images the person uploads through Ads Manager's own media library may not show up to the connector. Videos usually do. If an image cannot be found, upload it through the connector.
 - If no upload path works, stop and use the build sheet (`build-sheet.md`) for the ads.
 
-A video ad needs a cover image *(run)*. The automatic one is tiny and blurry. Ask the Ad Creator for a cover, or take a clear frame from the video, upload it, and pass it as an image hash only. Passing it as a link as well gets the ad rejected at publish.
+A video ad needs a cover image *(run)*. The automatic one is tiny and blurry. The Ad Creator saves the cover beside the video, under the video's name, without its ending, plus `-cover.jpg`: `ads/2-creative/<batch>/final/<ad-name>.mp4` (or `.mov`) and `ads/2-creative/<batch>/final/<ad-name>-cover.jpg`. Before uploading, compare both files with the fingerprints written at approval (Step 1 of `SKILL.md`) and stop if either differs. Upload both, the cover as an image, and pass the cover as an image hash only. Passing it as a link as well gets the ad rejected at publish. If there is no `-cover.jpg` beside the video, hand the ad back to the Ad Creator for one; do not build the ad without it.
 
 ## Building the ad
 

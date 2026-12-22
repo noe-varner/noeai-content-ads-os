@@ -1,6 +1,6 @@
 ---
 name: noeai-ad-launcher
-description: Builds approved ads in the person's Meta (Facebook and Instagram) ad account through Meta's official Ads connector. Shows the full plan, waits for a yes, builds everything switched off, reads it back, and switches it on only after a second yes. Also adds ads to an existing ad set and pauses an ad when asked. Use when an ad is at Ready to Launch, or they say "launch my ads", "build the campaign", "add this ad to the test", "pause that ad", "turn it on" or "move the winner".
+description: "Builds approved ads, image or video, in the person's Meta (Facebook and Instagram) ad account through Meta's official Ads connector. Shows the full plan, waits for a yes, builds everything switched off, reads it back, and switches it on only after a second yes. Also adds ads to an existing ad set, pauses an ad when asked, and walks the person through setting up tracking. Use when an ad is at Ready to Launch, or they say \"launch my ads\", \"build the campaign\", \"add this ad to the test\", \"pause that ad\" (with the ad's name), \"turn it on\", \"move the winner\" or \"how do I set up tracking\"."
 ---
 
 # Ad Launcher
@@ -61,6 +61,17 @@ Read the Ad Pipeline list for cards with Status `Ready to Launch`. Each needs: H
 
 **If Notion is not linked** (`Linked: no` in `reference/config.md`), read the batch folders in `ads/2-creative/` in place of cards: each `brief.md` lists its ads, their words, and whether each is marked `ready: yes`. Take only the ones marked ready.
 
+**A video ad needs three things: the video, its cover and its words.** A card is a video ad when its Type says video, when its page starts with the line `Video ad`, or when its creative file is a video (`.mp4` or `.mov`). The Ad Creator leaves the video and the cover side by side in the batch folder:
+
+```
+ads/2-creative/<batch>/final/<ad-name>.mp4         the video, with no library music (it may end in .mov)
+ads/2-creative/<batch>/final/<ad-name>-cover.jpg   its cover: the video's name, without its ending, plus -cover.jpg
+```
+
+Both paths are written at the top of the card's page, and in `brief.md`. Use that video file and no other: never the posted version from `content/shortform/`, which has music that cannot run in a paid ad. The video may end in `.mp4` or `.mov`; the cover is always the video's name without its ending, plus `-cover.jpg`. If the cover is missing, the ad is not ready: say so and hand it back to the Ad Creator, which makes one.
+
+**Check the files are the ones that were approved.** `brief.md`, and the end of the card's page, carry three lines written at approval: `Approved video` and `Approved cover`, each with the file's size and its sha256 code (a long code worked out from the file's contents; any change to the file changes it). Run `python3 .claude/skills/noeai-ad-creator/scripts/cover_frame.py fingerprint --file "<video>" --file "<cover>"` (or `shasum -a 256` on each file) and compare. Do this when you find the ad, and again just before you upload. **If a size or a code differs, a line is missing, the card names a different file from the one in `final/`, or the card's Creative File URL plainly points at another video, stop.** Leave the ad out of the plan and say: "This ad's video or cover is not the file that was approved, so I have not used it. The Ad Creator has to check it and get your approval again." Never pick which file is right yourself, and never set the card's Status; the Ad Creator does. If you had already shown a plan with this ad in it, that plan is void: show a new one. Do not launch a video on Meta's automatic cover. *Why: the automatic one is small and blurry, and it is the first thing people see.*
+
 **An ad with words but no picture yet** (the Ad Creator worked without KIE) is not ready to launch. Say so: "These ads have their words but no picture. Make each picture from the description in its folder, drop it into `final/`, and I will carry on." You may still write the plan so they can see it, with the picture marked missing.
 
 If a card is missing one of these, say which and leave it out of the plan. Do not write the missing piece yourself; hand it back to the Ad Creator.
@@ -118,6 +129,23 @@ The number they land on is still theirs. Save their answer in `reference/config.
 
 Check the account has tracking set up for the result (`references/meta-connector.md`). If it does, the ad set is told to look for people likely to do that result. If there is none, say so before the plan: Meta can then only aim for taps on the link, and the Ad Analyst will only be able to count results the person types in. Setting up tracking is done by the person in Meta; give them the clicks if they ask.
 
+### "How do I set up tracking"
+
+When the person asks this, at any time:
+
+1. **Look first.** If the connector works, list the account's tracking (`references/meta-connector.md`) and say what is there by name, or that there is none. This reads only.
+2. **Say what it is, in one line:** "Tracking is a small piece of Meta's code on your booking or checkout page. It tells Meta when someone who tapped your ad booked or bought, so Meta can count results and look for more people like them."
+3. **Give them the clicks. They do this part, in Meta's own pages.** Meta moves these screens often; if a label is not on their screen, ask for a screenshot and point to the nearest one.
+   - Open Events Manager from the menu in Ads Manager (https://business.facebook.com/events_manager).
+   - Press **Connect data**, choose **Web**, and give it a name. Meta calls what you just made a dataset, or a pixel.
+   - Choose how to add it to the site. If the page is built in a tool that connects to Meta itself (most booking, checkout, funnel and website tools do), pick that tool from Meta's list or open the tool's own settings and paste in the dataset's id. That is the easy way, and the tool's help page shows where. Otherwise Meta gives a piece of code for whoever looks after the site to paste in.
+   - Make sure the page a person lands on **after** booking or buying sends the event that matches their result (for example Lead, Schedule or Purchase).
+   - Open the **Test events** tab in Events Manager, visit the page themselves, and check the event shows up.
+4. **Check it with them.** Once they say it is in, read the account's tracking again and say whether you can see it and whether it has received events.
+5. Save the tracking's name under "Ads" in `reference/config.md` only if that heading already has a line for it; otherwise write it in the next launch plan.
+
+You never open Events Manager or their website for them, and you never paste code into their site. If they would rather not set it up now, say what that means (the paragraph above) and carry on.
+
 ## Step 4: Show the plan and wait
 
 Show everything, in one place:
@@ -138,7 +166,8 @@ AD SET 1   <angle>  (new | already exists)
     Primary text  <full text>
     Headline      <full text>
     Button        <Learn More | Sign Up | ...>
-    Creative      <file name or link>
+    Creative      <file name or link>   (image | video)
+    Cover         <file name, for a video ad only>
     Link          <landing link>
   AD 2  ...
 
@@ -162,7 +191,7 @@ Order: campaign, then ad sets, then ads. Three things matter most:
 - **If a step fails or times out, look before you retry.** Read the account and see whether the thing was made. *Why: a second create makes a second campaign, and a duplicate that is on spends without anyone watching it.*
 - **Build in small groups.** For more than about ten ads, build a few, check them, write down what is done, then continue. *Why: each reply from Meta is very long, and a long build can run out of room halfway with no record of where it stopped.*
 
-Media: the person's image or video has to be uploaded into the ad account. How, and what to do when the upload tool is not available, is in the reference.
+Media: the person's image or video has to be uploaded into the ad account. A video ad is two uploads, the video and its cover image. How, and what to do when the upload tool is not available, is in the reference.
 
 ## Step 6: Check it, publish it switched off, read it back
 

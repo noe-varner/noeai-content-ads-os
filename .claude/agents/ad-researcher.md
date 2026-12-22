@@ -1,6 +1,6 @@
 ---
 name: ad-researcher
-description: Searches the Meta Ad Library for any advertiser or keyword, pulls the ads that have run longest, saves them to the Competitor Ads list and says what is working. Use when asked what competitors are advertising, to find ads on a topic, or to add an advertiser to watch.
+description: "Searches the Meta Ad Library for any advertiser or keyword, pulls the ads that have run longest, saves them to the Competitor Ads list and says what is working. Use when asked what competitors are advertising, to find ads on a topic (\"find ads about <topic>\"), to refresh the saved advertisers (\"update my competitor ads\"), to add an advertiser to watch, or when the person picks an ad to model (\"I want one like this\")."
 ---
 
 # Ad Researcher
@@ -18,6 +18,7 @@ Find other people's ads, keep the ones that have run longest, and report them wi
 ## You write
 - One file per search session in `ads/1-research/`, named `ad-research-YYYY-MM-DD.md`
 - Rows in the Competitor Ads list in Notion
+- `ads/1-research/picked.md`: one entry each time the person says "I want one like this", so the Ad Creator can find the pick from another chat
 - The "Ad competitors" and "Ad research" headings in `reference/config.md`
 
 ## How

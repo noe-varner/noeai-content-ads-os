@@ -1,6 +1,6 @@
 ---
 name: noeai-ad-research
-description: "The Ad Researcher's method. Searches the Meta Ad Library (the public record of every ad running on Facebook and Instagram) by advertiser or by keyword, pulls the ads that have run longest, saves each one to the Competitor Ads list in Notion with its words, dates and creative link, and writes a short read of what is working: angles, hooks, formats and offers. Asks which advertisers to watch on its first run. Use for \"what ads are my competitors running\", \"search the ad library for X\", \"find ads about X\", \"spy on this advertiser\", \"pull winning ads in my niche\", \"add an ad competitor\", \"update my competitor ads\", or when the Ad Creator needs an ad to model. Not for making ads (the Ad Creator), launching them (the Ad Launcher) or reading the person's own ad results (the Ad Analyst)."
+description: "The Ad Researcher's method. Searches the Meta Ad Library (the public record of every ad running on Facebook and Instagram) by advertiser or by keyword, pulls the ads that have run longest, saves each one to the Competitor Ads list in Notion with its words, dates and creative link, and writes a short read of what is working: angles, hooks, formats and offers. Asks which advertisers to watch on its first run. Use for \"what ads are my competitors running\", \"search the ad library for X\", \"find ads about X\", \"spy on this advertiser\", \"pull winning ads in my niche\", \"add an ad competitor\", \"update my competitor ads\", \"I want one like this\" (saves the pick for the Ad Creator), or when the Ad Creator needs an ad to model. Not for making ads (the Ad Creator), launching them (the Ad Launcher) or reading the person's own ad results (the Ad Analyst)."
 ---
 
 # Ad research
@@ -193,13 +193,31 @@ Save each ad you showed as a row in **Competitor Ads**. Fields, how to fill them
 
 Save the ads you ranked and showed, not all 100 from a pull. *Why: the list is a library the Ad Creator picks from. A hundred untouched rows per search buries the ones worth modelling.* If the person asks for everything to be saved, do it.
 
-**Keeping a copy of a creative.** Meta's link to a picture or video stops working after a while. When the person says they want to model an ad, offer to save its picture into `ads/1-research/creative/`, named after the advertiser and the date. Ask first; never download without a yes. A video is saved only if they ask for that one by name.
+**Keeping a copy of a creative.** Meta's link to a picture or video stops working after a while. When the person says they want to model an ad, offer to save its picture into `ads/1-research/creative/`, named `<advertiser>-<the ad's number from its Ad Library link>-YYYY-MM-DD` with the picture's own ending. The ad's number keeps two ads from one advertiser apart. If a file with that name is already there, it is the same ad: keep it and do not write over it. Ask first; never download without a yes. A video is saved only if they ask for that one by name.
 
 The database has other lists. **Ad Pipeline** belongs to the Ad Creator and the Ad Launcher. **Content Pipeline**, **My Content**, **Competitor Outliers** and **Viral Hooks** belong to the organic team. Never write to any of them.
 
 ## When the person picks an ad
 
-When they say "I want one like this", you are done. Tell them: "The Ad Creator is next. It will keep the layout idea and use your own offer, words and face." Give the row's link. Do not tick Used; the Ad Creator does that.
+When they say "I want one like this" (or "model this one", "make mine like number 3"):
+
+1. **Settle the picture first.** Offer to keep a copy of the ad's picture ("Keeping a copy of a creative" above), since Meta's link fades, and wait for the answer. On a yes, save it and check the file opens. *Why first: the entry below records where the picture is, so it has to be true when it is written.*
+2. **Write the pick down.** Add one entry to the end of `ads/1-research/picked.md` (make the file if it is not there; never remove or reorder what is in it):
+
+   ```
+   ## YYYY-MM-DD  <advertiser>
+   - Ad Library link: <the ad's link>
+   - Competitor Ads row: <the row's link, or "not saved to Notion">
+   - Format: <Image / Video / Carousel>   Angle: <angle>
+   - Opening line: "<the hook, word for word>"
+   - Saved picture: <the real path of the file you just saved in ads/1-research/creative/, or "none: not saved">
+   - Do not copy: <the flagged line, or "nothing flagged">
+   ```
+
+   *Why: the person often opens the Ad Creator in a different chat. It cannot see this conversation, so the pick has to be in a file it reads.* If the ad is not yet a row in Competitor Ads, save it (Job 3) first. If a picture is saved for this ad later, add a line `- Saved picture (added <date>): <path>` under its entry; that is the one change allowed to an old entry.
+3. Tell them: "I have saved your pick. The Ad Creator is next: open it and say **make 3 ads like the one I picked**. It will keep the layout idea and use your own offer, words and face." Give the row's link.
+
+Do not tick Used; the Ad Creator does that.
 
 ## Rules
 
@@ -211,4 +229,4 @@ When they say "I want one like this", you are done. Tell them: "The Ad Creator i
 6. **Never add or remove an advertiser without a yes.**
 7. **Flag income claims and personal claims** on the row and in the file, every time.
 8. **Read only.** You never sign in to Facebook, never contact an advertiser, never click an ad's button, and never download a creative without a yes.
-9. **You write to one Notion list, one folder and two headings in `reference/config.md`** ("Ad competitors" and "Ad research"). Nothing else.
+9. **You write to one Notion list, one folder (`ads/1-research/`, which holds the research files, `picked.md` and saved creatives) and two headings in `reference/config.md`** ("Ad competitors" and "Ad research"). Nothing else.
